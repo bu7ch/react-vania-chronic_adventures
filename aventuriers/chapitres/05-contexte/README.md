@@ -188,9 +188,9 @@ quests.map((quest) => (
 
 ### Le bilan, et la limite
 
-En deux étapes, sans rien apprendre de nouveau, `QuestBoard` et `QuestCard` sont sortis de la chaîne. Mais il reste `QuestColumn` : c'est elle qui fabrique les cartes dans son `.map()`, donc c'est elle qui doit tenir `onToggle` et `onRemove` pour construire les boutons. On ne peut pas lui donner les cartes « toutes faites » : elle seule sait combien il y en a.
+En deux étapes, sans rien apprendre de nouveau, `QuestBoard` et `QuestCard` sont sortis de la chaîne. Mais il reste `QuestColumn` : c'est elle qui fabrique les cartes dans son `.map()`, donc c'est elle qui doit tenir `onToggle` et `onRemove` pour construire les boutons. Pourrait-on aller plus loin ? Oui : `App` connaît déjà `todo` et `done`, il pourrait faire le `.map()` lui-même et glisser les cartes toutes faites dans `QuestColumn`, comme `children`. Ça marche, mais regarde le prix : `App` fabriquerait alors tout l'arbre, jusqu'aux boutons ; `QuestColumn` ne serait plus qu'un titre, et même le message « liste vide » devrait être réglé depuis `App`. Et plus l'arbre est profond, plus le composant du haut grossit.
 
-C'est la limite de la composition : **quand un intermédiaire fabrique lui-même ses enfants (une liste, par exemple), on ne peut plus fabriquer ces enfants à sa place.** Retiens quand même l'ordre des réflexes : la composition d'abord. Elle est souvent suffisante, et elle ne coûte rien.
+C'est la limite de la composition : **ce n'est pas une impossibilité, c'est un coût.** Poussée trop loin, elle oblige le parent à fabriquer tout l'arbre, et les intermédiaires perdent leur raison d'être. Quand une donnée sert loin dans l'arbre, ou à plusieurs endroits, il faut un autre outil. Retiens quand même l'ordre des réflexes : la composition d'abord. Utilisée avec mesure (un ou deux niveaux), elle suffit souvent, sans rien apprendre de nouveau.
 
 ---
 
@@ -397,7 +397,7 @@ Et le **mode d'affichage** est honnête sur son cas :
 | Outil | Quand le choisir | Ce que ça coûte | Dans le Carnet |
 |-------|------------------|-----------------|----------------|
 | **Props** | Par défaut. Un ou deux niveaux, ou un composant qu'on veut réutiliser ailleurs | Rien, tant que la chaîne reste courte | `quest` vers `QuestCard`, le filtre vers `FilterBar` |
-| **Composition** (`children`, élément en prop) | Un intermédiaire transporte des props juste pour fabriquer ses enfants | Le parent fabrique plus de JSX ; impossible quand l'intermédiaire fabrique lui-même une liste | Les colonnes glissées dans `QuestBoard` |
+| **Composition** (`children`, élément en prop) | Un intermédiaire transporte des props juste pour fabriquer ses enfants | Le parent fabrique plus de JSX ; poussée trop loin, le parent finit par tout fabriquer | Les colonnes glissées dans `QuestBoard` |
 | **Contexte** | Une donnée utilisée par **beaucoup** de composants, **loin** les uns des autres, que la composition ne peut pas atteindre | Dépendance cachée, composant lié à son Provider, tous les lecteurs redessinés | Les quêtes et leurs fonctions, lues par `Carnet` et `QuestActions` |
 
 L'ordre des réflexes, à retenir : **props d'abord, composition ensuite, contexte en dernier.** Le contexte n'est pas une meilleure façon de passer des props. C'est une solution à un problème précis, quand les deux autres ne suffisent plus.
@@ -431,7 +431,7 @@ Le Carnet d'arrivée enveloppe `useContext` dans une fonction à lui, `useQuests
 ```jsx
 // carnet-contexte/QuestsContext.js
 // 🪝 Un petit hook maison : les composants écrivent `useQuests()` au lieu de `useContext(...)`.
-// Et si on oublie le Provider, tu as un message clair au lieu d'un obscur « undefined ».
+// Et si on oublie le Provider, tu as un message clair au lieu d'un obscur TypeError sur `null`.
 export function useQuests() {
   const value = useContext(QuestsContext);
   if (value === null) {
@@ -534,7 +534,7 @@ Une confusion à lever : **le contexte n'est pas un état, ni une variable globa
 ## Résumé du chapitre
 
 - Le **prop drilling** : une prop traverse des composants qui ne s'en servent pas. Sur un ou deux niveaux, c'est normal. Sur une longue chaîne, chaque changement coûte cher.
-- Premier remède, la **composition** : le parent fabrique les enfants et les passe tout faits (`children` ou une prop qui contient un élément). Limite : un intermédiaire qui fabrique lui-même une liste.
+- Premier remède, la **composition** : le parent fabrique les enfants et les passe tout faits (`children` ou une prop qui contient un élément). Limite : poussée trop loin, le parent finit par fabriquer tout l'arbre.
 - Le **contexte**, en trois temps : `createContext(défaut)`, le Provider `<MonContexte value={...}>`, la lecture `useContext(MonContexte)`.
 - Le Provider doit être **au-dessus** du composant qui lit : d'où `App` (le Provider) et `Carnet` (le lecteur).
 - Le **Provider le plus proche** gagne ; sans Provider, c'est la **valeur par défaut**.

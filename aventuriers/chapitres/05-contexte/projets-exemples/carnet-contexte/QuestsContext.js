@@ -6,7 +6,7 @@ import { createContext, useContext } from "react";
 export const QuestsContext = createContext(null);
 
 // 🪝 Un petit hook maison : les composants écrivent `useQuests()` au lieu de `useContext(...)`.
-// Et si on oublie le Provider, tu as un message clair au lieu d'un obscur « undefined ».
+// Et si on oublie le Provider, tu as un message clair au lieu d'un obscur TypeError sur `null`.
 export function useQuests() {
   const value = useContext(QuestsContext);
   if (value === null) {
