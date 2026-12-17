@@ -81,6 +81,8 @@ Une fois fini, et seulement alors, compare avec [`projets-exemples/carnet-memoir
 
 Voici huit extraits qui se comportent mal, ou qui marchent en cachant un défaut. Chacun est **complet** : il n'a pas besoin de ton Carnet. Crée un fichier `src/Bug1.jsx`, `src/Bug2.jsx`... colle l'extrait, importe-le dans `App.jsx` et remplace provisoirement le `return (...)` de `App` par `return <Bug1 />;`. Garde la console ouverte.
 
+Quand une question te demande ce que dit le linter, lance-le **sur l'extrait seul** : `npx oxlint src/Bug1.jsx` (avec le bon numéro). Un `npm run lint` sur tout le projet afficherait aussi deux avertissements sur `App.jsx` (`QuestsProvider` et `Carnet` ne servent plus pendant le test) : ils sont normaux, et disparaîtront quand tu remettras le `return` d'origine.
+
 **Teste un seul extrait à la fois et recharge la page entre deux.** L'un d'eux tourne en boucle sans fin. D'autres laissent derrière eux des minuteurs ou des écouteurs qui survivent quand tu passes à l'extrait suivant : sans rechargement, ils fausseraient ton test. Pour chacun, **avant** de le tester :
 
 1. **Prédis** ce qui va s'afficher, à l'écran et dans la console, au chargement puis quand tu agis.
@@ -115,7 +117,7 @@ export default function Bug1() {
 }
 ```
 
-*(Combien de lignes « 📜 » dans la console au chargement ? Quand tu choisis « Mage » ? Quand tu allumes la lanterne ? Regarde la clé `react-vania:class` dans l'onglet Application : est-elle juste ? Recharge : quelle classe est choisie ? `npm run lint` dit-il quelque chose ?)*
+*(Combien de lignes « 📜 » dans la console au chargement ? Quand tu choisis « Mage » ? Quand tu allumes la lanterne ? Regarde la clé `react-vania:class` dans l'onglet Application : est-elle juste ? Que dit le linter ? Ici, seule l'écriture est en cause : relire la classe au démarrage, c'est le sujet du Bug 4.)*
 
 ### Bug 2
 
@@ -136,7 +138,7 @@ export default function Bug2() {
 }
 ```
 
-*(Que montre l'écran après une seconde ? Après cinq ? Le minuteur tourne-t-il encore ? Lis `npm run lint`. Le linter propose d'ajouter `seconds` au tableau : essaie, ça défile, mais que devient le minuteur à chaque seconde ? Existe-t-il une façon d'écrire `setSeconds` qui n'a pas besoin de lire `seconds` ? Ne cherche pas à arrêter le compte à 0 : la Phase 4 s'en chargera.)*
+*(Que montre l'écran après une seconde ? Après cinq ? Le minuteur tourne-t-il encore ? Que dit le linter ? Il propose d'ajouter `seconds` au tableau : essaie, ça défile, mais que devient le minuteur à chaque seconde ? Existe-t-il une façon d'écrire `setSeconds` qui n'a pas besoin de lire `seconds` ? Ne cherche pas à arrêter le compte à 0 : la Phase 4 s'en chargera.)*
 
 ### Bug 3
 
@@ -190,7 +192,7 @@ export default function Bug4() {
 }
 ```
 
-*(La fiche s'affiche-t-elle ? Que dit la console ? Que fabrique `{ name: "Aria", level: 1 }` à chaque exécution de l'effet ? Ajouter `[]` arrête la boucle : est-ce pour autant la bonne correction ? Avec `[]`, que montre le tout premier affichage ? Relis la section 7 du chapitre.)*
+*(La fiche s'affiche-t-elle ? Que dit la console ? Que fabrique `{ name: "Aria", level: 1 }` à chaque exécution de l'effet ? Ajouter `[]` arrête la boucle : est-ce pour autant la bonne correction ? Avec `[]`, que montre le tout premier affichage ? Corrige avec une fonction `loadHero` qui lit le registre. Relis la section 7 du chapitre.)*
 
 ### Bug 5
 
@@ -330,7 +332,7 @@ export default function Bug8() {
 
 ### Partie A : trois façons de sauvegarder le mode d'affichage
 
-Le Carnet doit maintenant se souvenir du mode d'affichage (normal ou compact). Voici trois façons d'écrire le registre, sur un petit composant à part. La lecture au démarrage est laissée de côté : seule l'écriture compte ici.
+Imagine que le Carnet doive aussi se souvenir du mode d'affichage (normal ou compact). Voici trois façons d'écrire le registre, sur un petit composant à part. La lecture au démarrage est laissée de côté : seule l'écriture compte ici.
 
 **Approche 1 : dans le gestionnaire du clic**
 
@@ -475,7 +477,7 @@ Un défi « arrêté », c'est un défi dont plus aucun minuteur ne tourne. Pour
 - chaque `useEffect` a un **commentaire** juste au-dessus : avec quoi il synchronise le composant (quel système hors de React), pourquoi ce tableau de dépendances, et ce que défait son nettoyage ;
 - tout ce qu'un effet installe est **nettoyé** ;
 - **aucun état dérivé** : le message d'échec, ou le fait qu'un défi tourne, se calculent à partir du temps restant, ne les stocke pas ;
-- aucun `setState` appelé directement dans le corps d'un effet : seulement dans la fonction du minuteur (le linter y veille) ;
+- aucun `setState` appelé directement dans le corps d'un effet : seulement dans les fonctions appelées plus tard, comme celle du minuteur ou d'un écouteur (le linter y veille) ;
 - **aucune modification en place** de l'état ;
 - une `key` correcte partout, **zéro avertissement** dans la console, et `npm run lint` sans message.
 
@@ -502,9 +504,9 @@ Quand ça marche, réponds par écrit :
 
 **Ces questions annoncent la suite du cours.** Les 1 et 2 montrent qu'un état vit dans un composant précis et disparaît avec lui : choisir où il vit, c'est choisir combien de temps il dure. La 3 vérifie que tu sais compter ce que tes effets laissent en marche. La 4 prépare la **passe sur l'interface** qui suit ce chapitre : ton Carnet marche, il est temps qu'il ait fière allure. Garde tes réponses.
 
-### ⭐ Bonus (optionnel)
+### Bonus (optionnel)
 
-- **Le Carnet se souvient de tout.** Sauvegarde aussi le **filtre** (clé `"react-vania:filter"`) et l'**aventurier actif** de la Quête 5 (clé `"react-vania:adventurer"`). Pour l'aventurier, ramène d'abord dans ce Carnet ce que tu as écrit en Phase 4 de la Quête 5 : la liste déroulante, son contexte, les `assignee` et le bouton « Prendre » / « Rendre ». Puis la même recette que pour les quêtes : la lecture au démarrage par initialisation paresseuse, l'écriture dans un effet, un effet par donnée. Ces deux valeurs sont déjà du texte : pas besoin de JSON. Une valeur absente ou inconnue (un filtre qui n'existe pas, un aventurier qui n'est pas dans la liste) ramène la valeur par défaut. Les attributions, elles, sont déjà sauvegardées : elles font partie des quêtes. Attention, les quêtes déjà rangées dans ton registre n'ont pas d'`assignee` : supprime une fois la clé `react-vania:quests` pour repartir des nouvelles quêtes de départ.
+- **Le Carnet se souvient de tout.** Sauvegarde aussi le **filtre** (clé `"react-vania:filter"`) et l'**aventurier actif** de la Quête 5 (clé `"react-vania:adventurer"`). Pour l'aventurier, ramène d'abord dans ce Carnet ce que tu as écrit en Phase 4 de la Quête 5 : la liste déroulante, son contexte, les `assignee` et le bouton « Prendre » / « Rendre ». Puis la même recette que pour les quêtes : la lecture au démarrage par initialisation paresseuse, l'écriture dans un effet, un effet par donnée. Ces deux valeurs sont déjà du texte : pas besoin de JSON. Une valeur absente ou inconnue (un filtre qui n'existe pas, un aventurier qui n'est pas dans la liste) ramène la valeur par défaut. Pour le vérifier, `liste.includes(valeur)` vaut `true` si la valeur est dans le tableau `liste`, `false` sinon. Les attributions, elles, sont déjà sauvegardées : elles font partie des quêtes. Attention, les quêtes déjà rangées dans ton registre n'ont pas d'`assignee` : supprime une fois la clé `react-vania:quests` pour repartir des nouvelles quêtes de départ.
 - **Échap pour abandonner.** La touche Échap abandonne tous les défis en cours. Il te faut un écouteur `keydown` sur `window`, branché seulement pendant un défi, avec son nettoyage. La fonction de l'écouteur reçoit un objet `event` : `event.key` est le nom de la touche pressée, `"Escape"` pour Échap.
 
 ---
