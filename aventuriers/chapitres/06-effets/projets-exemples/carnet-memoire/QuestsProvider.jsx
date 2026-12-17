@@ -26,9 +26,10 @@ function loadQuests() {
     // JSON.parse transforme le texte sauvegardé en vrai tableau JavaScript.
     // Il lance une erreur si le texte est illisible : c'est le catch qui la rattrape.
     const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed : initialQuests; // valeur inattendue : on repart du départ
+    // Array.isArray(x) est vrai seulement si x est un tableau : sinon, on repart du départ.
+    return Array.isArray(parsed) ? parsed : initialQuests;
   } catch {
-    return initialQuests; // JSON illisible ou stockage inaccessible
+    return initialQuests; // JSON illisible
   }
 }
 
@@ -36,13 +37,15 @@ function loadQuests() {
 // Les trois fonctions sont celles du Carnet de départ. Deux choses s'ajoutent : lire et écrire.
 export function QuestsProvider({ children }) {
   // 🐢 Initialisation PARESSEUSE : on passe la fonction loadQuests, pas son résultat loadQuests().
-  // React ne l'appelle qu'au premier rendu. Avec loadQuests(), on relirait le stockage
+  // React ne l'appelle qu'au premier rendu (en développement, StrictMode l'appelle deux fois
+  // pour vérifier qu'elle ne fait rien d'autre que lire). Avec loadQuests(), on relirait le stockage
   // à CHAQUE rendu, pour jeter le résultat aussitôt.
   const [quests, setQuests] = useState(loadQuests);
 
   // ✍️ ÉCRIRE la mémoire. C'est un EFFET : on sort de React pour toucher le navigateur.
   // Un rendu doit rester un simple calcul, sans rien modifier autour de lui.
-  // Dépendances [quests] : l'effet se relance après chaque changement de la liste, et seulement alors.
+  // Dépendances [quests] : l'effet s'exécute après le premier rendu (deux fois en développement,
+  // à cause de StrictMode), puis après chaque rendu où `quests` a changé.
   useEffect(() => {
     // JSON.stringify transforme le tableau en texte : localStorage ne sait garder que du texte.
     localStorage.setItem(STORAGE_KEY, JSON.stringify(quests));

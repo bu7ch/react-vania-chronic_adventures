@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 
 function TavernClock() {
-  // 🐢 Initialisation paresseuse : la fonction () => new Date() ne s'exécute qu'au premier rendu.
+  // 🐢 Initialisation paresseuse : la fonction () => new Date() ne s'exécute qu'au premier rendu
+  // (en développement, StrictMode l'appelle deux fois).
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -18,8 +19,8 @@ function TavernClock() {
     return () => clearInterval(timerId);
   }, []); // [] : on installe le minuteur une seule fois, au montage.
 
-  // 🔍 StrictMode (en développement) monte le composant, le démonte, puis le remonte :
-  // l'effet s'exécute, son nettoyage s'exécute, l'effet se ré-exécute.
+  // 🔍 En développement, StrictMode SIMULE un démontage puis un remontage : l'état est gardé,
+  // seuls les effets rejouent (installation, nettoyage, installation).
   // Si le nettoyage manquait, deux minuteurs tourneraient en même temps.
   // Ce double passage n'est pas un bug : c'est un test gratuit de ton nettoyage.
 
