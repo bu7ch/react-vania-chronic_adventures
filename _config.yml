@@ -1,0 +1,37 @@
+title: React-vania Chronicle Adventures
+description: Un voyage immersif dans l'univers React, du débutant au créateur de jeux.
+theme: jekyll-theme-primer
+lang: fr
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-default-layout
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+
+relative_links:
+  enabled: true
+  collections: false
+
+# Les chapitres contiennent du JSX (style={{ ... }}) : on désactive Liquid
+# dans le contenu Markdown pour qu'il ne soit pas interprété comme un template.
+defaults:
+  - scope:
+      path: ""
+    values:
+      render_with_liquid: false
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .impeccable
+  - "**/.impeccable"
+  - aventuriers/.impeccable
+  - aventuriers/LICENSE
