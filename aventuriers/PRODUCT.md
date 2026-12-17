@@ -23,7 +23,8 @@ The demos are a single scene: "La Taverne de React-vania", a list of adventurer 
 
 ## Capabilities and Constraints
 - Surfaces in scope (confirmed): the demos of chapters 2 to 6, which all share the chapter 2 theme: `chapitres/02-react-vania/code-demo/` (App.jsx, index.css), `chapitres/03-composants-listes/projets-exemples/hero-gallery/` and `item-list/`, `chapitres/04-etat/projets-exemples/tavern-vivante/`, and the `carnet-*` projects of chapters 5 and 6.
-- Restyle is CSS-only (confirmed): JSX is frozen, because the course text and quests quote it verbatim. Class names consumed by the JSX must keep working: `card`, `hero-card`, `ko`, `bar`, `bar-fill`, `subtitle`, `warning`, `gallery`, `actions`, `add-hero-form`, `quest-card`, `quest-form`, `filter-bar`, `active`, `tavern-clock`, plus bare `h1`, `h2`, `header`, `footer`, `button`, `input`, `ul`, `em`.
+- Surfaces in scope (added): the course site itself, built by Jekyll from `_layouts/default.html` and `assets/css/site.css`, which shares the same art direction at full immersion (CAM banner, fixed reading column, bracketed code blocks, quotes and details). Its differences from the demos are listed in `DESIGN.md`.
+- Restyle is CSS-only (confirmed), for the demos: JSX is frozen, because the course text and quests quote it verbatim. Class names consumed by the JSX must keep working: `card`, `hero-card`, `ko`, `bar`, `bar-fill`, `subtitle`, `warning`, `gallery`, `actions`, `add-hero-form`, `quest-card`, `quest-form`, `filter-bar`, `active`, `tavern-clock`, plus bare `h1`, `h2`, `header`, `footer`, `button`, `input`, `ul`, `em`.
 - Fonts (confirmed): Google Fonts via `@import` at the top of the CSS is allowed.
 - The CSS must be copy-paste friendly: one shared theme file plus one small CSS file per demo that needs it. No build step, no preprocessor, no new dependency.
 - Not decided: whether the README / repository gets a banner or illustration.
@@ -39,7 +40,7 @@ Working demos and their CSS at the paths above, verified by tests and a running 
 2. The theme serves the concept being taught: state changes (health bar, K.O., disabled buttons, derived counter) must be unmistakable at a glance.
 3. The JSX shown in the course stays exact; the look adapts to the markup, not the reverse.
 4. Fiction supports comprehension and never hides function: every control reads as what it does.
-5. One shared visual world across chapters 2-4, so the demos feel like one game.
+5. One shared visual world across chapters 2-4 and the course site, so the demos and the pages that present them feel like one game.
 
 ## Accessibility & Inclusion
 Readable contrast for body text and controls (WCAG AA), visible keyboard focus, no information carried by color alone (the K.O. state already has text and an icon), and reduced-motion respected for any motion.
