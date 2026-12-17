@@ -9,7 +9,7 @@ Bienvenue dans React-vania Chronicle Adventures ! Ce n'est pas un manuel techniq
 
 **Langue :** Français | **Dernière mise à jour :** Décembre 2026
 
-> 🚧 **État du cours :** les chapitres 1 à 5 sont disponibles ; le reste est à venir (voir la [feuille de route](./ROADMAP.md)).
+> 🚧 **État du cours :** les chapitres 1 à 6 sont disponibles ; le reste est à venir (voir la [feuille de route](./ROADMAP.md)).
 
 ---
 
@@ -45,10 +45,12 @@ PARTIE 2 : LOGIQUE (Chapitres 4-4.5)
 └── Ch 4.5 : La forge du réactomancien
     └─ DOM virtuel, batching, clés, hooks
 
-PARTIE 3 : PROJETS (Chapitres 5-6+)
+PARTIE 3 : PROJETS (Chapitres 5-7+)
 ├── Ch 5 : Le contexte, la voix du royaume
 │   └─ Prop drilling, composition, createContext, useContext
-├── Ch 6 : useEffect & side effects (à venir)
+├── Ch 6 : Les effets, la mémoire du royaume
+│   └─ useEffect, nettoyage, localStorage, horloge
+├── Passe UI/UX (à venir)
 └── Ch 7+ : Construire un jeu RPG complet (à venir)
 ```
 
@@ -98,7 +100,7 @@ git checkout main
 
 ## 📂 Structure du dépôt
 
-> 🚧 Ce plan montre la structure **cible**. Aujourd'hui existent : `README.md`, `GETTING_STARTED.md`, `STRUCTURE.md`, `CONTRIBUTE.md`, `ROADMAP.md`, `CHANGELOG.md`, `LICENSE` et `chapitres/` (chapitres 1 à 5). Les autres dossiers sont à venir. Les dossiers `solutions/` vivent sur des branches (voir plus bas).
+> 🚧 Ce plan montre la structure **cible**. Aujourd'hui existent : `README.md`, `GETTING_STARTED.md`, `STRUCTURE.md`, `CONTRIBUTE.md`, `ROADMAP.md`, `CHANGELOG.md`, `LICENSE` et `chapitres/` (chapitres 1 à 6). Les autres dossiers sont à venir. Les dossiers `solutions/` vivent sur des branches (voir plus bas).
 
 ```
 aventuriers/
@@ -161,12 +163,20 @@ aventuriers/
 │   │   │   └── usestate-vs-usereducer.md
 │   │   └── test-rapide.md
 │   │
-│   └── 05-contexte/
+│   ├── 05-contexte/
+│   │   ├── README.md
+│   │   ├── quete-5.md
+│   │   ├── projets-exemples/
+│   │   │   ├── carnet-depart/      ← Le Carnet de départ (prop drilling)
+│   │   │   └── carnet-contexte/    ← Le Carnet avec QuestsContext et useQuests()
+│   │   └── test-rapide.md
+│   │
+│   └── 06-effets/
 │       ├── README.md
-│       ├── quete-5.md
+│       ├── quete-6.md
 │       ├── projets-exemples/
-│       │   ├── carnet-depart/      ← Le Carnet de départ (prop drilling)
-│       │   └── carnet-contexte/    ← Le Carnet avec QuestsContext et useQuests()
+│       │   ├── carnet-oublieux/    ← Le Carnet qui oublie tout au rechargement
+│       │   └── carnet-memoire/     ← Le Carnet avec useEffect, localStorage et horloge
 │       └── test-rapide.md
 │
 ├── 📁 ateliers-comparatifs/        ← Exercices de comparaison
@@ -258,6 +268,7 @@ main/                           ← Code principal (ce que tu lis)
 ├── solutions-ch3-phase2        ← Ch 3 : idem
 ├── solutions-ch4-phase2        ← Ch 4 : idem
 ├── solutions-ch5-phase2        ← Ch 5 : idem
+├── solutions-ch6-phase2        ← Ch 6 : idem
 └── solutions-ch45-mini-exos    ← Ch 4.5 : réponses aux mini-exos + solutions du test rapide
 ```
 
@@ -311,8 +322,9 @@ Semaine 2 : Chapitre 2 (React setup)
 Semaine 3 : Chapitre 3 (Composants)
 Semaine 4 : Chapitre 4 (État) + Chapitre 4.5 (Forge)
 Semaine 5 : Chapitre 5 (Contexte)
-Semaine 6 : Projets pratiques                               (à venir)
-Semaine 7-8 : Projet final : construire un jeu              (à venir)
+Semaine 6 : Chapitre 6 (Effets)
+Semaine 7 : Passe UI, puis projets pratiques                (à venir)
+Semaine 8-9 : Projet final : construire un jeu              (à venir)
 ```
 
 **Tempo :** 1 chapitre/semaine, 5-6h/semaine
@@ -332,7 +344,7 @@ Jour 7 : Projets (à venir)
 ### **Pour progresser au-delà**
 
 ```
-Chapitre 6+ (à venir)
+Passe UI/UX, puis chapitre 7+ (à venir)
 Bonus : TypeScript, Testing, Patterns avancés
 Dépôt communauté : voir les variantes de projets
 ```
@@ -427,8 +439,8 @@ Ton nom sera dans les crédits ! 🙌
 ## 📊 Progression du projet
 
 ```
-✅ Chapitres 1, 2, 3, 4, 4.5, 5 : écrits (README, quête ou mini-exos, test rapide, exemples)
-🔜 Chapitre 6 (useEffect) : à venir
+✅ Chapitres 1, 2, 3, 4, 4.5, 5, 6 : écrits (README, quête ou mini-exos, test rapide, exemples)
+🔜 Passe UI/UX, puis chapitre 7 : à venir
 🔜 Projets complets, bonus, ressources : à venir
 ```
 

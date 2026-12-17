@@ -558,4 +558,4 @@ Une confusion à lever : **le contexte n'est pas un état, ni une variable globa
 
 Ton Carnet ne fait plus passer ses messages de main en main. Mais recharge la page : toutes tes quêtes ajoutées disparaissent. C'était la question 1 de relecture de la Quête 4, et elle attend toujours sa réponse. Pour que tes données survivent à un rechargement, ton composant devra agir **en dehors** de React (sauvegarder dans le navigateur, par exemple) : ce sont les **effets de bord**, et le hook `useEffect`.
 
-👉 Chapitre 6 : `useEffect` et les effets de bord *(à venir)*
+👉 [Chapitre 6 : Les effets, la mémoire du royaume](../06-effets/README.md)

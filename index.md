@@ -22,3 +22,4 @@ Ce n'est pas un manuel technique ennuyeux : c'est une **quête initiatique** où
 - Chapitre 4 : [L'état, ta barre de santé](./aventuriers/chapitres/04-etat/README.md)
 - Chapitre 4.5 : [La forge du réactomancien](./aventuriers/chapitres/04-5-forge-reactomancien/README.md)
 - Chapitre 5 : [Le contexte, la voix du royaume](./aventuriers/chapitres/05-contexte/README.md)
+- Chapitre 6 : [Les effets, la mémoire du royaume](./aventuriers/chapitres/06-effets/README.md)
