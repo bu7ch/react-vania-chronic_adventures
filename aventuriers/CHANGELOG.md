@@ -5,6 +5,7 @@ Historique des changements du cours. Format inspiré de [Keep a Changelog](https
 ## [Non publié]
 
 ### Ajouté
+- **Chapitre 5 : Le contexte, la voix du royaume** : README (prop drilling, composition, `createContext` / Provider / `useContext`, valeur par défaut, quand ne pas utiliser le contexte, hook `useQuests()`), quête (4 phases), test rapide, 2 projets d'exemple (`carnet-depart`, `carnet-contexte`). Corrigés sur la branche `solutions-ch5-phase2`.
 - Corrigés des phases 2 et 4 des quêtes 2, 3 et 4, sur leurs branches de solutions (`solutions-ch2-phase2` à `solutions-ch4-phase2`) : réponses aux bugs et questions d'analyse, solution de référence du défi, chacune exécutée dans un projet Vite.
 - Publication du cours en GitHub Page (build Jekyll 4 via GitHub Actions).
 - **Chapitre 4.5 : La forge du réactomancien** : README (DOM virtuel, file d'attente et regroupement des mises à jour, clés, ordre des hooks, avec les réponses aux exos), 6 mini-exos, démo `mini-react.js`, 2 ateliers comparatifs (JavaScript « à la main » contre React, `useState` contre `useReducer`), test rapide.

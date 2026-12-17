@@ -402,7 +402,7 @@ Quand ça marche, réponds par écrit :
 3. Dans ton code, as-tu des endroits où tu appelles `setX(valeur)` alors qu'il aurait fallu `setX((current) => ...)` ? Comment le saurais-tu ?
 4. Imagine que « Terminer » ne s'applique qu'**une seconde plus tard** (avec `setTimeout(fonction, 1000)`) et que tu cliques très vite sur plusieurs boutons. As-tu confiance dans ton code ?
 
-**Ces questions annoncent la suite du cours.** La 1 prépare la sauvegarde des données (effets de bord, `useEffect`). La 2 prépare les patterns de composants avancés. Les 3 et 4 sont l'objet du Chapitre 4.5 (regroupement des mises à jour). Garde tes réponses.
+**Ces questions annoncent la suite du cours.** La 1 prépare la sauvegarde des données (effets de bord, `useEffect`). La 2 prépare le Chapitre 5, le contexte. Les 3 et 4 sont l'objet du Chapitre 4.5 (regroupement des mises à jour). Garde tes réponses.
 
 ### Bonus (optionnel)
 

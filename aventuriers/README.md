@@ -7,9 +7,9 @@
 
 Bienvenue dans React-vania Chronicle Adventures ! Ce n'est pas un manuel technique ennuyeux. C'est une **quête initiatique** où chaque concept React devient une mécanique de jeu, chaque exercice une bataille.
 
-**Langue :** Français | **Dernière mise à jour :** Novembre 2026
+**Langue :** Français | **Dernière mise à jour :** Décembre 2026
 
-> 🚧 **État du cours :** les chapitres 1 à 4.5 sont disponibles ; le reste est à venir (voir la [feuille de route](./ROADMAP.md)).
+> 🚧 **État du cours :** les chapitres 1 à 5 sont disponibles ; le reste est à venir (voir la [feuille de route](./ROADMAP.md)).
 
 ---
 
@@ -46,7 +46,8 @@ PARTIE 2 : LOGIQUE (Chapitres 4-4.5)
     └─ DOM virtuel, batching, clés, hooks
 
 PARTIE 3 : PROJETS (Chapitres 5-6+)
-├── Ch 5 : Patterns composants avancés (à venir)
+├── Ch 5 : Le contexte, la voix du royaume
+│   └─ Prop drilling, composition, createContext, useContext
 ├── Ch 6 : useEffect & side effects (à venir)
 └── Ch 7+ : Construire un jeu RPG complet (à venir)
 ```
@@ -97,7 +98,7 @@ git checkout main
 
 ## 📂 Structure du dépôt
 
-> 🚧 Ce plan montre la structure **cible**. Aujourd'hui existent : `README.md`, `GETTING_STARTED.md`, `STRUCTURE.md`, `CONTRIBUTE.md`, `ROADMAP.md`, `CHANGELOG.md`, `LICENSE` et `chapitres/` (chapitres 1 à 3). Les autres dossiers sont à venir. Les dossiers `solutions/` vivent sur des branches (voir plus bas).
+> 🚧 Ce plan montre la structure **cible**. Aujourd'hui existent : `README.md`, `GETTING_STARTED.md`, `STRUCTURE.md`, `CONTRIBUTE.md`, `ROADMAP.md`, `CHANGELOG.md`, `LICENSE` et `chapitres/` (chapitres 1 à 5). Les autres dossiers sont à venir. Les dossiers `solutions/` vivent sur des branches (voir plus bas).
 
 ```
 aventuriers/
@@ -144,20 +145,28 @@ aventuriers/
 │   │   │   └── tavern-vivante/     ← App, HeroGallery, HeroCard, AddHeroForm, App.css
 │   │   └── test-rapide.md
 │   │
-│   └── 04-5-forge-reactomancien/
-│       ├── README.md               ← Le cours
-│       ├── demos/
-│       │   └── mini-react.js       ← Forge ton useState (node)
-│       ├── mini-exos/              ← 6 exos à prédire puis lancer
-│       │   ├── exo1-observer-rerender.jsx
-│       │   ├── exo2-piege-batching.jsx
-│       │   ├── exo3-batching-timeout.jsx
-│       │   ├── exo4-bug-cles.jsx
-│       │   ├── exo5-cles-stables.jsx
-│       │   └── exo6-hook-order.jsx
-│       ├── ateliers-comparatifs/
-│       │   ├── react-vs-vanilla.md (+ 2 pages HTML)
-│       │   └── usestate-vs-usereducer.md
+│   ├── 04-5-forge-reactomancien/
+│   │   ├── README.md               ← Le cours
+│   │   ├── demos/
+│   │   │   └── mini-react.js       ← Forge ton useState (node)
+│   │   ├── mini-exos/              ← 6 exos à prédire puis lancer
+│   │   │   ├── exo1-observer-rerender.jsx
+│   │   │   ├── exo2-piege-batching.jsx
+│   │   │   ├── exo3-batching-timeout.jsx
+│   │   │   ├── exo4-bug-cles.jsx
+│   │   │   ├── exo5-cles-stables.jsx
+│   │   │   └── exo6-hook-order.jsx
+│   │   ├── ateliers-comparatifs/
+│   │   │   ├── react-vs-vanilla.md (+ 2 pages HTML)
+│   │   │   └── usestate-vs-usereducer.md
+│   │   └── test-rapide.md
+│   │
+│   └── 05-contexte/
+│       ├── README.md
+│       ├── quete-5.md
+│       ├── projets-exemples/
+│       │   ├── carnet-depart/      ← Le Carnet de départ (prop drilling)
+│       │   └── carnet-contexte/    ← Le Carnet avec QuestsContext et useQuests()
 │       └── test-rapide.md
 │
 ├── 📁 ateliers-comparatifs/        ← Exercices de comparaison
@@ -248,6 +257,7 @@ main/                           ← Code principal (ce que tu lis)
 ├── solutions-ch2-phase2        ← Ch 2 : phases 2 et 4 + solutions du test rapide
 ├── solutions-ch3-phase2        ← Ch 3 : idem
 ├── solutions-ch4-phase2        ← Ch 4 : idem
+├── solutions-ch5-phase2        ← Ch 5 : idem
 └── solutions-ch45-mini-exos    ← Ch 4.5 : réponses aux mini-exos + solutions du test rapide
 ```
 
@@ -300,8 +310,9 @@ Semaine 1 : Chapitre 1 (JavaScript) + Mini-exos
 Semaine 2 : Chapitre 2 (React setup)
 Semaine 3 : Chapitre 3 (Composants)
 Semaine 4 : Chapitre 4 (État) + Chapitre 4.5 (Forge)
-Semaine 5 : Projets pratiques                               (à venir)
-Semaine 6-7 : Projet final : construire un jeu              (à venir)
+Semaine 5 : Chapitre 5 (Contexte)
+Semaine 6 : Projets pratiques                               (à venir)
+Semaine 7-8 : Projet final : construire un jeu              (à venir)
 ```
 
 **Tempo :** 1 chapitre/semaine, 5-6h/semaine
@@ -312,7 +323,8 @@ Semaine 6-7 : Projet final : construire un jeu              (à venir)
 Jour 1 : Survole Ch 1-2
 Jour 2-3 : Ch 3 (Composants + Listes) en détail
 Jour 4-5 : Ch 4 + 4.5 (État + technique)
-Jour 6-7 : Projets
+Jour 6 : Ch 5 (Contexte)
+Jour 7 : Projets (à venir)
 ```
 
 **Tempo :** 1 week, 20-25h total
@@ -320,7 +332,7 @@ Jour 6-7 : Projets
 ### **Pour progresser au-delà**
 
 ```
-Chapitres 5-6+ (à venir)
+Chapitre 6+ (à venir)
 Bonus : TypeScript, Testing, Patterns avancés
 Dépôt communauté : voir les variantes de projets
 ```
@@ -415,8 +427,8 @@ Ton nom sera dans les crédits ! 🙌
 ## 📊 Progression du projet
 
 ```
-✅ Chapitres 1, 2, 3, 4, 4.5 : écrits (README, quête ou mini-exos, test rapide, exemples)
-🔜 Chapitres 5-6 (patterns, useEffect) : à venir
+✅ Chapitres 1, 2, 3, 4, 4.5, 5 : écrits (README, quête ou mini-exos, test rapide, exemples)
+🔜 Chapitre 6 (useEffect) : à venir
 🔜 Projets complets, bonus, ressources : à venir
 ```
 
@@ -507,4 +519,4 @@ Tu as tout ce qu'il te faut pour devenir un maître du React. Suis les chapitres
 
 *"Un apprenant aujourd'hui, un créateur demain."* — bu7ch
 
-**Dernière mise à jour :** Novembre 2026 | **Mainteneur :** [@bu7ch](https://github.com/bu7ch)
+**Dernière mise à jour :** Décembre 2026 | **Mainteneur :** [@bu7ch](https://github.com/bu7ch)

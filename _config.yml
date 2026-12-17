@@ -33,6 +33,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - .impeccable
+  - docs
   - "**/.impeccable"
   - aventuriers/.impeccable
   - aventuriers/LICENSE
