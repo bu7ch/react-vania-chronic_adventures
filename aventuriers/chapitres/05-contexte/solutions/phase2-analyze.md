@@ -12,9 +12,9 @@ Pour chaque extrait : la **prédiction** (ce qui se passe vraiment), l'**explica
 
 ### Réponse
 
-**Prédiction :** l'écran affiche `Bienvenue,  !`, sans nom. Aucune erreur, aucun avertissement dans la console.
+**Prédiction :** l'écran affiche `Bienvenue, !`, sans nom (le texte contient deux espaces, le navigateur n'en montre qu'une). Aucune erreur, aucun avertissement dans la console.
 
-**Raison courte :** `Greeting` ne lit pas ses props : il lit `HeroContext`. Or aucun Provider ne l'enveloppe, donc il reçoit la **valeur par défaut**, `null`, et React n'affiche rien pour `null`. La prop `name="Aragorn"`, elle, arrive bien dans `Greeting`, mais personne ne la lit : elle est perdue. Le contexte et les props sont deux chemins **séparés** (Chapitre 5, section 4, Règle 1).
+**Raison courte :** `Greeting` ne lit pas ses props : il lit `HeroContext`. Or aucun Provider ne l'enveloppe, donc il reçoit la **valeur par défaut**, `null` (Chapitre 5, section 4, Règle 1), et React n'affiche rien pour `null`. La prop `name="Aragorn"`, elle, arrive bien dans `Greeting`, mais personne ne la lit : elle est perdue. Le contexte et les props sont deux chemins **séparés**.
 
 ### Correction
 
@@ -419,7 +419,7 @@ Avec cette version, allumer la lanterne n'affiche **plus rien** dans la console.
 
 | Bug | Ce qu'on voit | Cause | Le linter le voit ? |
 |-----|---------------|-------|---------------------|
-| 1 | `Bienvenue,  !` sans nom | Pas de Provider, et la prop n'est pas lue | Non |
+| 1 | `Bienvenue, !` sans nom | Pas de Provider, et la prop n'est pas lue | Non |
 | 2 | Page blanche, message de `useGold()` | Le composant lit le Provider qu'il pose lui-même | Non (mais le hook le dit) |
 | 3 | Seconde ligne bloquée sur `Inconnu` | Un Provider plus proche l'emporte | Non |
 | 4 | Bourse bloquée à 0, sans un mot | Provider oublié, valeur par défaut trop crédible | Indirectement (variables inutilisées) |

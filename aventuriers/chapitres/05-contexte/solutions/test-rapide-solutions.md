@@ -23,7 +23,7 @@ Le premier `Badge` est dans le Provider de `Guild` : `Niveau 5`. Le second n'a a
 Chaque donnée a son outil :
 
 - `sortOrder` ne traverse qu'**un** niveau (`Toolbar` vers son enfant direct) : une prop est claire et ne coûte rien.
-- `heroName` est lu à **deux** endroits, **trois** étages sous `App`, et la composition ne peut pas l'atteindre (`App` ne peut pas écrire le contenu de `Hall`, `Table` et `Seat`) : c'est le cas du contexte.
+- `heroName` est lu à **deux** endroits, loin de `App`, en traversant trois composants (`Hall`, `Table`, `Seat`), et la composition ne peut pas l'atteindre (`App` ne peut pas écrire le contenu de `Hall`, `Table` et `Seat`) : c'est le cas du contexte.
 - La liste de quêtes ne fait que **traverser** `Frame` : le parent écrit `<Frame><QuestList ... /></Frame>`, et `Frame` n'a plus rien à porter.
 
 A met tout dans des contextes : dépendances cachées, composants liés à leur Provider, sans aucun gain pour `sortOrder` ni pour `Frame`. B fait porter `heroName` par `Hall`, `Table` et `Seat`, trois messagers qui n'en font rien : c'est exactement le *prop drilling* que le contexte évite.

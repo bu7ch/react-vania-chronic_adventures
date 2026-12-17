@@ -111,7 +111,7 @@ export function useAdventurer() {
           </AdventurerContext>
 ```
 
-Le panneau est fermé au départ (un état `showGandalfView`, que rien ne permet de calculer) : ses cartes répètent celles du tableau, et deux fois la même carte au chargement, ce serait déroutant.
+Le bouton et le panneau fermé au départ sont une **liberté** : la consigne demande seulement un panneau. Sans eux, chaque quête à accomplir apparaîtrait deux fois dès le chargement, ce qui serait déroutant. Le panneau ouvert ou fermé est un état, `showGandalfView`, car rien ne permet de le calculer.
 
 **2. Le repos à la taverne.** Quand l'aventurier actif n'a rien à faire, l'en-tête dit autre chose que « 0 quête » :
 
@@ -120,6 +120,8 @@ Le panneau est fermé au départ (un état `showGandalfView`, que rien ne permet
               ? `${activeAdventurer} se repose à la taverne`
               : `${activeAdventurer} : ${myTodo} ${myTodo > 1 ? "quêtes" : "quête"} à accomplir`}
 ```
+
+L'exigence 2 reste respectée : à partir d'une quête, la ligne « Aragorn : 1 quête à accomplir » s'affiche comme demandé. Le message de repos ne la remplace qu'à 0.
 
 Au départ, Gandalf et Legolas se reposent : la seule quête de Gandalf est terminée, et Legolas n'en a aucune.
 
