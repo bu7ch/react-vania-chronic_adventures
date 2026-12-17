@@ -95,7 +95,7 @@ Une fois fini, compare avec [`projets-exemples/tavern-vivante/`](./projets-exemp
 
 ## Phase 2 : ANALYZE (Analyser) — 60-75 min
 
-Voici huit composants qui ne se comportent pas comme prévu. Chacun est **complet** : crée un fichier `Bug1.jsx`, `Bug2.jsx`... colle l'extrait, importe-le dans `App` et affiche `<Bug1 />`. Pour chacun, **avant** de le tester :
+Voici huit composants qui ne se comportent pas comme prévu. Chacun est **complet** : crée un fichier `Bug1.jsx`, `Bug2.jsx`... colle l'extrait, importe-le dans `App` et affiche `<Bug1 />`. Teste **un seul bug à la fois** (retire le précédent de `App` avant d'afficher le suivant) : certains font disparaître toute la page, et d'autres ne montrent leur effet que si rien d'autre ne redessine le composant. Pour chacun, **avant** de le tester :
 
 1. **Prédis** ce qui va se passer quand tu cliques (ou au chargement) : affichage, valeur, erreur ?
 2. **Explique** pourquoi.

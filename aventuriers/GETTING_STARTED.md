@@ -461,7 +461,7 @@ Quelques pistes, sans solution toute faite : une fonction qui *fabrique* des hé
 
 Après avoir fait la Quête 1, tu peux vérifier.
 
-Pour ne pas gâcher la quête, les solutions ne sont **pas** sur `main` : elles sont sur une branche dédiée par chapitre, nommée `solutions-chN-phase2` (elle contient les solutions du test rapide et celles des phases du chapitre qui en ont une : la Phase 3 est une question d'opinion, elle n'a pas de solution unique ; pour l'instant, les phases 2 et 4 ne sont corrigées que pour le Chapitre 1).
+Pour ne pas gâcher la quête, les solutions ne sont **pas** sur `main` : elles sont sur une branche dédiée par chapitre, nommée `solutions-chN-phase2` (elle contient les solutions du test rapide et celles des phases du chapitre qui en ont une : la Phase 3 est une question d'opinion, elle n'a pas de solution unique).
 
 ```bash
 # Depuis le dossier aventuriers

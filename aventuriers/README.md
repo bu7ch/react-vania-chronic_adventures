@@ -245,13 +245,13 @@ aventuriers/
 ```
 main/                           ← Code principal (ce que tu lis)
 ├── solutions-ch1-phase2        ← Ch 1 : phases 2 et 4 + solutions du test rapide
-├── solutions-ch2-phase2        ← Ch 2 : solutions du test rapide (phases 2 et 4 à venir)
+├── solutions-ch2-phase2        ← Ch 2 : phases 2 et 4 + solutions du test rapide
 ├── solutions-ch3-phase2        ← Ch 3 : idem
 ├── solutions-ch4-phase2        ← Ch 4 : idem
 └── solutions-ch45-mini-exos    ← Ch 4.5 : réponses aux mini-exos + solutions du test rapide
 ```
 
-La convention : **une branche de solutions par chapitre**, nommée `solutions-chN-phase2` (pour le Chapitre 4.5, qui n'a pas de quête : `solutions-ch45-mini-exos`). Chaque branche ajoute un dossier `solutions/` au chapitre concerné, par exemple `chapitres/04-etat/solutions/test-rapide-solutions.md`. Elle regroupe les solutions du **test rapide** et celles des phases 2 et 4 de la quête (la Phase 3 n'a pas de « bonne » réponse unique). Pour l'instant, les phases 2 et 4 ne sont corrigées que pour le Chapitre 1.
+La convention : **une branche de solutions par chapitre**, nommée `solutions-chN-phase2` (pour le Chapitre 4.5, qui n'a pas de quête : `solutions-ch45-mini-exos`). Chaque branche ajoute un dossier `solutions/` au chapitre concerné, par exemple `chapitres/04-etat/solutions/test-rapide-solutions.md`. Elle regroupe les solutions du **test rapide** et celles des phases 2 et 4 de la quête (la Phase 3 n'a pas de « bonne » réponse unique).
 
 **Comment utiliser :**
 
