@@ -55,7 +55,7 @@ Garde-le : tu le rempliras à nouveau à la fin de la phase.
 ### Étape 4 : `QuestActions` va chercher lui-même
 
 1. Dans `QuestActions`, récupère `toggleQuest` et `removeQuest` avec `useContext(QuestsContext)` au lieu des props `onToggle` et `onRemove`.
-2. Retire `onToggle` et `onRemove` partout où ils ne servent plus : dans `Carnet`, dans `QuestColumn`, dans `QuestCard`.
+2. Retire `onToggle` et `onRemove` partout où ils ne servent plus : dans `Carnet`, dans `QuestColumn`, dans `QuestCard`. Dans `Carnet`, retire aussi `toggleQuest` et `removeQuest` de ce que tu lis avec `useContext` : il ne garde que `quests` et `addQuest`.
 
 **Comment tester :** les boutons « Terminer », « Rouvrir » et « Supprimer » marchent. Cherche `onToggle` dans tous tes fichiers (la recherche globale de ton éditeur) : il n'apparaît plus nulle part.
 
