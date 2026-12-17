@@ -2,7 +2,7 @@
 
 Ce document dit **où en est le cours** et **ce qui vient ensuite**. Il ne contient volontairement aucune date : l'ordre est prévu, le calendrier ne l'est pas.
 
-**Dernière mise à jour :** Novembre 2026
+**Dernière mise à jour :** Décembre 2026
 
 ---
 

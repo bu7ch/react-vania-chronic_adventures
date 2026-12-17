@@ -53,7 +53,7 @@ function Carnet() {
       <QuestForm onAdd={addQuest} />
       <FilterBar filter={filter} onFilterChange={setFilter} />
 
-      {/* 🧩 COMPOSITION : App construit les colonnes et les glisse DANS QuestBoard.
+      {/* 🧩 COMPOSITION : Carnet construit les colonnes et les glisse DANS QuestBoard.
           QuestBoard reçoit des `children` : il ne connaît ni les quêtes ni les fonctions,
           il n'a donc plus rien à faire transiter. */}
       <QuestBoard>

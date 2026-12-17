@@ -18,7 +18,7 @@ Ton point de départ est le Carnet de départ, [`projets-exemples/carnet-depart/
 
 ### Étape 1 : Installer le Carnet de départ et repérer les messagers
 
-Crée un nouveau projet Vite (comme au Chapitre 2) et remplace son `src/index.css` par celui du cours. Copie ensuite les huit fichiers de `carnet-depart/` dans `src/` (son `App.jsx` et son `App.css` remplacent ceux du gabarit). Lance `npm run dev` : le Carnet doit fonctionner (ajouter, terminer, rouvrir, supprimer, filtrer).
+Crée un nouveau projet Vite (comme au Chapitre 2) et remplace son `src/index.css` par [celui du cours](../02-react-vania/code-demo/index.css). Copie ensuite les huit fichiers de `carnet-depart/` dans `src/` (son `App.jsx` et son `App.css` remplacent ceux du gabarit). Lance `npm run dev` : le Carnet doit fonctionner (ajouter, terminer, rouvrir, supprimer, filtrer).
 
 Puis, **sur papier**, remplis ce tableau pour chaque composant :
 
@@ -46,7 +46,7 @@ Garde-le : tu le rempliras à nouveau à la fin de la phase.
 1. Crée `src/QuestsContext.js` : il crée le canal avec `createContext(null)` et l'exporte sous le nom `QuestsContext`.
 2. Crée `src/QuestsProvider.jsx` : un composant `QuestsProvider({ children })` qui récupère **tout** ce qui concerne les quêtes dans `App` (les données de départ, l'état `quests`, `addQuest`, `toggleQuest`, `removeQuest`) et renvoie `<QuestsContext value={...}>` autour de `children`. La valeur est un objet qui regroupe la liste et les trois fonctions.
 3. Dans `App.jsx`, renomme l'ancien `App` en `Carnet`. Écris un nouveau `App` qui ne fait qu'une chose : envelopper `<Carnet />` dans `<QuestsProvider>`.
-4. Dans `Carnet`, récupère `quests` et `addQuest` avec `useContext(QuestsContext)`. Le filtre, lui, reste un état local de `Carnet` : seul `FilterBar`, un niveau plus bas, s'en sert.
+4. Dans `Carnet`, récupère `quests`, `addQuest`, `toggleQuest` et `removeQuest` avec `useContext(QuestsContext)` (les colonnes ont encore besoin des deux dernières : tu les retireras à l'étape 4). Le filtre, lui, reste un état local de `Carnet` : seul `FilterBar`, un niveau plus bas, s'en sert.
 
 **Rappel :** le lecteur doit être **à l'intérieur** de son Provider. C'est pour ça que `App` et `Carnet` sont deux composants.
 
@@ -147,7 +147,7 @@ export default function Bug2() {
 }
 ```
 
-*(Que se passe-t-il au chargement ? Lis bien la console : ton message y est, parfois entouré d'autres lignes de React.)*
+*(Que se passe-t-il au chargement ? Lis bien la console : le message de `useGold()` y est, parfois entouré d'autres lignes de React.)*
 
 ### Bug 3
 
@@ -374,6 +374,8 @@ Ouvre la console, puis clique sur « Allumer la lanterne ». Quels messages appa
 
 > ✍️ Réponds par écrit. Les solutions sont sur la branche `solutions-ch5-phase2` (à consulter **après** avoir essayé).
 
+**Avant la Phase 4 :** supprime tes fichiers `Bug1.jsx`, `Bug2.jsx`... et remets le `return` d'origine dans `App`. La Phase 4 repart du même projet et demande un `npm run lint` sans message.
+
 ---
 
 ## Phase 3 : EVALUATE (Évaluer) — 45-60 min
@@ -439,7 +441,7 @@ Note chaque approche de **1 à 5**, puis justifie en une phrase.
 | Peu de fichiers à modifier pour ajouter la guilde | | | |
 | `QuestCard` réutilisable ailleurs, dans une page sans guilde | | | |
 | `Carnet` reste court et lisible | | | |
-| Effort pour renommer `guildName` en `guild` | | | |
+| Facile de renommer `guildName` en `guild` | | | |
 | **Total** | | | |
 
 ### Partie B : quel outil pour quelle situation ?
@@ -533,7 +535,7 @@ Quand ça marche, réponds par écrit :
 3. Où as-tu placé le Provider de l'aventurier actif ? Pourquoi pas plus haut, ni plus bas ?
 4. Quand tu changes d'aventurier actif, quels composants se redessinent ? L'un d'eux lit-il ton contexte alors qu'une simple prop aurait suffi ?
 
-**Ces questions annoncent la suite du cours.** La 1 est la même qu'à la Quête 4, et elle attend toujours sa réponse : ranger des données **en dehors** de React (dans le navigateur) pour les retrouver au rechargement, c'est un **effet de bord**, le sujet du Chapitre 6 et de `useEffect`. Les 2 à 4 vérifient que tu as choisi le contexte pour de bonnes raisons. Garde tes réponses.
+**Ces questions annoncent la suite du cours.** La 1 reprend celle de la Quête 4, en allant plus loin, et elle attend toujours sa réponse : ranger des données **en dehors** de React (dans le navigateur) pour les retrouver au rechargement, c'est un **effet de bord**, le sujet du Chapitre 6 et de `useEffect`. Les 2 à 4 vérifient que tu as choisi le contexte pour de bonnes raisons. Garde tes réponses.
 
 ### Bonus (optionnel)
 

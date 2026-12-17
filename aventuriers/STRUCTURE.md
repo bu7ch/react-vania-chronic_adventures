@@ -42,7 +42,8 @@ react-vania/aventuriers/                 ← Racine du projet
 │   ├── 03-composants-listes/
 │   ├── 04-etat/
 │   ├── 04-5-forge-reactomancien/
-│   └── [05-*, 06-*, etc.]
+│   ├── 05-contexte/
+│   └── [06-*, etc.]                   (à venir)
 │
 ├── 📁 projets-complets/                 ← Projets du début à la fin
 │   ├── 01-hero-gallery/

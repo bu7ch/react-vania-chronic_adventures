@@ -7,7 +7,7 @@
 
 Bienvenue dans React-vania Chronicle Adventures ! Ce n'est pas un manuel technique ennuyeux. C'est une **quête initiatique** où chaque concept React devient une mécanique de jeu, chaque exercice une bataille.
 
-**Langue :** Français | **Dernière mise à jour :** Novembre 2026
+**Langue :** Français | **Dernière mise à jour :** Décembre 2026
 
 > 🚧 **État du cours :** les chapitres 1 à 5 sont disponibles ; le reste est à venir (voir la [feuille de route](./ROADMAP.md)).
 
@@ -323,7 +323,8 @@ Semaine 7-8 : Projet final : construire un jeu              (à venir)
 Jour 1 : Survole Ch 1-2
 Jour 2-3 : Ch 3 (Composants + Listes) en détail
 Jour 4-5 : Ch 4 + 4.5 (État + technique)
-Jour 6-7 : Projets
+Jour 6 : Ch 5 (Contexte)
+Jour 7 : Projets (à venir)
 ```
 
 **Tempo :** 1 week, 20-25h total
@@ -518,4 +519,4 @@ Tu as tout ce qu'il te faut pour devenir un maître du React. Suis les chapitres
 
 *"Un apprenant aujourd'hui, un créateur demain."* — bu7ch
 
-**Dernière mise à jour :** Novembre 2026 | **Mainteneur :** [@bu7ch](https://github.com/bu7ch)
+**Dernière mise à jour :** Décembre 2026 | **Mainteneur :** [@bu7ch](https://github.com/bu7ch)

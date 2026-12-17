@@ -418,7 +418,7 @@ function QuestActions({ questId, done }) {
   // ...
 ```
 
-Si quelqu'un utilise ce composant **hors** du `QuestsProvider` (un oubli très courant, par exemple dans un nouveau fichier de test ou après un déplacement), `useContext` renvoie la valeur par défaut, `null`. Et le destructuring de `null` plante, avec un message qui ne t'aide pas (le texte exact varie un peu selon le navigateur ; dans Chrome, il ressemble à ceci) :
+Si quelqu'un utilise ce composant **hors** du `QuestsProvider` (un oubli très courant, par exemple après un déplacement), `useContext` renvoie la valeur par défaut, `null`. Et le destructuring de `null` plante, avec un message qui ne t'aide pas (le texte exact varie un peu selon le navigateur ; dans Chrome, il ressemble à ceci) :
 
 ```
 TypeError: Cannot destructure property 'toggleQuest' of 'useContext(...)' as it is null.
