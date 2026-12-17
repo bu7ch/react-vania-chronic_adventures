@@ -67,7 +67,7 @@ body {
 }
 
 /* Une seule colonne centrée pour le bandeau, le contenu et le pied de page :
-   72ch de texte, plus la gouttière de chaque côté */
+   la largeur de lecture (--column), plus la gouttière de chaque côté */
 .site-cam,
 .page,
 .site-footer {
@@ -309,15 +309,22 @@ a:focus-visible {
    Une boîte en position: relative reçoit quatre crochets dessinés par ::before ;
    leur couleur suit --edge (blanc = stable, jaune = suivi, rouge = danger).
    Le contenu Markdown ne peut pas porter de classe : pour encadrer pre, blockquote…,
-   ajouter leur sélecteur aux deux règles ci-dessous (« .bracketed, .page > pre » et
-   « .bracketed::before, .page > pre::before »), puis régler --edge sur la boîte. */
+   ajouter leur sélecteur aux deux règles ci-dessous, puis régler --edge sur la boîte.
+   Une boîte qui défile (overflow) ne doit pas porter les crochets : ils défileraient
+   avec le contenu. On les met sur son enveloppe fixe (div.highlighter-rouge pour le code). */
 
-.bracketed {
+.bracketed,
+.page div.highlighter-rouge,
+.page blockquote,
+.page details {
   --edge: var(--text);
   position: relative;
 }
 
-.bracketed::before {
+.bracketed::before,
+.page div.highlighter-rouge::before,
+.page blockquote::before,
+.page details::before {
   content: "";
   position: absolute;
   inset: var(--bracket-inset);
@@ -332,6 +339,222 @@ a:focus-visible {
     var(--b) bottom left / 2px var(--bracket) no-repeat,
     var(--b) bottom right / var(--bracket) 2px no-repeat,
     var(--b) bottom right / 2px var(--bracket) no-repeat;
+}
+
+/* ---------- Code : un écran de la Machine ----------
+   Kramdown/Rouge produit div.highlighter-rouge > div.highlight > pre.highlight > code.
+   L'enveloppe porte le panneau et les crochets blancs (elle ne défile pas) ;
+   le pre défile horizontalement, sans retour à la ligne, sans faire déborder la page. */
+
+/* Code en ligne (kramdown lui donne aussi la classe highlighter-rouge : viser code, pas la classe) */
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--line);
+  background: var(--panel-raised);
+  /* hérite : blanc dans le texte, jaune dans un lien suivi */
+  color: inherit;
+  font-size: 0.88em;
+  /* un identifiant long peut se couper plutôt que d'élargir la page */
+  overflow-wrap: anywhere;
+}
+
+/* Un identifiant garde sa casse, même dans un titre ou un en-tête de tableau en majuscules */
+:is(h1, h2, h3, th) code {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+pre {
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--scanlines-panel);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+.page div.highlighter-rouge {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--scanlines-panel);
+}
+
+.page div.highlighter-rouge .highlight {
+  margin: 0;
+}
+
+/* le pre interne laisse le panneau à l'enveloppe ; padding assez large pour
+   que la première et la dernière ligne passent hors des crochets */
+.page div.highlighter-rouge pre {
+  margin: 0;
+  padding: 1.35rem 1.5rem;
+  border: 0;
+  background: none;
+}
+
+/* Coloration Rouge : chaque teinte ≥ 4.5:1 sur --panel (voir le rapport de la tâche 3).
+   Jaune = mots-clés (ce que la Machine suit), gris = commentaires et ponctuation,
+   blanc = noms, une teinte phosphore pour les valeurs littérales, un bleu pâle pour les attributs. */
+.highlight {
+  color: var(--text);
+}
+
+.highlight :is(.k, .kd, .kc, .kn, .kp, .kr, .kt, .ow) {
+  color: var(--signal);
+}
+
+.highlight :is(.c, .c1, .cm, .cs, .cp, .cpf, .ch, .cd) {
+  color: var(--label);
+  font-style: italic;
+}
+
+.highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .dl, .sh, .sx, .sr, .ss, .se,
+  .m, .mi, .mf, .mh, .mo, .mb, .il, .gi) {
+  color: #9fdcc4;
+}
+
+/* les accolades d'interpolation ${ } et { } du JSX restent de la ponctuation */
+.highlight .si {
+  color: var(--muted);
+}
+
+.highlight :is(.nf, .fm, .nc, .nt, .nb, .bp) {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.highlight :is(.na, .nd, .nl) {
+  color: #b4c3ff;
+}
+
+.highlight :is(.nx, .n, .nv, .vi, .vg, .vc, .nn, .ni, .no) {
+  color: var(--text);
+}
+
+.highlight :is(.o, .p) {
+  color: var(--muted);
+}
+
+.highlight :is(.err, .gd, .gr, .gt) {
+  color: var(--threat-text);
+}
+
+.highlight :is(.gh, .gu) {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.highlight .gs {
+  font-weight: 700;
+}
+
+.highlight .ge {
+  font-style: italic;
+}
+
+/* ---------- Citations : un panneau suivi, crochets jaunes ---------- */
+
+.page blockquote {
+  --edge: var(--signal);
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--scanlines-panel);
+  color: var(--text);
+}
+
+.page blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Tableaux : relevés en colonnes ----------
+   Sans JavaScript, pas d'enveloppe possible : le tableau lui-même devient le bloc
+   qui défile (display: block), sa grille interne garde la largeur du contenu. */
+
+.page table {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.page :is(th, td) {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.page th {
+  background: var(--panel);
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.page td {
+  color: var(--text);
+}
+
+/* ---------- Détails repliables ---------- */
+
+.page details {
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--scanlines-panel);
+}
+
+.page details[open] {
+  padding-bottom: 1.25rem;
+}
+
+.page summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page summary::marker {
+  color: var(--signal);
+}
+
+.page summary:hover {
+  color: var(--signal);
+}
+
+.page summary:focus-visible {
+  color: var(--signal);
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.page details > :last-child {
+  margin-bottom: 0;
 }
 
 /* ---------- Pied de page : la fin du flux ---------- */
