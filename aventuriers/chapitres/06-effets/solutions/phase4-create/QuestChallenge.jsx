@@ -56,7 +56,7 @@ function QuestChallenge() {
     <div className="challenge">
       {secondsLeft === 0 && <p className="challenge-failed">💀 Temps écoulé : défi échoué !</p>}
       <button type="button" onClick={() => setSecondsLeft(CHALLENGE_SECONDS)}>
-        {secondsLeft === 0 ? "Relancer le défi" : "Lancer le défi (30 s)"}
+        {secondsLeft === 0 ? "Relancer le défi" : `Lancer le défi (${CHALLENGE_SECONDS} s)`}
       </button>
     </div>
   );

@@ -67,10 +67,12 @@ function Carnet() {
   // ⭐ BONUS : ÉCRIRE le registre. Deux EFFETS : on sort de React pour toucher le navigateur.
   // Un effet par donnée, chacun avec SA dépendance : changer de filtre ne réécrit pas
   // l'aventurier. Rien ne reste en marche après eux : pas de nettoyage.
+  // Le tiroir du filtre. [filter] : seule valeur lue.
   useEffect(() => {
     localStorage.setItem(FILTER_KEY, filter);
   }, [filter]);
 
+  // Le tiroir de l'aventurier actif. [activeAdventurer] : seule valeur lue. Pas de nettoyage.
   useEffect(() => {
     localStorage.setItem(ADVENTURER_KEY, activeAdventurer);
   }, [activeAdventurer]);

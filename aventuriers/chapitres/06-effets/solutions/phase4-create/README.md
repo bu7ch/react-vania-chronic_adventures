@@ -22,7 +22,7 @@ Le point de départ est le Carnet qui se souvient ([`carnet-memoire/`](../../pro
 | [`QuestsProvider.jsx`](./QuestsProvider.jsx) | ⭐ BONUS. Les quêtes ont un `assignee`, et `assignQuest` rejoint les trois autres fonctions |
 | [`App.jsx`](./App.jsx) | ⭐ BONUS. La liste déroulante de l'aventurier actif et son compte ; le filtre et l'aventurier actif relus et écrits dans le registre |
 
-Sans le bonus, le défi ne touche que **trois** fichiers : `QuestChallenge.jsx` (créé), `QuestCard.jsx` (une ligne) et `App.css`.
+Sans le bonus, le défi ne touche que **trois** fichiers : `QuestChallenge.jsx` (créé), `QuestCard.jsx` (une ligne d'affichage et son import) et `App.css`.
 
 ```
 App                       ← pose QuestsProvider
@@ -87,7 +87,7 @@ Le message d'échec s'affiche donc **une seule fois** (exigence 4) : il n'est é
 - **`if (!running) return;`** : sans défi, l'effet n'installe rien, donc il n'a rien à nettoyer.
 - **`Math.max(current - 1, 0)` est une liberté**, une prudence en plus : le temps ne peut pas passer sous 0, même si deux battements arrivaient avant le rendu suivant. Dès que `secondsLeft` atteint 0, `running` devient faux, et le nettoyage arrête le minuteur.
 
-**`StrictMode` ne t'aidera pas ici, et c'était le deuxième piège.** Le défi démarre sur un **clic**, dans une carte déjà affichée : ce n'est pas un montage, donc pas de répétition « installer, nettoyer, installer ». Sans le `return () => clearInterval(timerId)`, le premier défi semblerait parfait. Mais abandonne, puis relance : l'ancien minuteur tourne encore, et le temps baisse de **deux** secondes par seconde. C'est pour ça que la consigne demande de tester exprès ce scénario.
+**`StrictMode` ne t'aidera pas ici, et c'était le deuxième piège.** Le défi démarre sur un **clic**, dans une carte déjà affichée : ce n'est pas un montage, donc pas de répétition « installer, nettoyer, installer ». Sans le `return () => clearInterval(timerId)`, le premier défi semblerait parfait. Mais abandonne, puis relance : l'ancien minuteur tourne encore, et le temps baisse de **deux** secondes par seconde. Pire : même sans relancer, le minuteur abandonné continue de battre. À son battement suivant, il calcule `Math.max(null - 1, 0)`, soit 0, et « 💀 Temps écoulé : défi échoué ! » s'affiche environ une seconde après l'abandon. C'est pour ça que la consigne demande de tester exprès ce scénario.
 
 **Pas de sauvegarde du temps restant.** `QuestChallenge` n'écrit rien dans le registre : le défi est un état d'interface, de courte durée. Au rechargement, `useState(null)` repart de zéro : aucun défi, et les quêtes sont toujours là, relues par `loadQuests` (exigence 7).
 
@@ -130,10 +130,12 @@ L'**écriture**, dans un effet par donnée, chacun avec **sa** dépendance : cha
   // ⭐ BONUS : ÉCRIRE le registre. Deux EFFETS : on sort de React pour toucher le navigateur.
   // Un effet par donnée, chacun avec SA dépendance : changer de filtre ne réécrit pas
   // l'aventurier. Rien ne reste en marche après eux : pas de nettoyage.
+  // Le tiroir du filtre. [filter] : seule valeur lue.
   useEffect(() => {
     localStorage.setItem(FILTER_KEY, filter);
   }, [filter]);
 
+  // Le tiroir de l'aventurier actif. [activeAdventurer] : seule valeur lue. Pas de nettoyage.
   useEffect(() => {
     localStorage.setItem(ADVENTURER_KEY, activeAdventurer);
   }, [activeAdventurer]);

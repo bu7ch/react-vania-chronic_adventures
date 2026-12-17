@@ -47,6 +47,7 @@ export function QuestsProvider({ children }) {
   // Un rendu doit rester un simple calcul, sans rien modifier autour de lui.
   // Dépendances [quests] : l'effet s'exécute après le premier rendu (deux fois en développement,
   // à cause de StrictMode), puis après chaque rendu où `quests` a changé.
+  // Pas de nettoyage : rien ne reste en marche, rien à arrêter.
   useEffect(() => {
     // JSON.stringify transforme le tableau en texte : localStorage ne sait garder que du texte.
     localStorage.setItem(STORAGE_KEY, JSON.stringify(quests));

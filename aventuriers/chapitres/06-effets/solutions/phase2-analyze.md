@@ -173,14 +173,20 @@ La lecture devient la **valeur de départ** de l'état, par **initialisation par
 ```jsx
 import { useState } from "react";
 
+const defaultHero = { name: "Aria", level: 1 };
+
 // ✅ Lire le registre n'est pas un effet : c'est la valeur de DÉPART de l'état.
 // On la calcule une seule fois, avec l'initialisation paresseuse.
 function loadHero() {
   try {
     const saved = localStorage.getItem("react-vania:hero");
-    return saved === null ? { name: "Aria", level: 1 } : JSON.parse(saved);
+    if (saved === null) return defaultHero; // première visite
+    const parsed = JSON.parse(saved);
+    // Il faut un objet : `5` ou `null` ne sont pas des fiches. typeof null vaut aussi
+    // "object", d'où le second test.
+    return typeof parsed === "object" && parsed !== null ? parsed : defaultHero;
   } catch {
-    return { name: "Aria", level: 1 }; // texte illisible
+    return defaultHero; // texte illisible
   }
 }
 
@@ -191,9 +197,9 @@ export default function Bug4() {
 }
 ```
 
-Un seul affichage, juste dès le début : `Fiche : Aria, niveau 1`. Une fiche sauvegardée (par exemple `{"name":"Bran","level":4}`) est relue ; un texte illisible ramène Aria, sans erreur. Plus d'état `null`, plus de message d'attente, plus d'effet.
+Un seul affichage, juste dès le début : `Fiche : Aria, niveau 1`. Une fiche sauvegardée (par exemple `{"name":"Bran","level":4}`) est relue ; un texte illisible, ou une valeur qui n'est pas un objet, ramène Aria, sans erreur. Plus d'état `null`, plus de message d'attente, plus d'effet.
 
-Cette version ne vérifie pas la **forme** du texte relu : un registre qui contient `5` donnerait `Fiche : , niveau `. Le `loadQuests` du Carnet va plus loin avec `Array.isArray`. Pour cette fiche, ce n'est pas demandé.
+Le test `typeof parsed === "object" && parsed !== null` compte. Sans lui, un registre qui contient `null` ferait **planter** la fiche : `JSON.parse("null")` renvoie `null`, et lire `hero.name` sur `null` lance une erreur. Avec lui, `null` ou `5` ramènent Aria. Le test reste léger : un tableau passerait (`typeof [1, 2]` vaut aussi `"object"`) et afficherait une fiche vide, sans planter. Le `loadQuests` du Carnet, lui, vérifie la forme exacte avec `Array.isArray`.
 
 ---
 
