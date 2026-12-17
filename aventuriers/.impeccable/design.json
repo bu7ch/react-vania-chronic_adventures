@@ -1,423 +1,467 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-23T14:46:56.504675+00:00",
+  "generatedAt": "2026-12-17T13:49:08.697170+00:00",
   "title": "Design System: React.js pour les aventuriers (demos)",
   "extensions": {
     "colorMeta": {
-      "ink": {
+      "void": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#070d17",
+        "displayName": "Void",
+        "canonical": "#07080a",
+        "purpose": "Page ground and input fill.",
         "tonalRamp": [
-          "#020406",
-          "#04070d",
-          "#060b13",
-          "#1e242d",
-          "#4d5259",
-          "#7c7f85",
-          "#abadb0",
-          "#c7c8cb"
-        ]
-      },
-      "ink-lower": {
-        "role": "neutral",
-        "displayName": "Ink Lower",
-        "canonical": "#0a1424",
-        "tonalRamp": [
-          "#03050a",
-          "#050b14",
-          "#08101d",
-          "#212a39",
-          "#4f5762",
-          "#7e838b",
-          "#acafb5",
-          "#c8cace"
+          "#0a0b0d",
+          "#242527",
+          "#414244",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c9c9ca",
+          "#eeeeef"
         ]
       },
       "panel": {
         "role": "neutral",
-        "displayName": "Slate Panel",
-        "canonical": "#101e33",
+        "displayName": "Panel",
+        "canonical": "#0e1013",
+        "purpose": "Every camera screen (.card).",
         "tonalRamp": [
-          "#04080e",
-          "#09101c",
-          "#0d192a",
-          "#273346",
-          "#545e6d",
-          "#818893",
-          "#aeb3ba",
-          "#c9ccd1"
+          "#090b0e",
+          "#232528",
+          "#404245",
+          "#606164",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeef0"
         ]
       },
       "panel-raised": {
         "role": "neutral",
-        "displayName": "Raised Panel",
-        "canonical": "#172b47",
+        "displayName": "Panel Raised",
+        "canonical": "#15181d",
+        "purpose": "Button hover fill.",
         "tonalRamp": [
-          "#060c13",
-          "#0d1727",
-          "#13233a",
-          "#2d3f58",
-          "#59677b",
-          "#858f9e",
-          "#b0b7c1",
-          "#cbcfd5"
+          "#090b10",
+          "#22252a",
+          "#3f4247",
+          "#5f6165",
+          "#808286",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#edeef0"
         ]
       },
-      "field": {
+      "line": {
         "role": "neutral",
-        "displayName": "Field",
-        "canonical": "#0a1626",
+        "displayName": "Seam",
+        "canonical": "#262a31",
+        "purpose": "1px panel border, header and footer rules.",
         "tonalRamp": [
-          "#03060a",
-          "#050c15",
-          "#08121f",
-          "#212c3a",
-          "#4f5863",
-          "#7e848c",
-          "#acb0b5",
-          "#c8cace"
+          "#080b10",
+          "#21252c",
+          "#3e4249",
+          "#5e6167",
+          "#7f8288",
+          "#a3a5a9",
+          "#c7c9cc",
+          "#edeef1"
         ]
       },
-      "cyan": {
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Seam Strong",
+        "canonical": "#3a3f47",
+        "purpose": "Input and disabled borders, dashed Renvoyer border.",
+        "tonalRamp": [
+          "#080b10",
+          "#21252c",
+          "#3d424a",
+          "#5d6169",
+          "#7e8389",
+          "#a2a5ab",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffd600",
+        "purpose": "Tracked or primary: submit fill, active filter, tracked brackets, focus ring.",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2c2507",
+          "#4e410b",
+          "#73600e",
+          "#99810e",
+          "#c2a30c",
+          "#ecc605",
+          "#ffefb2"
+        ]
+      },
+      "signal-hover": {
+        "role": "primary",
+        "displayName": "Signal Hover",
+        "canonical": "#ffe34d",
+        "purpose": "Hover fill of the yellow submit.",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2a250c",
+          "#4a421a",
+          "#6d6225",
+          "#938330",
+          "#baa53b",
+          "#e2ca46",
+          "#fff0a5"
+        ]
+      },
+      "signal-ink": {
+        "role": "primary",
+        "displayName": "Signal Ink",
+        "canonical": "#07080a",
+        "purpose": "Text on yellow and on the red K.O. tag.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#414244",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "threat": {
         "role": "secondary",
-        "displayName": "Console Cyan",
-        "canonical": "#5ad2e6",
+        "displayName": "Threat Red",
+        "canonical": "#ff3b3b",
+        "purpose": "Danger only: warning and K.O. brackets, danger borders, K.O. tag.",
         "tonalRamp": [
-          "#19393f",
-          "#31737d",
-          "#4aacbc",
-          "#6ad6e8",
-          "#89dfed",
-          "#a8e7f2",
-          "#c7f0f7",
-          "#daf5f9"
+          "#1e0001",
+          "#4c0305",
+          "#81000b",
+          "#b31a1f",
+          "#e83132",
+          "#fc766c",
+          "#fcb4ac",
+          "#fee9e6"
         ]
       },
-      "cyan-dim": {
+      "threat-text": {
         "role": "secondary",
-        "displayName": "Cyan Dim",
-        "canonical": "#2f7f93",
+        "displayName": "Threat Text",
+        "canonical": "#ff8a8a",
+        "purpose": "Every red text (warning, danger button labels).",
         "tonalRamp": [
-          "#0d2328",
-          "#1a4550",
-          "#266878",
-          "#438b9d",
-          "#6aa3b2",
-          "#91bbc6",
-          "#b9d4da",
-          "#d0e2e7"
-        ]
-      },
-      "gold": {
-        "role": "primary",
-        "displayName": "Rune Gold",
-        "canonical": "#e6b84a",
-        "tonalRamp": [
-          "#3f3214",
-          "#7d6428",
-          "#bc973d",
-          "#e8bf5b",
-          "#edcc7d",
-          "#f2da9f",
-          "#f7e7c2",
-          "#f9efd6"
-        ]
-      },
-      "gold-hover": {
-        "role": "primary",
-        "displayName": "Lit Gold",
-        "canonical": "#f2c963",
-        "tonalRamp": [
-          "#42371b",
-          "#846e36",
-          "#c6a451",
-          "#f3ce72",
-          "#f6d88f",
-          "#f8e2ad",
-          "#fbedca",
-          "#fcf3dc"
-        ]
-      },
-      "gold-ink": {
-        "role": "primary",
-        "displayName": "Gold Ink",
-        "canonical": "#1a1405",
-        "tonalRamp": [
-          "#070501",
-          "#0e0b03",
-          "#151004",
-          "#302a1d",
-          "#5b574c",
-          "#86837b",
-          "#b1afaa",
-          "#cbcac7"
-        ]
-      },
-      "ember": {
-        "role": "tertiary",
-        "displayName": "Ember",
-        "canonical": "#ff8f7a",
-        "tonalRamp": [
-          "#462721",
-          "#8b4e43",
-          "#d17564",
-          "#ff9a87",
-          "#ffafa0",
-          "#ffc4b9",
-          "#ffd9d2",
-          "#ffe6e1"
+          "#180505",
+          "#3c1819",
+          "#653030",
+          "#904949",
+          "#be6464",
+          "#ee8080",
+          "#fcb3b1",
+          "#ffe8e7"
         ]
       },
       "text": {
         "role": "neutral",
-        "displayName": "Console White",
-        "canonical": "#e6f1f7",
+        "displayName": "Stable White",
+        "canonical": "#e8eaee",
+        "purpose": "Body text, headings, healthy health fill, resting (stable) brackets.",
         "tonalRamp": [
-          "#3f4243",
-          "#7d8387",
-          "#bcc5ca",
-          "#e8f2f8",
-          "#edf5f9",
-          "#f2f8fb",
-          "#f7fafc",
-          "#f9fcfd"
+          "#0b0b0c",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a8",
+          "#c7c9cc",
+          "#eceef2"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted Cyan-Grey",
-        "canonical": "#8fb4c6",
+        "displayName": "Muted",
+        "canonical": "#c9ced6",
+        "purpose": "Subtitles, K.O. headings, default button border.",
         "tonalRamp": [
-          "#273136",
-          "#4e626c",
-          "#7593a2",
-          "#9abbcb",
-          "#afc9d6",
-          "#c4d7e1",
-          "#d9e6ec",
-          "#e6eef2"
+          "#0a0b0c",
+          "#242527",
+          "#404245",
+          "#5f6165",
+          "#7f8288",
+          "#a1a5ac",
+          "#c5c9d1",
+          "#eaeff6"
         ]
       },
-      "placeholder": {
+      "label": {
         "role": "neutral",
-        "displayName": "Placeholder",
-        "canonical": "#7da0b2",
+        "displayName": "Label Grey",
+        "canonical": "#9aa0aa",
+        "purpose": "Labels, readout, placeholders, disabled labels, footer.",
         "tonalRamp": [
-          "#222c31",
-          "#445761",
-          "#668392",
-          "#89a9b9",
-          "#a2bbc8",
-          "#bacdd6",
-          "#d3dfe5",
-          "#e2eaee"
+          "#0a0b0d",
+          "#232529",
+          "#3f4247",
+          "#5d6168",
+          "#7d838b",
+          "#9fa5af",
+          "#c4c9d2",
+          "#eaeff6"
         ]
       },
-      "slate": {
+      "cell-off": {
         "role": "neutral",
-        "displayName": "Dead Slate",
-        "canonical": "#4a5b6b",
+        "displayName": "Cell Off",
+        "canonical": "#1d2026",
+        "purpose": "Unlit health segments.",
         "tonalRamp": [
-          "#14191d",
-          "#28323a",
-          "#3d4a58",
-          "#5b6a79",
-          "#7d8995",
-          "#9fa8b1",
-          "#c2c7cd",
-          "#d6dade"
-        ]
-      },
-      "scrollbar": {
-        "role": "neutral",
-        "displayName": "Scrollbar",
-        "canonical": "#2b4a66",
-        "tonalRamp": [
-          "#0c141c",
-          "#172838",
-          "#233d53",
-          "#3f5b74",
-          "#677d91",
-          "#8f9fae",
-          "#b7c2cb",
-          "#cfd6dc"
+          "#090b10",
+          "#22252b",
+          "#3f4248",
+          "#5f6166",
+          "#808287",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#edeef0"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page h1, gold Cinzel."
+        "purpose": "Page h1, uppercase."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Hero names and panel titles (h2)."
+        "purpose": "h2: hero names, column titles; muted on K.O."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3: quest names."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All running text, max 70ch."
+        "purpose": "Running text, 70ch max."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Outline buttons."
+      },
+      "action-primary": {
+        "displayName": "Action Primary",
+        "purpose": "Submit and Réinitialiser, uppercase."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Buttons and form labels."
+        "purpose": "Form labels, uppercase; .warning at 0.85rem."
       },
-      "footnote": {
-        "displayName": "Footnote",
-        "purpose": "Footer."
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Camera line in the header, footer."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "K.O. tag."
       }
     },
-    "shadows": [
+    "colorExtras": [
       {
-        "name": "panel-drop",
-        "value": "drop-shadow(0 10px 14px rgba(0,0,0,0.45))",
-        "purpose": "Filter shadow that follows the cut corners of every panel."
+        "name": "threat-seam",
+        "value": "rgba(255, 59, 59, 0.45)",
+        "purpose": "K.O. card border."
       },
       {
-        "name": "page-wash",
-        "value": "radial-gradient(ellipse 900px 380px at 50% -6%, rgba(230,184,74,0.13), transparent 70%)",
-        "purpose": "Ambient gold light at the top of the body background; not an elevation cue."
+        "name": "scanline-ground",
+        "value": "repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px)",
+        "purpose": "Body background texture."
+      },
+      {
+        "name": "scanline-panel",
+        "value": "repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px)",
+        "purpose": ".card background texture."
       }
     ],
+    "shadows": [],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The only easing: 0.2s buttons, 0.4s panels, 0.6s health width."
+        "purpose": "The only easing."
+      },
+      {
+        "name": "press",
+        "value": "0.15s",
+        "purpose": "Button translateY(1px)."
+      },
+      {
+        "name": "button-colour",
+        "value": "0.2s",
+        "purpose": "Button background and border."
+      },
+      {
+        "name": "bracket-colour",
+        "value": "0.25s",
+        "purpose": "Card border/bracket state change."
+      },
+      {
+        "name": "recede",
+        "value": "0.3s",
+        "purpose": "Sibling cards fade to 0.6 opacity."
+      },
+      {
+        "name": "health-width",
+        "value": "0.5s",
+        "purpose": "Health fill width."
       },
       {
         "name": "cells-in",
-        "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1) both; clip-path inset(0 100% 0 0) to inset(0)",
-        "purpose": "Health cells light left to right when a card appears. All motion disabled under prefers-reduced-motion."
+        "value": "0.8s clip-path inset(0 100% 0 0) to inset(0)",
+        "purpose": "Segments light left to right on mount."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all transitions and animations none",
+        "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [],
-    "shapes": [
-      {
-        "name": "cut",
-        "value": "16px",
-        "purpose": "Diagonal corner cut on panels (top-left, bottom-right)."
-      },
-      {
-        "name": "lean",
-        "value": "10px",
-        "purpose": "Parallelogram lean of buttons."
-      }
-    ]
+    "rootVariables": ":root{--void:#07080a;--panel:#0e1013;--panel-raised:#15181d;--line:#262a31;--line-strong:#3a3f47;--signal:#ffd600;--signal-ink:#07080a;--threat:#ff3b3b;--threat-text:#ff8a8a;--text:#e8eaee;--muted:#c9ced6;--label:#9aa0aa;--cell-off:#1d2026;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-display:'Barlow Semi Condensed','Arial Narrow',sans-serif;--font-body:'Atkinson Hyperlegible Next',system-ui,sans-serif;--font-mono:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,monospace;}"
   },
   "components": [
     {
-      "name": "Secondary Button",
+      "name": "Default Button",
       "kind": "button",
       "refersTo": "button",
-      "description": "Cyan parallelogram outline on a slate fill; the quiet default action.",
-      "html": "<button class=\"ds-btn\">Blesser</button>",
-      "css": ".ds-btn{position:relative;isolation:isolate;border:0;background:none;padding:.45rem .95rem;font:700 1.15rem Rajdhani,system-ui,sans-serif;letter-spacing:.02em;color:var(--cyan);cursor:pointer}.ds-btn::before,.ds-btn::after{content:'';position:absolute;z-index:-1;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.ds-btn::before{inset:0;background:var(--cyan)}.ds-btn::after{inset:1px;background:var(--panel);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.ds-btn:hover::after{background:var(--panel-raised)}.ds-btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}"
+      "description": "Outline action; the default for every button that is not the submit.",
+      "html": "<button class=\"ds-btn\">Soigner</button>",
+      "css": ".ds-btn{appearance:none;min-height:44px;padding:0.45rem 1rem;border:1px solid #c9ced6;border-radius:0;background:transparent;color:#e8eaee;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.05rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(0.16,1,0.3,1),border-color .2s cubic-bezier(0.16,1,0.3,1),transform .15s cubic-bezier(0.16,1,0.3,1);}.ds-btn:hover:not(:disabled){background:#15181d;border-color:#ffd600;}.ds-btn:active:not(:disabled){transform:translateY(1px);}.ds-btn:focus-visible{outline:2px solid #ffd600;outline-offset:3px;}"
     },
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Solid rune-gold parallelogram; the single primary action (Soigner, submit). When disabled it retreats to the muted, slate-edged look.",
-      "html": "<button class=\"ds-btn-primary\">Soigner</button>",
-      "css": ".ds-btn-primary{position:relative;isolation:isolate;border:0;background:none;padding:.45rem .95rem;font:700 1.15rem Rajdhani,system-ui,sans-serif;letter-spacing:.02em;color:var(--gold-ink);cursor:pointer}.ds-btn-primary::before,.ds-btn-primary::after{content:'';position:absolute;z-index:-1;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.ds-btn-primary::before{inset:0;background:var(--gold)}.ds-btn-primary::after{inset:1px;background:var(--gold);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.ds-btn-primary:hover::after{background:var(--gold-hover)}.ds-btn-primary:focus-visible{outline:2px solid var(--gold);outline-offset:4px} .ds-btn-primary[disabled]{color:var(--muted);cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:2px}.ds-btn-primary[disabled]::before{background:var(--slate)}.ds-btn-primary[disabled]::after{background:var(--panel)}"
+      "description": "The one filled action: button[type=submit].",
+      "html": "<button class=\"ds-btn ds-btn-primary\" type=\"submit\">Recruter</button>",
+      "css": ".ds-btn{appearance:none;min-height:44px;padding:0.45rem 1rem;border:1px solid #c9ced6;border-radius:0;background:transparent;color:#e8eaee;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.05rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(0.16,1,0.3,1),border-color .2s cubic-bezier(0.16,1,0.3,1),transform .15s cubic-bezier(0.16,1,0.3,1);}.ds-btn:hover:not(:disabled){background:#15181d;border-color:#ffd600;}.ds-btn:active:not(:disabled){transform:translateY(1px);}.ds-btn:focus-visible{outline:2px solid #ffd600;outline-offset:3px;}.ds-btn-primary{background:#ffd600;border-color:#ffd600;color:#07080a;font-family:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}.ds-btn-primary:hover:not(:disabled){background:#ffe34d;border-color:#ffe34d;}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive outline (Blesser, Supprimer); label names the harm.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Blesser</button>",
+      "css": ".ds-btn{appearance:none;min-height:44px;padding:0.45rem 1rem;border:1px solid #c9ced6;border-radius:0;background:transparent;color:#e8eaee;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.05rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(0.16,1,0.3,1),border-color .2s cubic-bezier(0.16,1,0.3,1),transform .15s cubic-bezier(0.16,1,0.3,1);}.ds-btn:hover:not(:disabled){background:#15181d;border-color:#ffd600;}.ds-btn:active:not(:disabled){transform:translateY(1px);}.ds-btn:focus-visible{outline:2px solid #ffd600;outline-offset:3px;}.ds-btn-danger{border-color:#ff3b3b;color:#ff8a8a;}.ds-btn-danger:hover:not(:disabled){color:#e8eaee;}"
     },
     {
       "name": "Disabled Button",
       "kind": "button",
       "refersTo": "button-disabled",
-      "description": "Struck-through label with a slate outline and panel face; never merely greyed. Also the state of a disabled primary.",
-      "html": "<button class=\"ds-btn-disabled\" disabled>Blesser</button>",
-      "css": ".ds-btn-disabled{position:relative;isolation:isolate;border:0;background:none;padding:.45rem .95rem;font:700 1.15rem Rajdhani,system-ui,sans-serif;letter-spacing:.02em;color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;cursor:not-allowed}.ds-btn-disabled::before,.ds-btn-disabled::after{content:'';position:absolute;z-index:-1;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.ds-btn-disabled::before{inset:0;background:var(--slate)}.ds-btn-disabled::after{inset:1px;background:var(--panel);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.ds-btn-disabled:hover::after{background:var(--panel-raised)}.ds-btn-disabled:focus-visible{outline:2px solid var(--gold);outline-offset:4px}"
+      "description": "Struck through and receded, never grey alone.",
+      "html": "<button class=\"ds-btn\" disabled>Soigner</button>",
+      "css": ".ds-btn{appearance:none;min-height:44px;padding:0.45rem 1rem;border:1px solid #c9ced6;border-radius:0;background:transparent;color:#e8eaee;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.05rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(0.16,1,0.3,1),border-color .2s cubic-bezier(0.16,1,0.3,1),transform .15s cubic-bezier(0.16,1,0.3,1);}.ds-btn:hover:not(:disabled){background:#15181d;border-color:#ffd600;}.ds-btn:active:not(:disabled){transform:translateY(1px);}.ds-btn:focus-visible{outline:2px solid #ffd600;outline-offset:3px;}.ds-btn:disabled{background:transparent;border-color:#3a3f47;color:#9aa0aa;text-decoration:line-through;text-decoration-thickness:2px;cursor:not-allowed;}"
     },
     {
-      "name": "Hero Panel",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Opaque slate panel with two cut corners, cyan-dim hairline and soft drop shadow.",
-      "html": "<div class=\"ds-card\"><h2>Aldric</h2><p>Paladin</p><div class=\"ds-bar\"><div class=\"ds-bar-fill\"></div></div></div>",
-      "css": ".ds-card{position:relative;isolation:isolate;padding:1.25rem 1.5rem 1.35rem;color:var(--text);font-family:Rajdhani,system-ui,sans-serif;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}.ds-card::before,.ds-card::after{content:'';position:absolute;z-index:-1}.ds-card::before{inset:0;background:var(--cyan-dim);clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}.ds-card::after{inset:1px;background:var(--panel);clip-path:polygon(0 15.41px,15.41px 0,100% 0,100% calc(100% - 15.41px),calc(100% - 15.41px) 100%,0 100%)}.ds-card h2{font:700 1.55rem/1.2 Cinzel,Georgia,serif;letter-spacing:.03em;color:var(--gold);margin:0}.ds-card p{margin:0 0 .75rem;color:var(--muted)}.ds-bar{height:18px;background:rgba(90,210,230,.16);transform:skewX(-20deg);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%)}.ds-bar-fill{height:100%;width:70%;background:var(--cyan)}.ds-bar-alert .ds-bar-fill{background:var(--ember)} .ds-bar-fill{animation:ds-cells-in .9s cubic-bezier(.16,1,.3,1) both}@keyframes ds-cells-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){.ds-bar-fill{animation:none}}"
-    },
-    {
-      "name": "Hero Panel (alert)",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Critical health: fill turns ember, accompanied by a text warning.",
-      "html": "<div class=\"ds-card ds-bar-alert\"><h2>Brunhild</h2><p style=\"color:var(--ember);font-weight:700\">Santé critique</p><div class=\"ds-bar\"><div class=\"ds-bar-fill\" style=\"width:20%\"></div></div></div>",
-      "css": ".ds-card{position:relative;isolation:isolate;padding:1.25rem 1.5rem 1.35rem;color:var(--text);font-family:Rajdhani,system-ui,sans-serif;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}.ds-card::before,.ds-card::after{content:'';position:absolute;z-index:-1}.ds-card::before{inset:0;background:var(--cyan-dim);clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}.ds-card::after{inset:1px;background:var(--panel);clip-path:polygon(0 15.41px,15.41px 0,100% 0,100% calc(100% - 15.41px),calc(100% - 15.41px) 100%,0 100%)}.ds-card h2{font:700 1.55rem/1.2 Cinzel,Georgia,serif;letter-spacing:.03em;color:var(--gold);margin:0}.ds-card p{margin:0 0 .75rem;color:var(--muted)}.ds-bar{height:18px;background:rgba(90,210,230,.16);transform:skewX(-20deg);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%)}.ds-bar-fill{height:100%;width:70%;background:var(--cyan)}.ds-bar-alert .ds-bar-fill{background:var(--ember)} .ds-bar-fill{animation:ds-cells-in .9s cubic-bezier(.16,1,.3,1) both}@keyframes ds-cells-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){.ds-bar-fill{animation:none}}"
-    },
-    {
-      "name": "Hero Panel (K.O.)",
-      "kind": "card",
-      "refersTo": "card-ko",
-      "description": "No lit cell, dead-slate hairline, muted title.",
-      "html": "<div class=\"ds-card\"><h2 style=\"color:var(--muted)\">Corwin</h2><p>K.O.</p><div class=\"ds-bar\"><div class=\"ds-bar-fill\" style=\"width:0\"></div></div></div>",
-      "css": ".ds-card{position:relative;isolation:isolate;padding:1.25rem 1.5rem 1.35rem;color:var(--text);font-family:Rajdhani,system-ui,sans-serif;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}.ds-card::before,.ds-card::after{content:'';position:absolute;z-index:-1}.ds-card::before{inset:0;background:var(--slate);clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}.ds-card::after{inset:1px;background:var(--panel);clip-path:polygon(0 15.41px,15.41px 0,100% 0,100% calc(100% - 15.41px),calc(100% - 15.41px) 100%,0 100%)}.ds-card h2{font:700 1.55rem/1.2 Cinzel,Georgia,serif;letter-spacing:.03em;color:var(--gold);margin:0}.ds-card p{margin:0 0 .75rem;color:var(--muted)}.ds-bar{height:18px;background:rgba(90,210,230,.16);transform:skewX(-20deg);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%)}.ds-bar-fill{height:100%;width:70%;background:var(--cyan)}.ds-bar-alert .ds-bar-fill{background:var(--ember)} .ds-bar-fill{animation:ds-cells-in .9s cubic-bezier(.16,1,.3,1) both}@keyframes ds-cells-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){.ds-bar-fill{animation:none}}"
+      "name": "Active Filter",
+      "kind": "chip",
+      "refersTo": "filter-active",
+      "description": "The selected filter in .filter-bar takes the yellow fill.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-btn ds-active\">Toutes</button><button class=\"ds-btn\">En cours</button></div>",
+      "css": ".ds-btn{appearance:none;min-height:44px;padding:0.45rem 1rem;border:1px solid #c9ced6;border-radius:0;background:transparent;color:#e8eaee;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.05rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(0.16,1,0.3,1),border-color .2s cubic-bezier(0.16,1,0.3,1),transform .15s cubic-bezier(0.16,1,0.3,1);}.ds-btn:hover:not(:disabled){background:#15181d;border-color:#ffd600;}.ds-btn:active:not(:disabled){transform:translateY(1px);}.ds-btn:focus-visible{outline:2px solid #ffd600;outline-offset:3px;}.ds-filters{display:flex;flex-wrap:wrap;gap:.6rem;}.ds-active{background:#ffd600;border-color:#ffd600;color:#07080a;font-weight:700;}.ds-active:hover:not(:disabled){background:#ffd600;}"
     },
     {
       "name": "Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Square dark field with a 2px cyan underline that turns gold on focus.",
-      "html": "<input class=\"ds-input\" placeholder=\"Nom du héros\">",
-      "css": ".ds-input{font:500 1.15rem Rajdhani,system-ui,sans-serif;color:var(--text);background:var(--field);border:0;border-bottom:2px solid var(--cyan);border-radius:0;padding:.45rem .7rem}.ds-input::placeholder{color:#7da0b2}.ds-input:focus{border-bottom-color:var(--gold);outline:2px solid var(--gold);outline-offset:4px}"
+      "description": "Mono label over a boxed input on the void ground.",
+      "html": "<label class=\"ds-label\" for=\"ds-n\">Nom du héros</label><input class=\"ds-input\" id=\"ds-n\" placeholder=\"Ex : Lyra\">",
+      "css": ".ds-label{display:block;margin-bottom:.4rem;font-family:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,monospace;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9aa0aa;}.ds-input{font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.05rem;color:#e8eaee;background:#07080a;border:1px solid #3a3f47;border-radius:0;min-height:44px;padding:.45rem .8rem;box-sizing:border-box;caret-color:#ffd600;}.ds-input::placeholder{color:#9aa0aa;}.ds-input:focus{border-color:#ffd600;}.ds-input:focus-visible{outline:2px solid #ffd600;outline-offset:3px;}"
     },
     {
-      "name": "Title Ornament",
+      "name": "Camera Screen",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Signature panel: scanlines, seam, four corner brackets coloured by --edge; yellow when tracked.",
+      "html": "<article class=\"ds-card\" tabindex=\"0\"><h2>Lyra</h2><p>Archère · niveau 3</p><div class=\"ds-bar\"><div class=\"ds-bar-fill\" style=\"width:70%\"></div></div></article>",
+      "css": ".ds-card{--edge:#e8eaee;position:relative;padding:1.4rem 1.5rem 1.5rem;background-color:#0e1013;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.03) 0 1px,transparent 1px 3px);border:1px solid #262a31;color:#e8eaee;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;transition:border-color .25s cubic-bezier(0.16,1,0.3,1);}.ds-card::before{content:'';position:absolute;inset:6px;pointer-events:none;--b:linear-gradient(var(--edge),var(--edge));background:var(--b) top left/16px 2px no-repeat,var(--b) top left/2px 16px no-repeat,var(--b) top right/16px 2px no-repeat,var(--b) top right/2px 16px no-repeat,var(--b) bottom left/16px 2px no-repeat,var(--b) bottom left/2px 16px no-repeat,var(--b) bottom right/16px 2px no-repeat,var(--b) bottom right/2px 16px no-repeat;}.ds-card:hover,.ds-card:focus-within{--edge:#ffd600;}.ds-card h2{margin:0;font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:1.9rem;line-height:1;text-transform:uppercase;}.ds-card p{margin:0 0 .75rem;color:#c9ced6;}.ds-bar{height:12px;margin:.6rem 0 1rem;background:#1d2026;-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);}.ds-bar-fill{height:100%;background:#e8eaee;transition:width .5s cubic-bezier(0.16,1,0.3,1);}"
+    },
+    {
+      "name": "K.O. Screen",
+      "kind": "card",
+      "refersTo": "card-ko",
+      "description": "Knocked-out subject: red brackets, red seam, muted heading, K.O. tag, no lit segments.",
+      "html": "<article class=\"ds-card ds-ko\"><h2>Borin</h2><p>Guerrier</p><div class=\"ds-bar\"><div class=\"ds-bar-fill\" style=\"width:0%\"></div></div></article>",
+      "css": ".ds-card{--edge:#e8eaee;position:relative;padding:1.4rem 1.5rem 1.5rem;background-color:#0e1013;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.03) 0 1px,transparent 1px 3px);border:1px solid #262a31;color:#e8eaee;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;transition:border-color .25s cubic-bezier(0.16,1,0.3,1);}.ds-card::before{content:'';position:absolute;inset:6px;pointer-events:none;--b:linear-gradient(var(--edge),var(--edge));background:var(--b) top left/16px 2px no-repeat,var(--b) top left/2px 16px no-repeat,var(--b) top right/16px 2px no-repeat,var(--b) top right/2px 16px no-repeat,var(--b) bottom left/16px 2px no-repeat,var(--b) bottom left/2px 16px no-repeat,var(--b) bottom right/16px 2px no-repeat,var(--b) bottom right/2px 16px no-repeat;}.ds-card:hover,.ds-card:focus-within{--edge:#ffd600;}.ds-card h2{margin:0;font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:1.9rem;line-height:1;text-transform:uppercase;}.ds-card p{margin:0 0 .75rem;color:#c9ced6;}.ds-bar{height:12px;margin:.6rem 0 1rem;background:#1d2026;-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);}.ds-bar-fill{height:100%;background:#e8eaee;transition:width .5s cubic-bezier(0.16,1,0.3,1);}.ds-ko,.ds-ko:hover,.ds-ko:focus-within{--edge:#ff3b3b;border-color:rgba(255,59,59,0.45);}.ds-ko h2{color:#c9ced6;}.ds-ko::after{content:'K.O.';position:absolute;top:.75rem;right:1rem;padding:.1rem .5rem;background:#ff3b3b;color:#07080a;font-family:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,monospace;font-size:.75rem;font-weight:700;}"
+    },
+    {
+      "name": "Alert",
       "kind": "custom",
-      "refersTo": "h1::after",
-      "description": "Gold hairline with a centred diamond under the page title; decoration bound to the h1.",
-      "html": "<h1 class=\"ds-title\">La Taverne</h1>",
-      "css": ".ds-title{font:700 2.4rem/1.1 Cinzel,Georgia,serif;letter-spacing:.04em;color:var(--gold);margin:0}.ds-title::after{content:'';display:block;width:min(100%,26rem);height:12px;margin-top:.7rem;background:var(--gold);clip-path:polygon(0 40%,calc(50% - 12px) 40%,50% 0,calc(50% + 12px) 40%,100% 40%,100% 60%,calc(50% + 12px) 60%,50% 100%,calc(50% - 12px) 60%,0 60%)}"
+      "refersTo": "warning",
+      "description": "Danger text box; turns its card's brackets and health fill red.",
+      "html": "<p class=\"ds-warning\">⚠️ Santé critique !</p>",
+      "css": ".ds-warning{display:inline-block;padding:.3rem .65rem;border:1px solid #ff3b3b;color:#ff8a8a;font-family:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,monospace;font-size:.85rem;font-weight:700;}"
     }
   ],
   "narrative": {
-    "northStar": "La console arcanique",
-    "overview": "The Taverne de React-vania is rendered as a sci-fantasy codex console: every hero is an arcane readout on an opaque slate panel, health is counted in slanted cyan cells, and runes are gold. Neo-futuristic with the fantasy cliches kept, depth comes from cut geometry and one dark drop shadow; the only warm light is a faint gold wash at the top of the page. Quiet infrastructure for a lesson: state must be legible at a glance, and every interactive element is a standard button or field.",
+    "northStar": "La Machine a ton numéro",
+    "overview": "The Taverne de React-vania is watched by a surveillance AI. Every hero is a subject on a night camera screen: a dark panel with faint scanlines, framed by four corner brackets whose colour states the subject's condition. White brackets are a stable subject, yellow brackets are the subject being tracked, red brackets are a subject in danger or down. The page opens on a live camera readout above a huge condensed uppercase title, and ends where the feed ends.\n\nIt is quiet infrastructure for a lesson. Learners are told the CSS is not theirs to understand; its job is to make React state legible at a glance. Health is ten counted segments, a knocked-out hero gets red brackets and a red K.O. tag, a disabled button is struck through, and the one filled yellow button is the action that commits. The world refuses the fantasy parchment card and the neon-glow hacker dashboard: no glow, no gradient light, no rounded corners, no shadows.\n\nThe ground is near-black (`#07080a`) with 1px scanlines every 3px at 2.5% white; content sits in one centered column (max 1100px). The world is dark only (`color-scheme: dark`). The fantasy lives in the course copy and the emoji, not in the chrome.",
     "keyCharacteristics": [
-      "Ink-blue ground with a faint cyan dot grid (34px) and a soft gold wash at the top, opaque slate panels on top.",
-      "A gold hairline-and-diamond ornament under the page title.",
-      "Two diagonal cut corners (16px) on every panel; parallelogram buttons; slanted health cells.",
-      "Cyan structural; gold only for headings and the single primary action; ember only for alerts.",
-      "Cinzel for titles only; Rajdhani for everything else, tabular figures.",
-      "State is never carried by color alone."
+      "Night CCTV ground with faint horizontal scanlines; panels carry their own scanlines at 3%.",
+      "Four 16px corner brackets (2px thick, inset 6px) on every panel, coloured by state through one custom property, `--edge`.",
+      "Three signal colours with fixed meanings: yellow tracked or primary, red danger, white stable.",
+      "Barlow Semi Condensed uppercase titles; Atkinson Hyperlegible Next for reading; Atkinson Hyperlegible Mono for labels, readouts, tags and the primary action.",
+      "Square everything: zero radius, 1px seams, 44px minimum control height.",
+      "State is never carried by colour alone: alerts carry text, K.O. carries a tag, disabled carries a strikethrough."
     ],
     "rules": [
       {
-        "name": "The Gold Is Scarce Rule",
-        "body": "Gold appears on headings, the title ornament that belongs to the h1, the top-of-page wash, and the one primary action per context (Soigner in a card, any submit button). Hover or focus within a card may borrow gold for its hairline. Gold decoration is limited to that one title-bound ornament and the ambient wash; never use gold for other decoration or secondary buttons. A disabled primary leaves gold entirely.",
+        "name": "The Three Signals Rule",
+        "body": "Yellow means tracked or primary, red means danger, white means stable. A colour never borrows another's meaning: no yellow warnings, no red decoration, no white emphasis fills.",
         "section": "colors"
       },
       {
-        "name": "The Ember Means Alert Rule",
-        "body": "Ember is used only with an accompanying text alert. It is never a brand accent.",
+        "name": "The Red Speaks Twice Rule",
+        "body": "Red always arrives with a text cue: the `.warning` message, the K.O. tag, or a button label that names the harm. Red text uses #ff8a8a, never #ff3b3b.",
         "section": "colors"
       },
       {
-        "name": "The Titles Only Rule",
-        "body": "Cinzel is for h1 and h2. Everything the learner reads or clicks is Rajdhani.",
+        "name": "The One Filled Action Rule",
+        "body": "A filled yellow rectangle is reserved for the submit that commits (and the active filter, which marks the tracked view). Every other button is an outline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Machine Speaks Mono Rule",
+        "body": "Anything the machine reports (labels, readouts, tags, the clock, the primary command) is set in Atkinson Hyperlegible Mono. Anything the learner reads as prose is Atkinson Hyperlegible Next. Barlow is for headings only.",
         "section": "typography"
       },
       {
-        "name": "The Shadow Follows The Cut Rule",
-        "body": "Panel shadow is a filter: drop-shadow, never box-shadow, so cut corners stay honest. Interaction changes the hairline color and neighbours' opacity, not elevation.",
+        "name": "The Legibility First Rule",
+        "body": "No face may replace Atkinson in body, labels or buttons unless it distinguishes I/l/1 and O/0 as clearly.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Glow Rule",
+        "body": "Nothing emits light. Tracking and danger are shown by bracket colour, never by `box-shadow`, `text-shadow` or blur.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep gold for headings and one primary action per context.",
-      "Do pair every ember or disabled state with a text or strikethrough cue.",
-      "Do build new panels from the cut-corner polygon (16px) and new buttons from the parallelogram recipe.",
-      "Do show state through the cell count, K.O. hairline, and heading dimming.",
-      "Do use drop-shadow filter for panel shadow and respect prefers-reduced-motion (transitions and animation off).",
-      "Do retreat a disabled primary to the muted, slate-edged look; a disabled control must never read as active."
+      "**Do** build every new panel as a `.card` screen and express its state by setting `--edge` (Seam Strong, Signal Yellow or Threat Red).",
+      "**Do** keep one filled yellow action per context: the submit that commits.",
+      "**Do** pair every red state with text: a `.warning`, the K.O. tag, or a button label naming the harm; set red text in #ff8a8a.",
+      "**Do** set labels, readouts and tags in Atkinson Hyperlegible Mono and prose in Atkinson Hyperlegible Next.",
+      "**Do** keep controls square and at least 44px tall.",
+      "**Do** show disabled with a 2px strikethrough, never with grey alone."
     ],
     "donts": [
-      "Don't use rounded corners, glowing elements, or neon blur; the world is hard-cut, opaque, and dark.",
-      "Don't use the violet-and-gold parchment fantasy card or a neon dashboard look.",
-      "Don't use gold or ember as decoration beyond the title ornament and page wash, or for secondary actions.",
-      "Don't use Cinzel for body, labels or buttons.",
-      "Don't let color alone carry state."
+      "**Don't** add rounded corners, shadows, glows or gradient light.",
+      "**Don't** use yellow for warnings or red for decoration.",
+      "**Don't** add a second filled yellow button beside the submit.",
+      "**Don't** swap Atkinson for a face that confuses I, l, 1 or O, 0.",
+      "**Don't** repeat the camera readout as a label above sections or cards; it exists once, in the header.",
+      "**Don't** bring back parchment, serif inscriptions or neon dashboard styling."
     ]
   }
 }

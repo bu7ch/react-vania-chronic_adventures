@@ -2,6 +2,11 @@
    Rien à comprendre ici : la grille, la rangée de boutons, le formulaire.
    Les boutons et les champs sont déjà habillés par index.css. */
 
+/* La caméra de l'en-tête porte le numéro du chapitre */
+:root {
+  --cam: "CAM 04";
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -12,10 +17,15 @@
   margin: 0;
 }
 
-/* Le bouton « Réinitialiser » respire sous la galerie */
+/* Le bouton « Réinitialiser » respire sous la galerie, en jaune : il agit sur toute la taverne */
 .gallery + button,
 .subtitle + button {
   margin-top: 1.75rem;
+  border-color: var(--signal);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .hero-card h2 {
@@ -37,6 +47,23 @@
   flex: 1 1 auto;
 }
 
+/* Blesser : le danger, en rouge. Renvoyer : en retrait, en pointillés. */
+.hero-card .actions button:first-child:not(:disabled) {
+  border-color: var(--threat);
+  color: var(--threat-text);
+}
+
+.hero-card .actions button:last-child:not(:disabled) {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  color: var(--label);
+}
+
+.hero-card .actions button:not(:disabled):hover {
+  border-color: var(--signal);
+  color: var(--text);
+}
+
 .add-hero-form {
   display: flex;
   flex-wrap: wrap;
@@ -44,16 +71,128 @@
   align-items: center;
 }
 
+.add-hero-form label {
+  flex: 1 0 100%;
+}
+
 .add-hero-form input {
   flex: 1 1 12rem;
 }
 
-/* Au survol ou au clavier, la carte active s'éclaire (filet or) et les autres reculent */
+/* Au survol ou au clavier, la carte suivie prend les crochets jaunes et les autres reculent */
 .hero-card:hover,
 .hero-card:focus-within {
-  --edge: var(--gold);
+  --edge: var(--signal);
+}
+
+/* Une carte K.O. garde ses crochets rouges, même suivie */
+.hero-card.ko:hover,
+.hero-card.ko:focus-within {
+  --edge: var(--threat);
 }
 
 .gallery:has(.hero-card:hover, .hero-card:focus-within) .hero-card:not(:hover):not(:focus-within) {
-  opacity: 0.7;
+  opacity: 0.6;
+}
+
+/* Santé critique (1 à 25 %) : la barre écrit sa largeur dans style="width: N%",
+   le CSS la lit pour passer la carte en danger, sans toucher au JSX.
+   (Le K.O., à 0 %, a déjà son message et son étiquette.) */
+.hero-card:not(.ko):has(.bar-fill:is(
+  [style*="width: 1%"],
+  [style*="width: 2%"],
+  [style*="width: 3%"],
+  [style*="width: 4%"],
+  [style*="width: 5%"],
+  [style*="width: 6%"],
+  [style*="width: 7%"],
+  [style*="width: 8%"],
+  [style*="width: 9%"],
+  [style*="width: 10%"],
+  [style*="width: 11%"],
+  [style*="width: 12%"],
+  [style*="width: 13%"],
+  [style*="width: 14%"],
+  [style*="width: 15%"],
+  [style*="width: 16%"],
+  [style*="width: 17%"],
+  [style*="width: 18%"],
+  [style*="width: 19%"],
+  [style*="width: 20%"],
+  [style*="width: 21%"],
+  [style*="width: 22%"],
+  [style*="width: 23%"],
+  [style*="width: 24%"],
+  [style*="width: 25%"]
+)) {
+  --edge: var(--threat);
+}
+
+.hero-card:not(.ko):has(.bar-fill:is(
+  [style*="width: 1%"],
+  [style*="width: 2%"],
+  [style*="width: 3%"],
+  [style*="width: 4%"],
+  [style*="width: 5%"],
+  [style*="width: 6%"],
+  [style*="width: 7%"],
+  [style*="width: 8%"],
+  [style*="width: 9%"],
+  [style*="width: 10%"],
+  [style*="width: 11%"],
+  [style*="width: 12%"],
+  [style*="width: 13%"],
+  [style*="width: 14%"],
+  [style*="width: 15%"],
+  [style*="width: 16%"],
+  [style*="width: 17%"],
+  [style*="width: 18%"],
+  [style*="width: 19%"],
+  [style*="width: 20%"],
+  [style*="width: 21%"],
+  [style*="width: 22%"],
+  [style*="width: 23%"],
+  [style*="width: 24%"],
+  [style*="width: 25%"]
+)) .bar-fill {
+  background: var(--threat);
+}
+
+.hero-card:not(.ko):has(.bar-fill:is(
+  [style*="width: 1%"],
+  [style*="width: 2%"],
+  [style*="width: 3%"],
+  [style*="width: 4%"],
+  [style*="width: 5%"],
+  [style*="width: 6%"],
+  [style*="width: 7%"],
+  [style*="width: 8%"],
+  [style*="width: 9%"],
+  [style*="width: 10%"],
+  [style*="width: 11%"],
+  [style*="width: 12%"],
+  [style*="width: 13%"],
+  [style*="width: 14%"],
+  [style*="width: 15%"],
+  [style*="width: 16%"],
+  [style*="width: 17%"],
+  [style*="width: 18%"],
+  [style*="width: 19%"],
+  [style*="width: 20%"],
+  [style*="width: 21%"],
+  [style*="width: 22%"],
+  [style*="width: 23%"],
+  [style*="width: 24%"],
+  [style*="width: 25%"]
+))::after {
+  content: "CRITIQUE" / "";
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--threat);
+  color: var(--threat-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
 }

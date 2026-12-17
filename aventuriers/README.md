@@ -129,7 +129,7 @@ aventuriers/
 │   │   ├── quete-2.md
 │   │   ├── code-demo/
 │   │   │   ├── App.jsx             ← Exemple complet
-│   │   │   └── index.css           ← Thème du cours (« console arcanique »)
+│   │   │   └── index.css           ← Thème du cours (« La Machine a ton numéro »)
 │   │   └── test-rapide.md
 │   │
 │   ├── 03-composants-listes/

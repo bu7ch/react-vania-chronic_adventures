@@ -1,6 +1,11 @@
 /* 🎨 Style de la galerie (à ajouter À CÔTÉ de src/index.css du Chapitre 2).
    Rien à comprendre ici : une grille qui range les cartes, et un seul héros éclairé à la fois. */
 
+/* La caméra de l'en-tête porte le numéro du chapitre */
+:root {
+  --cam: "CAM 03";
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -19,12 +24,18 @@
   margin: 0 0 0.75rem;
 }
 
-/* Au survol ou au clavier, la carte active s'éclaire (filet or) et les autres reculent */
+/* Au survol ou au clavier, la carte suivie prend les crochets jaunes et les autres reculent */
 .hero-card:hover,
 .hero-card:focus-within {
-  --edge: var(--gold);
+  --edge: var(--signal);
+}
+
+/* Une carte K.O. garde ses crochets rouges, même suivie */
+.hero-card.ko:hover,
+.hero-card.ko:focus-within {
+  --edge: var(--threat);
 }
 
 .gallery:has(.hero-card:hover, .hero-card:focus-within) .hero-card:not(:hover):not(:focus-within) {
-  opacity: 0.7;
+  opacity: 0.6;
 }

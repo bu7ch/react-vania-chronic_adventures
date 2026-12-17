@@ -1,6 +1,11 @@
 /* Rien à comprendre ici : le style du Carnet de quêtes (formulaire, filtres, deux colonnes).
    🎨 À ajouter À CÔTÉ de src/index.css du Chapitre 2, qui habille déjà les boutons et les champs. */
 
+/* La caméra de l'en-tête porte le numéro du chapitre */
+:root {
+  --cam: "CAM 06";
+}
+
 .quest-form {
   display: flex;
   flex-wrap: wrap;
@@ -19,10 +24,11 @@
   margin: 1.5rem 0;
 }
 
-/* Le filtre actif se voit : contour doré et texte en gras */
+/* Le filtre actif se voit : fond jaune plein et texte en gras */
 .filter-bar button.active {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
   font-weight: 700;
 }
 
@@ -50,8 +56,9 @@
   margin: 0 0 0.75rem;
 }
 
+/* Liste vide : un message en retrait (la police n'a pas d'italique, on ne la simule pas) */
 .empty {
-  font-style: italic;
+  color: var(--label);
 }
 
 .actions {
@@ -62,4 +69,10 @@
 
 .actions button {
   flex: 1 1 auto;
+}
+
+/* Supprimer : le danger, en rouge */
+.quest-card .actions button:last-child:not(:disabled) {
+  border-color: var(--threat);
+  color: var(--threat-text);
 }
