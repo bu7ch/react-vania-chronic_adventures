@@ -109,6 +109,8 @@ function Card(props) {
 }
 ```
 
+Attention : cette erreur n'apparaît qu'en **développement** (`npm run dev`). Dans la version finale du site (`npm run build`), React ne vérifie plus rien : la modification passe sans erreur et le bug devient silencieux. La règle reste donc la tienne, pas celle de React.
+
 Pense à une commande passée à la taverne : tu peux la lire, mais pas la réécrire. Si un composant a besoin de changer une donnée au fil du temps, ce sera le rôle de l'**état** (Chapitre 4).
 
 ### Passer des éléments : la prop `children`

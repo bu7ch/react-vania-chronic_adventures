@@ -368,7 +368,7 @@ Règle de placement : **mets l'état dans le plus petit composant qui est parent
 
 ## 9. Les règles des hooks (aperçu)
 
-`useState` est un **hook** : une fonction spéciale de React dont le nom commence par `use`. Deux règles à respecter, que le **linter** vérifie pour toi (le linter est un outil qui relit ton code et signale les erreurs probables : dans ton projet Vite, lance `npm run lint` dans le terminal) :
+`useState` est un **hook** : une fonction spéciale de React dont le nom commence par `use`. Deux règles à respecter, que le **linter** vérifie pour toi (le linter est un outil qui relit ton code et signale les erreurs probables : dans ton projet Vite, lance `npm run lint` dans le terminal ; les projets Vite récents utilisent le linter oxlint, les plus anciens ESLint, et les messages sont presque les mêmes). Le linter repère beaucoup d'erreurs, mais pas toutes : un code qu'il laisse passer n'est pas forcément juste. Les deux règles :
 
 1. **Appelle les hooks uniquement dans un composant** (ou un autre hook), pas dans une fonction ordinaire.
 2. **Appelle-les toujours au niveau le plus haut du composant** : jamais dans un `if`, une boucle ou après un `return`.

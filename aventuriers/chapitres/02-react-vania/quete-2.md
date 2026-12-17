@@ -340,7 +340,7 @@ Tu as la fiche d'Aragorn. La taverne accueille aussi **Gandalf** (mage, niveau 1
 - **un Fragment** quelque part ;
 - zéro avertissement dans la console.
 
-**Idées de libertés :** une couleur de barre différente selon le héros, un emoji de classe (⚔️ guerrier, 🔮 mage, 🏹 archer) choisi par une condition, une mention « 🌟 Légende » au-dessus du niveau 9.
+**Idées de libertés :** une couleur de barre différente selon le héros (attention : une couleur écrite dans `style` remplace celle du thème, y compris le rouge de la santé critique ; garde ce cas avec une condition), un emoji de classe (⚔️ guerrier, 🔮 mage, 🏹 archer) choisi par une condition, une mention « 🌟 Légende » pour les héros de niveau 10 ou plus.
 
 ### Et maintenant, le vrai travail
 

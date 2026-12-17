@@ -4,7 +4,7 @@
 
 Transformer tes trois fiches copiées-collées (Quête 2) en **un seul composant réutilisable** alimenté par un tableau de données. Puis analyser les pièges des props et des listes, comparer plusieurs façons de concevoir un composant, et enfin construire seul un tableau de quêtes complet.
 
-**Durée estimée :** 4-5 heures
+**Durée estimée :** 3h45-4h45
 **Difficulté :** Facile → Moyen → Moyen → Difficile
 **Prérequis :** avoir lu le [Chapitre 3](./README.md) et gardé le projet de la Quête 2 (avec `src/index.css` du cours).
 
@@ -102,6 +102,8 @@ Voici huit extraits qui posent problème. Pour chacun, **avant** de le tester :
 3. **Corrige**.
 
 Pour les quatre premiers, on a `const heroes = [{ id: 1, name: "A" }, { id: 2, name: "B" }];`.
+
+Teste **un seul extrait à la fois** et recharge la page entre deux : React n'affiche l'avertissement sur les `key` qu'une fois, et une erreur dans un extrait fait disparaître toute la page.
 
 ### Bug 1
 
