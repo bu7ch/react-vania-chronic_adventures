@@ -355,6 +355,8 @@ function Castle() {
 
 Clique : les deux bannières passent au bleu, y compris celle cachée sous `Wall`, qui ne reçoit aucune prop. C'est ce qui rend le contexte puissant, et c'est aussi son coût : un contexte lu par beaucoup de composants, dont la valeur change souvent, fait redessiner beaucoup de monde.
 
+Une précision sur la règle du Chapitre 4.5 (« un parent qui se redessine rappelle ses enfants ») : un parent rappelle les enfants qu'il **écrit lui-même** dans son JSX. Ici, `Castle` écrit `<Wall />`, donc `Wall` est rappelé à chaque clic. Mais un élément reçu en `children` a été écrit par **un autre** composant : si seul l'état du Provider change, cet élément n'est pas refabriqué, et son composant n'est pas rappelé. Seuls les lecteurs du contexte se redessinent. C'est le cas dans le Carnet d'arrivée : `<Carnet />` est écrit par `App` et arrive dans `QuestsProvider` en `children`. Quand les quêtes changent, `App` n'est pas rappelé : c'est la lecture de `useQuests()` qui redessine `Carnet`.
+
 ### Règle 3 : le contexte transporte, il ne retient rien
 
 Le contexte n'est pas un endroit où l'on **range** des données. Regarde `QuestsProvider` : l'état vit dans un `useState`, comme au Chapitre 4. Le contexte ne fait que **diffuser** ce que le Provider lui donne. Pour modifier les quêtes, `QuestActions` appelle `toggleQuest`, qui appelle `setQuests` dans le Provider. Tout ce que tu sais sur l'état (immutabilité, forme fonction `(current) => ...`, valeurs dérivées) reste vrai.

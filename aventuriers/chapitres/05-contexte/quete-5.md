@@ -356,7 +356,7 @@ export default function Bug8() {
 
 Ouvre la console, puis clique sur « Allumer la lanterne ». Quels messages apparaissent ? (En développement, `StrictMode` fait chaque rendu deux fois : chaque message peut s'afficher en double, comme au Chapitre 4.5. Ce doublon disparaît en production, mais pas la différence entre `Purse` et `Wall`.)
 
-**Ici, ne corrige pas : explique.** Pourquoi `Purse` se redessine-t-il, alors que la lanterne n'a rien à voir avec l'or ? Pourquoi `Wall`, lui, ne se redessine-t-il pas ? Est-ce grave dans ce petit exemple ? (Relis l'encadré « Un nouvel objet à chaque rendu » de la section 4 du chapitre.)
+**Ici, ne corrige pas : explique.** Pourquoi `Purse` se redessine-t-il, alors que la lanterne n'a rien à voir avec l'or ? Pourquoi `Wall`, lui, ne se redessine-t-il pas ? Indice : qui écrit `<Wall />`, `GoldProvider` ou `Bug8` ? Lequel des deux est rappelé quand la lanterne change ? (Chapitre, section 4, juste après l'exemple de la Règle 2.) Est-ce grave dans ce petit exemple ? (Relis l'encadré « Un nouvel objet à chaque rendu » de la section 4 du chapitre.)
 
 ### Questions de compréhension
 
