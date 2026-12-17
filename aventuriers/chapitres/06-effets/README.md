@@ -1,6 +1,6 @@
 # Chapitre 6 : Les effets, la mémoire du royaume
 
-À la fin de la Quête 4, puis de la Quête 5, une question de relecture t'a demandé de recharger la page. Tu as vu tes quêtes ajoutées disparaître, et la question t'a demandé où il faudrait les ranger pour qu'elles survivent, et **à quel moment** les y écrire. Ce chapitre y répond. Tu vas apprendre à faire sortir ton composant de React pour agir sur le monde autour de lui : écrire dans la **mémoire du navigateur**, régler une **horloge**, changer le titre de l'onglet. Ce sont les **effets de bord**, et React leur réserve un endroit précis : le hook `useEffect`. Tu apprendras enfin, et ce n'est pas le moins important, **quand ne pas** t'en servir.
+À la fin des Quêtes 4 et 5, une question de relecture t'a demandé de recharger la page. Tes quêtes ajoutées (Quête 4), puis ton aventurier actif et ses attributions (Quête 5) ont disparu, et la question t'a demandé où il faudrait les ranger pour qu'ils survivent, et **à quel moment** les y écrire. Ce chapitre y répond. Tu vas apprendre à faire sortir ton composant de React pour agir sur le monde autour de lui : écrire dans la **mémoire du navigateur**, régler une **horloge**, changer le titre de l'onglet. Ce sont les **effets de bord**, et React leur réserve un endroit précis : le hook `useEffect`. Tu apprendras enfin, et ce n'est pas le moins important, **quand ne pas** t'en servir.
 
 **Durée :** 2 h de lecture et de pratique, puis la quête (4-5 h).
 **Prérequis :** le [Chapitre 4.5](../04-5-forge-reactomancien/README.md) (le rendu doit être pur, `StrictMode` appelle tes composants deux fois en développement, monter et démonter), le [Chapitre 5](../05-contexte/README.md) (le Carnet à contexte), et la Quête 5 terminée.
@@ -23,9 +23,7 @@ export function QuestsProvider({ children }) {
   const [quests, setQuests] = useState(initialQuests);
 ```
 
-L'état vit dans la **mémoire de la page**, celle que JavaScript utilise pendant que l'onglet tourne. Recharger la page, c'est tout effacer et repartir de zéro : React rappelle `QuestsProvider` pour la première fois, et `useState` reçoit à nouveau `initialQuests`. Ton carnet est un barde qui raconte très bien, mais qui oublie tout dès qu'il s'endort.
-
-Il lui faut un **registre** : un endroit qui survit au sommeil. Le navigateur en fournit un.
+L'état vit dans la **mémoire de la page**, celle que JavaScript utilise pendant que l'onglet tourne. Recharger la page, c'est tout effacer et repartir de zéro : React rappelle `QuestsProvider` pour la première fois, et `useState` reçoit à nouveau `initialQuests`. Ton carnet est un barde qui raconte très bien, mais qui oublie tout dès qu'il s'endort. Il lui faut un **registre** : un endroit qui survit au sommeil. Le navigateur en fournit un.
 
 ### `localStorage` : le registre du navigateur
 
@@ -39,7 +37,7 @@ Un détail compte : `localStorage` ne garde **que du texte**, et tes quêtes son
 - `JSON.stringify(valeur)` transforme un tableau ou un objet JavaScript en **texte** (au format JSON, une écriture standard des données) ;
 - `JSON.parse(texte)` fait l'inverse : il relit ce texte et reconstruit le tableau.
 
-Tu as maintenant la moitié de la réponse à la question de la Quête 5 : **où** ranger les quêtes. Reste le **quand**. C'est là que tout se joue.
+Tu as maintenant la moitié de la réponse à la question des Quêtes 4 et 5 : **où** ranger les quêtes. Reste le **quand**. C'est là que tout se joue.
 
 ---
 
@@ -49,7 +47,7 @@ Tu as maintenant la moitié de la réponse à la question de la Quête 5 : **où
 
 Au Chapitre 4.5, tu as appris que le **rendu** (l'appel de ton composant par React) doit être **pur** : mêmes props et même état, même résultat, et rien d'autre. Un composant est un **cartographe** : il dessine le plan du château, il ne pose pas les pierres.
 
-Un **effet de bord** (*side effect*), c'est justement tout ce qui change quelque chose **en dehors** du calcul : écrire dans `localStorage`, changer le titre de l'onglet, lancer un minuteur, modifier une variable globale. Lire une valeur n'en est pas un ; écrire, installer ou modifier, si.
+Un **effet de bord** (*side effect*), c'est justement tout ce qui change quelque chose **en dehors** du calcul : écrire dans `localStorage`, changer le titre de l'onglet, lancer un minuteur, modifier une variable globale. Lire une valeur n'en est pas un : lire ne change rien autour de toi. Attention pourtant : lire le monde extérieur (le registre, l'heure) pendant le rendu rend le résultat dépendant d'autre chose que les props et l'état, et le rendu n'est plus pur. Une seule exception, réservée à la **valeur de départ** d'un état : l'initialisation paresseuse, en section 7.
 
 ### Pourquoi écrire pendant le rendu est une faute
 
@@ -82,8 +80,6 @@ Il faut un second endroit : un code qui s'exécute **après** l'affichage, chaqu
 
 ## 3. `useEffect` et son moment
 
-### La syntaxe
-
 `useEffect` est un hook (Chapitre 4) : on l'importe de `react`, et on l'appelle au niveau le plus haut du composant. On lui donne une **fonction** : c'est l'**effet**. React ne l'exécute pas pendant le rendu, il la garde de côté, et l'appelle **après** avoir mis l'écran à jour.
 
 Pour le voir, place un `console.log` à chaque moment :
@@ -102,16 +98,7 @@ function Chronicler() {
 }
 ```
 
-Dans la console, en développement :
-
-```
-1. Rendu : je décris l'écran
-1. Rendu : je décris l'écran
-2. Effet : l'écran est à jour, j'écris dans le registre
-2. Effet : l'écran est à jour, j'écris dans le registre
-```
-
-Les deux rendus d'abord (le doublon de `StrictMode`, que tu connais depuis le Chapitre 4.5), puis les deux effets. Le doublon de l'effet a une autre raison, et une bonne : la section 5 l'explique. En production, chaque ligne n'apparaît qu'une fois.
+En développement, la console affiche deux fois la ligne « 1. Rendu », **puis** deux fois la ligne « 2. Effet ». Les deux rendus d'abord (le doublon de `StrictMode`, que tu connais depuis le Chapitre 4.5), puis les deux effets. Le doublon de l'effet a une autre raison, et une bonne : la section 5 l'explique. En production, chaque ligne n'apparaît qu'une fois.
 
 ### Les trois temps
 
@@ -147,9 +134,7 @@ Un défaut demeure : ce scribe réécrit le registre après **chaque** rendu, m�
 
 ## 4. Les dépendances
 
-### Le tableau de dépendances
-
-Le second argument de `useEffect` est un **tableau de dépendances** : la liste des valeurs dont l'effet a besoin. Après chaque rendu, React compare chacune avec sa valeur du rendu précédent. Si **aucune** n'a changé, il saute l'effet.
+Le second argument de `useEffect` est un **tableau de dépendances** : la liste des valeurs dont l'effet a besoin. Après chaque rendu, React compare chacune avec sa valeur du rendu précédent. Si **aucune** n'a changé, il saute l'effet. « Pas changé » veut dire : la même valeur (même nombre, même texte), ou le **même** tableau ou objet. Un tableau neuf compte comme un changement, même si son contenu est identique (comme pour le `value` d'un contexte au Chapitre 5).
 
 Pour l'observer, voici une taverne avec deux boutons. L'effet recopie l'or gagné dans le titre de l'onglet. `document.title` est le texte affiché dans l'onglet du navigateur : le modifier est un effet de bord, la page est hors de React.
 
@@ -178,19 +163,7 @@ function Tavern() {
 }
 ```
 
-Trois formes sont possibles. Change seulement la ligne `}, [gold]);` et observe la console :
-
-```jsx
-useEffect(() => { /* ... */ });         // 1. sans tableau
-useEffect(() => { /* ... */ }, []);     // 2. tableau vide
-useEffect(() => { /* ... */ }, [gold]); // 3. une dépendance
-```
-
-| Forme | Au premier affichage | Clic sur la lanterne | Clic sur « Gagner » |
-|-------|---------------------|----------------------|---------------------|
-| Sans tableau | l'effet s'exécute | il s'exécute | il s'exécute |
-| `[]` | l'effet s'exécute | rien | rien |
-| `[gold]` | l'effet s'exécute | rien | il s'exécute |
+Trois formes sont possibles. Change seulement la ligne `}, [gold]);` : essaie `});` (sans tableau), puis `}, []);` (tableau vide), et observe la console.
 
 Au premier affichage, l'effet s'exécute toujours (deux fois en développement, section 5). Ensuite :
 
@@ -204,9 +177,9 @@ Le tableau n'est pas un réglage que tu choisis à ton goût. Il se **déduit** 
 
 ### La dépendance oubliée
 
-Essaie la forme 2, le tableau vide, puis clique deux fois sur « Gagner ». L'onglet affiche toujours « 0 pièces d'or ». L'effet s'est exécuté au montage, avec le `gold` de ce premier rendu, et React ne l'a plus jamais relancé. C'est une **fermeture périmée** (Chapitre 4.5) : l'effet garde une valeur dépassée.
+Essaie le tableau vide, puis clique deux fois sur « Gagner ». L'onglet affiche toujours « 0 pièces d'or ». L'effet s'est exécuté au montage, avec le `gold` de ce premier rendu, et React ne l'a plus jamais relancé. C'est une **fermeture périmée** (Chapitre 4.5) : l'effet garde une valeur dépassée.
 
-Ce bug est silencieux à l'écran, mais pas pour le linter. `npm run lint` affiche (avec oxlint ; avec ESLint, la règle s'appelle `react-hooks/exhaustive-deps` et le message est le même) :
+Ce bug est silencieux à l'écran, mais pas pour le linter. `npm run lint` affiche (avec oxlint ; avec ESLint, la règle s'appelle `react-hooks/exhaustive-deps` et le message est presque le même) :
 
 ```
 react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'gold'
@@ -249,7 +222,7 @@ Ajouter le tableau `[quests]` arrête la boucle : `quests` ne change pas quand `
 Certains effets ne se contentent pas d'écrire une fois. Ils **installent** quelque chose qui continue de tourner après eux :
 
 - un **minuteur** : `setInterval(fonction, 1000)` demande au navigateur d'appeler `fonction` toutes les 1000 millisecondes, sans fin, et renvoie un numéro de minuteur ; `clearInterval(numéro)` l'arrête ;
-- un **écouteur** : `window.addEventListener("keydown", fonction)` demande au navigateur d'appeler `fonction` à chaque touche pressée ; `window.removeEventListener("keydown", fonction)` le retire.
+- un **écouteur** : `window` représente la fenêtre du navigateur, toute la page ; `window.addEventListener("keydown", fonction)` demande au navigateur d'appeler `fonction` à chaque touche pressée ; `window.removeEventListener("keydown", fonction)` le retire.
 
 Qui allume une torche doit l'éteindre en partant. Sinon, quand le composant disparaît, la torche brûle toujours, quelque part, pour personne.
 
@@ -281,9 +254,8 @@ function TavernClock() {
 }
 ```
 
-Trois remarques :
+Deux remarques (la ligne `useState(() => new Date())` attend la section 7) :
 
-- **`useState(() => new Date())`** : on passe une **fonction** à `useState`, pas une valeur. C'est l'**initialisation paresseuse**, expliquée en section 7.
 - **Le tableau est `[]`** : l'effet ne lit aucune valeur du composant (`setNow` est fourni par React et ne change jamais, il n'a pas à figurer dans le tableau). On installe le minuteur une fois, au montage.
 - **`toLocaleTimeString("fr-FR")`** écrit l'heure à la française, par exemple « 21:07:42 ».
 
@@ -317,15 +289,7 @@ Chaque nettoyage voit les valeurs de **son** rendu : c'est bien Aria qu'on oubli
 
 ### `StrictMode` : la répétition générale
 
-En développement, le début est différent : deux lignes de plus.
-
-```
-🔭 Le guetteur suit Aria
-🧹 Le guetteur oublie Aria
-🔭 Le guetteur suit Aria
-```
-
-Ce n'est pas un bug. Juste après le premier montage, `StrictMode` **simule** un démontage puis un remontage : l'état est gardé, seuls les effets rejouent (installation, nettoyage, installation). C'est le doublon de l'effet que tu as vu en section 3.
+En développement, le début est différent : « suit Aria », « oublie Aria », puis encore « suit Aria ». Ce n'est pas un bug. Juste après le premier montage, `StrictMode` **simule** un démontage puis un remontage : l'état est gardé, seuls les effets rejouent (installation, nettoyage, installation). C'est le doublon de l'effet que tu as vu en section 3.
 
 Pourquoi ? Parce qu'un composant est souvent démonté puis remonté dans une vraie application : on masque un panneau, on change d'onglet, on revient. `StrictMode` fait passer à chaque effet une **répétition générale** de ce scénario, avant que tes utilisateurs ne le jouent. S'il a un bon nettoyage, la répétition ne se voit pas. S'il n'en a pas, elle le **révèle**.
 
@@ -357,7 +321,7 @@ L'effet du scribe écrit dans le registre, celui de la taverne change le titre d
 | Ce que l'effet installe | Ce que le nettoyage défait |
 |-------------------------|-----------------------------|
 | `setInterval(...)` | `clearInterval(numéro)` |
-| `setTimeout(...)` (Chapitre 4.5) | `clearTimeout(numéro)` |
+| `setTimeout(...)` (Chapitre 4.5), qui renvoie aussi un numéro | `clearTimeout(numéro)`, qui annule le minuteur s'il n'a pas encore sonné |
 | `addEventListener("type", fonction)` | `removeEventListener("type", fonction)`, avec la **même** fonction |
 | Écrire dans `localStorage`, changer `document.title` | Rien : rien ne reste en marche |
 
@@ -365,7 +329,7 @@ L'effet du scribe écrit dans le registre, celui de la taverne change le titre d
 
 ## 6. Quand **ne pas** utiliser d'effet
 
-`useEffect` est séduisant : il a l'air de dire « quand X change, fais Y ». Résiste à cette lecture. Un effet sert à **synchroniser avec l'extérieur de React**. Quand il n'y a pas d'extérieur, il n'y a pas besoin d'effet, et en ajouter un coûte cher : un rendu de plus, un premier affichage faux, des bugs au chargement.
+`useEffect` est séduisant : il a l'air de dire « quand X change, fais Y ». Résiste à cette lecture. Un effet sert à **synchroniser avec l'extérieur de React**. Quand il n'y a pas d'extérieur, il n'y a pas besoin d'effet, et en ajouter un coûte cher : un rendu de plus, une mise à jour de la page avec une valeur fausse, des bugs au chargement.
 
 Avant d'écrire un effet, pose-toi une seule question : **« est-ce que je parle à quelque chose en dehors de React ? »** Si la réponse est non, il y a presque toujours plus simple. Voici les trois pièges les plus courants.
 
@@ -385,7 +349,7 @@ function TodoCount({ quests }) {
 }
 ```
 
-Il marche, mais regarde ce qui se passe : le premier affichage montre « 0 quêtes à accomplir » (l'état de départ), puis l'effet corrige, et React redessine. **Deux affichages, dont un faux.** Et le linter le signale :
+Il marche, mais regarde ce qui se passe : React met d'abord la page à jour avec « 0 quêtes à accomplir » (l'état de départ), puis l'effet corrige, et React recommence. **Deux rendus et deux mises à jour de la page, dont une fausse**, même si elle passe souvent trop vite pour être vue. Et le linter le signale :
 
 ```
 react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
@@ -481,7 +445,7 @@ function HeroBadge({ hero }) {
 }
 ```
 
-Sans l'effet, le badge resterait bloqué sur le premier aventurier : la valeur donnée à `useState` ne sert qu'au premier rendu (Chapitre 4). L'effet « répare » ça, mais à quel prix : quand `hero` passe d'Aria à Bran, React affiche d'abord « Aventurier actif : Aria », puis l'effet recopie, puis React redessine avec Bran. Un affichage faux, un rendu de plus, et le même avertissement `set-state-in-effect`. La copie ne sert à rien :
+Sans l'effet, le badge resterait bloqué sur le premier aventurier : la valeur donnée à `useState` ne sert qu'au premier rendu (Chapitre 4). L'effet « répare » ça, mais à quel prix : quand `hero` passe d'Aria à Bran, React met d'abord la page à jour avec « Aventurier actif : Aria », puis l'effet recopie, puis React recommence avec Bran. Une mise à jour fausse (invisible ici, mais réelle), un rendu de plus, et le même avertissement `set-state-in-effect`. La copie ne sert à rien :
 
 ```jsx
 function HeroBadge({ hero }) {
@@ -513,22 +477,12 @@ Un repère simple : un `setState` appelé directement dans le corps d'un effet e
 
 ## 7. Assembler : le Carnet qui se souvient
 
-Le dossier [`projets-exemples/carnet-memoire/`](./projets-exemples/carnet-memoire/) est le Carnet oublieux, avec une mémoire et une horloge. Trois fichiers changent et un arrive ; les autres sont identiques à ceux du Chapitre 5.
-
-| Fichier | Ce qui change |
-|---------|---------------|
-| [`QuestsProvider.jsx`](./projets-exemples/carnet-memoire/QuestsProvider.jsx) | Lit le registre au démarrage (`loadQuests`), l'écrit dans un effet à chaque changement |
-| [`TavernClock.jsx`](./projets-exemples/carnet-memoire/TavernClock.jsx) | Nouveau : l'horloge de taverne, avec son minuteur et son nettoyage |
-| [`App.jsx`](./projets-exemples/carnet-memoire/App.jsx) | Affiche l'horloge dans l'en-tête, avec un bouton pour la masquer |
-| [`App.css`](./projets-exemples/carnet-memoire/App.css) | Quelques lignes pour l'horloge (rien à comprendre ici) |
+Le dossier [`projets-exemples/carnet-memoire/`](./projets-exemples/carnet-memoire/) est le Carnet oublieux, avec une mémoire et une horloge. [`QuestsProvider.jsx`](./projets-exemples/carnet-memoire/QuestsProvider.jsx) lit le registre au démarrage et l'écrit dans un effet ; [`TavernClock.jsx`](./projets-exemples/carnet-memoire/TavernClock.jsx), nouveau, est l'horloge ; [`App.jsx`](./projets-exemples/carnet-memoire/App.jsx) l'affiche avec un bouton pour la masquer, et [`App.css`](./projets-exemples/carnet-memoire/App.css) lui ajoute quelques lignes de style (rien à comprendre ici). Les autres fichiers sont identiques à ceux du Chapitre 5.
 
 ### Lire le registre : pas un effet
 
 ```jsx
 // carnet-memoire/QuestsProvider.jsx
-// 💾 Le nom du tiroir où le navigateur range notre carnet.
-// localStorage est un petit coffre du navigateur : il garde du texte (clé → valeur)
-// même après la fermeture de l'onglet. Il est vide à la première visite.
 const STORAGE_KEY = "react-vania:quests";
 
 // 📖 LIRE la mémoire. Ce n'est PAS un effet : on a besoin du résultat pour le PREMIER rendu,
@@ -555,7 +509,7 @@ Le nom de la clé, `"react-vania:quests"`, porte un préfixe : pendant que tu d�
 
 `loadQuests` se méfie de tout, car le registre peut contenir n'importe quoi : rien du tout (première visite), un texte abîmé (modifié à la main, écrit par une vieille version), ou un texte lisible qui n'est pas une liste. Dans les trois cas, le Carnet repart des quêtes de départ, sans planter.
 
-Pourquoi ne pas lire dans un effet, comme on écrit ? Le commentaire le dit : un effet s'exécute **après** l'affichage. Le premier écran montrerait les quêtes de départ, puis l'effet appellerait `setQuests`, et l'écran clignoterait. Lire le registre ne change rien hors de React : ce n'est pas un effet de bord, on peut le faire pendant le rendu. Reste à le faire **une seule fois**.
+Pourquoi ne pas lire dans un effet, comme on écrit ? Le commentaire le dit : l'effet arriverait après le premier affichage. Mais pas question non plus d'appeler `localStorage.getItem` n'importe où dans le corps du composant : le rendu dépendrait du monde extérieur. La lecture a une place réservée, la seule où lire l'extérieur pendant le rendu est permis : la fonction qui calcule la **valeur de départ** de l'état, appelée une seule fois.
 
 ### L'initialisation paresseuse
 
@@ -569,14 +523,7 @@ export function QuestsProvider({ children }) {
   const [quests, setQuests] = useState(loadQuests);
 ```
 
-Regarde bien la différence, elle tient à deux parenthèses :
-
-```jsx
-useState(loadQuests);   // ✅ on donne la FONCTION : React l'appelle au premier rendu, puis plus jamais
-useState(loadQuests()); // ❌ on donne le RÉSULTAT : loadQuests() s'exécute à chaque rendu, pour rien
-```
-
-Tu le sais depuis le Chapitre 4 : la valeur donnée à `useState` ne sert qu'au premier rendu. Mais avec `loadQuests()`, JavaScript exécute d'abord la fonction pour obtenir la valeur, **à chaque appel du composant**, et React jette ensuite le résultat. Le registre serait relu à chaque quête ajoutée, terminée ou supprimée. En donnant la fonction elle-même, tu laisses React décider : il ne l'appelle qu'au premier rendu. C'est l'**initialisation paresseuse** (*lazy initialization*). L'horloge fait pareil avec `useState(() => new Date())`.
+Tout tient à deux parenthèses. La valeur donnée à `useState` ne sert qu'au premier rendu (Chapitre 4), mais avec `useState(loadQuests())`, JavaScript exécuterait d'abord `loadQuests()` **à chaque appel du composant**, et React jetterait le résultat. Avec `useState(loadQuests)`, tu donnes la fonction elle-même, et React ne l'appelle qu'au premier rendu. C'est l'**initialisation paresseuse** (*lazy initialization*). L'horloge fait pareil avec `useState(() => new Date())`.
 
 ### Écrire le registre : un effet
 
@@ -592,7 +539,7 @@ Tu le sais depuis le Chapitre 4 : la valeur donnée à `useState` ne sert qu'au 
   }, [quests]);
 ```
 
-C'est le scribe de la section 3, avec le bon tableau de dépendances. Les trois fonctions `addQuest`, `toggleQuest`, `removeQuest` n'ont pas changé d'une ligne : elles modifient l'état, et l'effet suit. Voilà la réponse complète à la question de la Quête 5 : **où** ? Dans `localStorage`. **Quand** ? Après chaque affichage où les quêtes ont changé.
+C'est le scribe de la section 3, avec le bon tableau de dépendances. Les trois fonctions `addQuest`, `toggleQuest`, `removeQuest` n'ont pas changé d'une ligne : elles modifient l'état, et l'effet suit. Voilà la réponse à la question des Quêtes 4 et 5 pour les quêtes : **où** ? Dans `localStorage`. **Quand** ? Après chaque affichage où elles ont changé. La même recette vaut pour l'aventurier actif de la Quête 5 : c'est le bonus de la Phase 4 de la [Quête 6](./quete-6.md).
 
 Une limite à connaître : l'écriture, elle, n'est pas protégée par un `try` / `catch`. Si le navigateur la refuse (stockage plein, ou bloqué par certains réglages de confidentialité), l'erreur n'est pas rattrapée. Pour un carnet d'entraînement, on accepte ce risque ; une vraie application le traiterait.
 
@@ -610,9 +557,7 @@ Une limite à connaître : l'écriture, elle, n'est pas protégée par un `try` 
         </button>
 ```
 
-`{showClock && <TavernClock />}` est l'affichage conditionnel du Chapitre 2 : quand `showClock` passe à `false`, `TavernClock` disparaît de l'arbre. Il est **démonté**, et React appelle son nettoyage.
-
-Pour l'essayer, garde le `src/index.css` du Chapitre 2 et copie les douze fichiers dans `src/` (cet `App.css` remplace l'ancien).
+`{showClock && <TavernClock />}` est l'affichage conditionnel du Chapitre 2 : quand `showClock` passe à `false`, `TavernClock` disparaît de l'arbre. Il est **démonté**, et React appelle son nettoyage. Pour l'essayer, garde le `src/index.css` du Chapitre 2 et copie les douze fichiers dans `src/` (cet `App.css` remplace l'ancien).
 
 > 🎯 Ce dossier est aussi la réponse de la Phase 1 de la [Quête 6](./quete-6.md), qui te fait rendre persistant le Carnet oublieux. Tu viens de lire le chemin : en Phase 1, refais-le **sans regarder**.
 
@@ -629,9 +574,7 @@ Puis expérimente. **Prédis avant de lancer.**
    }, 1000);
    ```
 
-   Ouvre la console : combien de « tic » par seconde ? Masque l'horloge, puis réaffiche-la. Ensuite, supprime la ligne `return () => clearInterval(timerId);` et recommence. Que vois-tu ? (Réponse : avec le nettoyage, un « tic » par seconde, qui s'arrête quand l'horloge est masquée. Sans lui, deux « tic » par seconde dès le départ en développement, qui continuent après le masquage, et chaque réaffichage en ajoute. Remets le nettoyage avant de continuer.)
-
-> 🔭 **Pour aller plus loin : un hook maison pour la mémoire.** Lire au démarrage et écrire à chaque changement, c'est un duo qui revient souvent. Tu pourrais le ranger dans un hook à toi, par exemple `useStoredState(clé, valeurDeDépart)`, qui s'utiliserait comme `useState` mais se souviendrait. Au Chapitre 5, tu as vu que `useQuests` est un hook parce qu'il en appelle un autre : celui-ci appellerait `useState` et `useEffect`. Écrire tes propres hooks est un sujet à part entière, que tu retrouveras plus tard.
+   Ouvre la console : combien de « tic » par seconde ? Masque l'horloge, puis réaffiche-la. Ensuite, supprime la ligne `return () => clearInterval(timerId);` et recommence. Que vois-tu ? (Réponse : avec le nettoyage, un « tic » par seconde, qui s'arrête au masquage. Sans lui, c'est la fuite de `LeakyClock` (section 5), et chaque réaffichage ajoute des minuteurs. Remets le nettoyage.)
 
 ---
 
