@@ -1,0 +1,14 @@
+:root {
+  --void: #07080a;
+  --panel: #0e1013;
+  --panel-raised: #15181d;
+  --line: #262a31;
+  --line-strong: #3a3f47;
+  --signal: #ffd600;
+  --signal-ink: #07080a;
+  --threat: #ff3b3b;
+  --threat-text: #ff8a8a;
+  --text: #e8eaee;
+  --muted: #c9ced6;
+  --label: #9aa0aa;
+}
