@@ -12,10 +12,15 @@
   margin: 0;
 }
 
-/* Le bouton « Réinitialiser » respire sous la galerie */
+/* Le bouton « Réinitialiser » respire sous la galerie, en jaune : il agit sur toute la taverne */
 .gallery + button,
 .subtitle + button {
   margin-top: 1.75rem;
+  border-color: var(--signal);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .hero-card h2 {
@@ -37,6 +42,23 @@
   flex: 1 1 auto;
 }
 
+/* Blesser : le danger, en rouge. Renvoyer : en retrait, en pointillés. */
+.hero-card .actions button:first-child:not(:disabled) {
+  border-color: var(--threat);
+  color: var(--threat-text);
+}
+
+.hero-card .actions button:last-child:not(:disabled) {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  color: var(--label);
+}
+
+.hero-card .actions button:not(:disabled):hover {
+  border-color: var(--signal);
+  color: var(--text);
+}
+
 .add-hero-form {
   display: flex;
   flex-wrap: wrap;
@@ -44,16 +66,26 @@
   align-items: center;
 }
 
+.add-hero-form label {
+  flex: 1 0 100%;
+}
+
 .add-hero-form input {
   flex: 1 1 12rem;
 }
 
-/* Au survol ou au clavier, la carte active s'éclaire (filet or) et les autres reculent */
+/* Au survol ou au clavier, la carte suivie prend les crochets jaunes et les autres reculent */
 .hero-card:hover,
 .hero-card:focus-within {
-  --edge: var(--gold);
+  --edge: var(--signal);
+}
+
+/* Une carte K.O. garde ses crochets rouges, même suivie */
+.hero-card.ko:hover,
+.hero-card.ko:focus-within {
+  --edge: var(--threat);
 }
 
 .gallery:has(.hero-card:hover, .hero-card:focus-within) .hero-card:not(:hover):not(:focus-within) {
-  opacity: 0.7;
+  opacity: 0.6;
 }

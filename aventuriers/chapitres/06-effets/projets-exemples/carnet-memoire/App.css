@@ -19,10 +19,11 @@
   margin: 1.5rem 0;
 }
 
-/* Le filtre actif se voit : contour doré et texte en gras */
+/* Le filtre actif se voit : fond jaune plein et texte en gras */
 .filter-bar button.active {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
   font-weight: 700;
 }
 
@@ -50,8 +51,9 @@
   margin: 0 0 0.75rem;
 }
 
+/* Liste vide : un message en retrait (la police n'a pas d'italique, on ne la simule pas) */
 .empty {
-  font-style: italic;
+  color: var(--label);
 }
 
 .actions {
@@ -64,7 +66,18 @@
   flex: 1 1 auto;
 }
 
+/* Supprimer : le danger, en rouge */
+.quest-card .actions button:last-child:not(:disabled) {
+  border-color: var(--threat);
+  color: var(--threat-text);
+}
+
 /* 🕰️ L'horloge de la taverne, dans l'en-tête. */
 .tavern-clock {
+  display: inline-block;
+  margin: 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--signal);
   font-variant-numeric: tabular-nums;
 }

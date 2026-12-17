@@ -1,217 +1,281 @@
 ---
 name: React.js pour les aventuriers (demos)
-description: La console arcanique, a sci-fantasy codex console for the course demos: ink-blue ground, slate panels with cut corners, cyan hairlines, rune gold for headings and the primary action.
+description: La Machine a ton numéro, a surveillance-AI world for the course demos: a night CCTV ground with scanlines, each hero a subject on a camera screen framed by four corner brackets whose colour states its condition.
 colors:
-  ink: "#070d17"
-  ink-lower: "#0a1424"
-  panel: "#101e33"
-  panel-raised: "#172b47"
-  field: "#0a1626"
-  cyan: "#5ad2e6"
-  cyan-dim: "#2f7f93"
-  gold: "#e6b84a"
-  gold-hover: "#f2c963"
-  gold-ink: "#1a1405"
-  ember: "#ff8f7a"
-  text: "#e6f1f7"
-  muted: "#8fb4c6"
-  placeholder: "#7da0b2"
-  slate: "#4a5b6b"
-  scrollbar: "#2b4a66"
+  void: "#07080a"
+  panel: "#0e1013"
+  panel-raised: "#15181d"
+  line: "#262a31"
+  line-strong: "#3a3f47"
+  signal: "#ffd600"
+  signal-hover: "#ffe34d"
+  signal-ink: "#07080a"
+  threat: "#ff3b3b"
+  threat-text: "#ff8a8a"
+  text: "#e8eaee"
+  muted: "#c9ced6"
+  label: "#9aa0aa"
+  cell-off: "#1d2026"
 typography:
   display:
-    fontFamily: "Cinzel, Georgia, serif"
-    fontSize: "clamp(1.9rem, 5vw, 3.1rem)"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "0.04em"
+    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.3rem, 7vw, 4rem)"
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: "0em"
   headline:
-    fontFamily: "Cinzel, Georgia, serif"
-    fontSize: "1.55rem"
+    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.9rem"
     fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0.03em"
+    lineHeight: 1
+  title:
+    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.05
   body:
-    fontFamily: "Rajdhani, system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "1.15rem"
-    fontWeight: 500
-    lineHeight: 1.45
-  label:
-    fontFamily: "Rajdhani, system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "1.15rem"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  action:
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 600
+    lineHeight: 1.55
+  action-primary:
+    fontFamily: "Atkinson Hyperlegible Mono, ui-monospace, Menlo, monospace"
+    fontSize: "1.05rem"
     fontWeight: 700
-    letterSpacing: "0.02em"
-  footnote:
-    fontFamily: "Rajdhani, system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "1rem"
-    fontWeight: 500
-    lineHeight: 1.45
+    letterSpacing: "0.04em"
+  label:
+    fontFamily: "Atkinson Hyperlegible Mono, ui-monospace, Menlo, monospace"
+    fontSize: "0.8rem"
+    fontWeight: 700
+    letterSpacing: "0.06em"
+  readout:
+    fontFamily: "Atkinson Hyperlegible Mono, ui-monospace, Menlo, monospace"
+    fontSize: "0.8rem"
+    fontWeight: 400
+    letterSpacing: "0.06em"
+  tag:
+    fontFamily: "Atkinson Hyperlegible Mono, ui-monospace, Menlo, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 700
 rounded:
   none: "0px"
 spacing:
-  xs: "0.45rem"
+  xs: "0.6rem"
   sm: "0.75rem"
   md: "1.25rem"
-  lg: "2.5rem"
-  cut: "16px"
+  lg: "1.5rem"
+  xl: "2.5rem"
+  bracket: "16px"
+  bracket-inset: "6px"
 components:
   card:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.text}"
     rounded: "{rounded.none}"
-    padding: "1.25rem 1.5rem 1.35rem"
-  card-active:
+    padding: "1.4rem 1.5rem 1.5rem"
+  card-tracked:
     backgroundColor: "{colors.panel}"
+    textColor: "{colors.text}"
   card-ko:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.muted}"
+  ko-tag:
+    backgroundColor: "{colors.threat}"
+    textColor: "{colors.signal-ink}"
+    typography: "{typography.tag}"
+    padding: "0.1rem 0.5rem"
   button:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.cyan}"
-    typography: "{typography.label}"
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    typography: "{typography.action}"
     rounded: "{rounded.none}"
-    padding: "0.45rem 0.95rem"
+    padding: "0.45rem 1rem"
+    height: "44px"
   button-hover:
     backgroundColor: "{colors.panel-raised}"
-  button-primary:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.gold-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.45rem 0.95rem"
-  button-primary-hover:
-    backgroundColor: "{colors.gold-hover}"
-  button-disabled:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.muted}"
-  input:
-    backgroundColor: "{colors.field}"
     textColor: "{colors.text}"
+  button-primary:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.signal-ink}"
+    typography: "{typography.action-primary}"
     rounded: "{rounded.none}"
-    padding: "0.45rem 0.7rem"
+    padding: "0.45rem 1rem"
+    height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.signal-hover}"
+  button-danger:
+    backgroundColor: "transparent"
+    textColor: "{colors.threat-text}"
+  button-disabled:
+    backgroundColor: "transparent"
+    textColor: "{colors.label}"
+  filter-active:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.signal-ink}"
+  input:
+    backgroundColor: "{colors.void}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+    rounded: "{rounded.none}"
+    padding: "0.45rem 0.8rem"
+    height: "44px"
+  warning:
+    backgroundColor: "transparent"
+    textColor: "{colors.threat-text}"
+    typography: "{typography.label}"
+    padding: "0.3rem 0.65rem"
   health-bar:
-    backgroundColor: "{colors.cyan}"
-    height: "18px"
+    backgroundColor: "{colors.cell-off}"
+    height: "12px"
 ---
 
 # Design System: React.js pour les aventuriers (demos)
 
 ## Overview
 
-**Creative North Star: "La console arcanique"**
+**Creative North Star: "La Machine a ton numéro"**
 
-The Taverne de React-vania is rendered as a sci-fantasy codex console: every hero is an arcane readout on an opaque slate panel, health is counted in slanted cyan cells, and runes are gold. The system is neo-futuristic with the fantasy clichés kept (Cinzel capitals, rune gold, K.O. states) rather than the parchment-and-violet card or a neon-glow dashboard. Depth comes from cut geometry and one dark drop shadow; the only warm light is a faint gold wash at the top of the page, never a glowing element.
+The Taverne de React-vania is watched by a surveillance AI. Every hero is a subject on a night camera screen: a dark panel with faint scanlines, framed by four corner brackets whose colour states the subject's condition. Grey brackets are a subject at rest, yellow brackets are the subject being tracked, red brackets are a subject in danger or down. The page opens on a live camera readout above a huge condensed uppercase title, and ends where the feed ends.
 
-It is deliberately quiet infrastructure for a lesson. Learners are told the CSS is not theirs to understand, so the visual job is to make state legible at a glance: lit cells are health, a K.O. hero has none, an ember line is an alert, a struck-through button is unavailable. Every interactive element is a standard button or field.
+It is quiet infrastructure for a lesson. Learners are told the CSS is not theirs to understand; its job is to make React state legible at a glance. Health is ten counted segments, a knocked-out hero gets red brackets and a red K.O. tag, a disabled button is struck through, and the one filled yellow button is the action that commits. The world refuses the fantasy parchment card and the neon-glow hacker dashboard: no glow, no gradient light, no rounded corners, no shadows.
 
-The ground is a dotted ink-blue grid under a faint gold radial wash at the top (ellipse 900px by 380px, 13% gold); content sits in a single centered column (max 1040px). The world is dark only (`color-scheme: dark`).
+The ground is near-black (`#07080a`) with 1px scanlines every 3px at 2.5% white; content sits in one centered column (max 1100px). The world is dark only (`color-scheme: dark`). The fantasy lives in the course copy and the emoji, not in the chrome.
 
 **Key Characteristics:**
-- Ink-blue ground with a faint cyan dot grid (34px) and a soft gold wash at the top, opaque slate panels on top.
-- A gold hairline-and-diamond ornament under the page title.
-- Two diagonal cut corners (16px) on every panel; parallelogram buttons; slanted health cells.
-- Cyan is the structural color (hairlines, cells, secondary actions); gold is reserved for headings and the single primary action; ember is reserved for alerts.
-- Cinzel for titles only; Rajdhani for everything else, tabular figures throughout.
-- State is never carried by color alone: alerts carry text, disabled buttons are struck through, K.O. dims the heading and drops the cells.
+- Night CCTV ground with faint horizontal scanlines; panels carry their own scanlines at 3%.
+- Four 16px corner brackets (2px thick, inset 6px) on every panel, coloured by state through one custom property, `--edge`.
+- Three signal colours with fixed meanings: yellow tracked or primary, red danger, white stable.
+- Barlow Semi Condensed uppercase titles; Atkinson Hyperlegible Next for reading; Atkinson Hyperlegible Mono for labels, readouts, tags and the primary action.
+- Square everything: zero radius, 1px seams, 44px minimum control height.
+- State is never carried by colour alone: alerts carry text, K.O. carries a tag, disabled carries a strikethrough.
 
 ## Colors
 
-A cold ink-and-cyan field with one warm voice: rune gold, and one alarm: ember.
+A black-and-grey monitor wall with two signal colours: yellow for what the machine is tracking, red for what is in danger.
 
 ### Primary
-- **Rune Gold** (#e6b84a): h1/h2 headings, the title ornament, the primary button fill, text selection, the input caret, focus rings, and the active-card hairline on hover. Hover fill steps to Lit Gold (#f2c963). Text on gold is Gold Ink (#1a1405).
+- **Signal Yellow** (#ffd600): the filled submit button, the active filter, tracked-card brackets on hover or focus, button hover borders, focus rings, input focus border, list markers, text selection, caret, `accent-color`, the Réinitialiser outline and the tavern clock. Hover fill lifts to Signal Hover (#ffe34d). Text on yellow is Signal Ink (#07080a).
 
 ### Secondary
-- **Console Cyan** (#5ad2e6): button outlines and labels, health-bar cells, input underline, list markers, `accent-color`, the dot grid (at 12% alpha). Its dimmed form, Cyan Dim (#2f7f93), is the resting panel hairline and the footer rule.
-
-### Tertiary
-- **Ember** (#ff8f7a): alerts only. The `.warning` text and the health-bar fill of a card containing a warning.
+- **Threat Red** (#ff3b3b): danger only. Brackets and health fill of a card holding a `.warning`, brackets and K.O. tag of a `.ko` card, the `.warning` border, and the border of destructive buttons (Blesser, Supprimer). The K.O. card seam is the same red at 45% alpha. Red text is always Threat Text (#ff8a8a), the lighter tint that stays legible on the dark panels.
 
 ### Neutral
-- **Ink** (#070d17) page ground, fading to Ink Lower (#0a1424) in the body gradient.
-- **Slate Panel** (#101e33): card and button interiors. **Raised Panel** (#172b47): button hover.
-- **Field** (#0a1626): input and select fill.
-- **Console White** (#e6f1f7): body text. **Muted Cyan-Grey** (#8fb4c6): subtitles, `em`, K.O. headings, disabled labels, footer. **Placeholder** (#7da0b2).
-- **Dead Slate** (#4a5b6b): the K.O. hairline and disabled button outline. **Scrollbar** (#2b4a66).
+- **Void** (#07080a): page ground and input fill.
+- **Panel** (#0e1013): every `.card` screen. **Panel Raised** (#15181d): button hover fill.
+- **Seam** (#262a31, `--line`): 1px panel border, header and footer rules. **Seam Strong** (#3a3f47, `--line-strong`): resting brackets, input border, disabled button border, Renvoyer's dashed border, scrollbar thumb.
+- **Stable White** (#e8eaee, `--text`): body text, headings, and the health-bar fill of a healthy subject.
+- **Muted** (#c9ced6): subtitles, K.O. headings, default button border.
+- **Label Grey** (#9aa0aa): labels, the camera readout, `em`, placeholders, disabled labels, footer.
+- **Cell Off** (#1d2026): unlit health segments.
 
 ### Named Rules
-**The Gold Is Scarce Rule.** Gold appears on headings, the title ornament that belongs to the h1, the top-of-page wash, and the one primary action per context (Soigner in a card, any submit button). Hover or focus within a card may borrow gold for its hairline. Gold decoration is limited to that one title-bound ornament and the ambient wash; never use gold for other decoration or secondary buttons. A disabled primary leaves gold entirely.
+**The Three Signals Rule.** Yellow means tracked or primary, red means danger, white means stable. A colour never borrows another's meaning: no yellow warnings, no red decoration, no white emphasis fills.
 
-**The Ember Means Alert Rule.** Ember is used only with an accompanying text alert. It is never a brand accent.
+**The Red Speaks Twice Rule.** Red always arrives with a text cue: the `.warning` message, the K.O. tag, or a button label that names the harm. Red text uses #ff8a8a, never #ff3b3b.
+
+**The One Filled Action Rule.** A filled yellow rectangle is reserved for the submit that commits (and the active filter, which marks the tracked view). Every other button is an outline.
 
 ## Typography
 
-**Display Font:** Cinzel (Georgia, serif), weight 700 (the only weight loaded)
-**Body Font:** Rajdhani (system-ui, sans-serif), weights 500 and 700 (the only weights loaded)
-**Label/Mono Font:** none distinct; tabular figures via `font-variant-numeric: tabular-nums` on the root.
+**Display Font:** Barlow Semi Condensed (Arial Narrow, sans-serif), weights 700 and 800, uppercase.
+**Body Font:** Atkinson Hyperlegible Next (system-ui, sans-serif), weights 400, 600 and 700.
+**Label/Mono Font:** Atkinson Hyperlegible Mono (ui-monospace, Menlo, monospace), weights 400 and 700.
 
-**Character:** Cinzel's inscriptional capitals give the codex its fantasy voice; Rajdhani's squared, technical forms give it the console. Both load from Google Fonts via `@import` (needs Internet on first load).
+**Character:** The faces were chosen for legibility, at the user's request, because the audience is beginners who copy code by eye. Atkinson Hyperlegible was drawn to keep easily confused glyphs apart (I, l and 1; O and 0), which matters when a learner retypes `useState(0)` or `list[1]`. The mono cut gives readouts and labels the machine's voice with the same disambiguation. Barlow Semi Condensed gives the titles the tall, compressed caption of a surveillance overlay without sacrificing letter clarity. All three load from Google Fonts via `@import` (needs Internet on first load). Tabular figures are on at the root.
 
 ### Hierarchy
-- **Display** (700, clamp(1.9rem, 5vw, 3.1rem), 1.1, +0.04em): the page `h1`, gold, followed by the title ornament.
-- **Headline** (700, 1.55rem, 1.2, +0.03em): hero names and panel titles (`h2`), gold; muted on K.O.
-- **Body** (500, 1.15rem, 1.45): all running text, capped at 70ch.
-- **Label** (700, 1.15rem, +0.02em): buttons and form labels.
-- **Footnote** (500, 1rem): footer.
+- **Display** (800, clamp(2.3rem, 7vw, 4rem), 0.98, uppercase): the page `h1`.
+- **Headline** (700, 1.9rem, 1, uppercase): hero names and column titles (`h2`); muted on K.O.
+- **Title** (700, 1.5rem, 1.05, uppercase): quest names (`h3`).
+- **Body** (400, 1.05rem, 1.55): running text, capped at 70ch.
+- **Action** (600, 1.05rem): every outline button.
+- **Action Primary** (Mono 700, 1.05rem, +0.04em, uppercase): the submit button and the Réinitialiser button.
+- **Label** (Mono 700, 0.8rem, +0.06em, uppercase): form labels; the `.warning` uses the same mono 700 at 0.85rem.
+- **Readout** (Mono 400, 0.8rem, +0.06em): the camera line above the title and the footer.
+- **Tag** (Mono 700, 0.75rem): the K.O. tag.
 
 ### Named Rules
-**The Titles Only Rule.** Cinzel is for h1 and h2. Everything the learner reads or clicks is Rajdhani.
+**The Machine Speaks Mono Rule.** Anything the machine reports (labels, readouts, tags, the clock, the primary command) is set in Atkinson Hyperlegible Mono. Anything the learner reads as prose is Atkinson Hyperlegible Next. Barlow is for headings only.
+
+**The Legibility First Rule.** No face may replace Atkinson in body, labels or buttons unless it distinguishes I/l/1 and O/0 as clearly.
 
 ## Layout
 
-A single centered column, `min(1040px, 100%)`, padded `clamp(1.25rem, 4vw, 2.5rem)` vertically and `clamp(1rem, 4vw, 1.5rem)` horizontally, 3rem bottom. Hero panels sit in a CSS grid, `repeat(auto-fit, minmax(min(100%, 22rem), 1fr))` with a 1.25rem gap: two columns at desktop, one on narrow screens, no breakpoint needed. Standalone panels have 1.25rem vertical margin; in the grid it is zero. Action rows and the add-hero form are wrapping flex rows (gap 0.6rem and 0.75rem); action buttons stretch to share the line, the form input grows from a 12rem basis. Footer sits 2.5rem below content.
+A single centered column, `min(1100px, 100%)`, padded `clamp(1.25rem, 4vw, 2.5rem)` top, `clamp(1rem, 4vw, 1.5rem)` sides, 3rem bottom. The `header` closes with a 1px seam (1.25rem below its content). Hero screens sit in `.gallery`, a grid of `repeat(auto-fit, minmax(min(100%, 22rem), 1fr))` with a 1.25rem gap; quest boards use `.board` with a 20rem minimum. Two columns at desktop, one on phones, no breakpoints. Standalone cards have 1.25rem vertical margin, zero inside a grid, 1rem below inside a quest column. Action rows (`.actions`, `.filter-bar`) wrap with a 0.6rem gap; forms (`.add-hero-form`, `.quest-form`) wrap with 0.75rem, inputs grow from a 12rem basis, labels take a full row. The footer sits 2.5rem below content behind a 1px seam.
 
 ## Elevation & Depth
 
-Depth is one soft, dark drop shadow plus geometry; the page wash is ambient light on the ground, not an elevation cue. Panels carry `filter: drop-shadow(0 10px 14px rgba(0,0,0,0.45))` (a filter, so the shadow follows the cut corners). Buttons and fields are flat. There is no glow on elements and no hard offset shadow.
+Flat. There are no shadows, no glows and no gradient light. Depth is tonal (Void ground, Panel screens, Panel Raised on hover) and structural (seams and brackets). The scanline texture is surface, not elevation.
 
 ### Named Rules
-**The Shadow Follows The Cut Rule.** Panel shadow is a `filter: drop-shadow`, never `box-shadow`, so cut corners stay honest. Interaction changes the hairline color and neighbours' opacity, not elevation.
+**The No Glow Rule.** Nothing emits light. Tracking and danger are shown by bracket colour, never by `box-shadow`, `text-shadow` or blur.
 
 ## Shapes
 
-Zero border radius everywhere. The form language is the diagonal: panels are hexagon-like polygons with two opposite 16px cut corners (top-left and bottom-right), with a 1px hairline drawn by stacking a hairline-colored pseudo-element under a panel-colored one inset by 1px (inner cut reduced by 0.59px to keep diagonal thickness even). Buttons are parallelograms (10px lean) built the same way. Health cells are 18px-high bars skewed -20deg and masked into ten cells with 4px gaps. Inputs are square with a 2px cyan underline only.
+Zero radius everywhere. Panels are rectangles with a 1px seam and four L-shaped corner brackets drawn by `.card::before` as eight 2px gradient strokes, 16px long, inset 6px; the bracket colour is `--edge`, so state changes one variable. Health is a 12px bar masked into ten segments with 3px gaps. Buttons and inputs are plain rectangles at least 44px tall. The K.O. tag is a small filled red rectangle pinned top-right.
 
 ## Components
 
+### Camera Screen (`.card`)
+- **Character:** a subject on a monitor.
+- Panel fill with 3% scanlines, 1px Seam border, padding 1.4rem 1.5rem 1.5rem, four brackets in Seam Strong at rest.
+- **Tracked** (`.hero-card:hover`, `:focus-within`): brackets turn Signal Yellow; sibling screens in the same `.gallery` fade to 60% opacity.
+- **Danger** (contains `.warning`): brackets and health fill turn Threat Red.
+- **K.O.** (`.ko`): red brackets, red seam at 45%, muted heading, and a "K.O." tag (red fill, Signal Ink mono text). A K.O. card keeps red brackets even when hovered.
+- Border colour transitions 0.25s, opacity 0.3s.
+
+### Health Bar (`.bar`, `.bar-fill`)
+- Ten counted segments, 12px high, unlit in Cell Off; lit in Stable White, Threat Red when the card holds a warning. Width transitions 0.5s; on mount the segments light left to right (`cells-in`, 0.8s clip-path reveal).
+
 ### Buttons
-- **Shape:** parallelogram, 10px lean, 1px cyan hairline.
-- **Default:** cyan label on slate panel fill (#101e33), padding 0.45rem 0.95rem, bold, nowrap. Hover raises the fill to #172b47; active nudges 1px down.
-- **Primary:** gold fill, Gold Ink text. Applied to `button[type="submit"]` and to the second child of `.actions` (Soigner). Hover lightens to #f2c963.
-- **Disabled:** muted label, struck through (2px line), slate hairline, panel face, not-allowed cursor. The primary button retreats the same way when disabled (muted text, slate edge, panel face), so it never stays gold.
-- **Focus:** 2px gold outline, 4px offset.
+- **Default:** transparent, 1px Muted border, Stable White label, Atkinson 600, padding 0.45rem 1rem, min-height 44px, nowrap. Hover: Panel Raised fill and yellow border. Active: 1px down.
+- **Primary** (`button[type="submit"]`): Signal Yellow fill and border, Signal Ink mono uppercase label (+0.04em). Hover #ffe34d.
+- **Danger** (Blesser, Supprimer): Threat Red border, Threat Text label.
+- **Dismiss** (Renvoyer): dashed Seam Strong border, Label Grey text.
+- **Global** (Réinitialiser, after `.gallery` or `.subtitle`): yellow outline and yellow mono uppercase label, 1.75rem above.
+- **Disabled:** transparent, Seam Strong border, Label Grey text struck through (2px), not-allowed cursor. Primary loses its yellow fill when disabled.
+- **Focus:** 2px Signal Yellow outline, 3px offset.
 
-### Cards / Containers
-- Slate panel, cyan-dim hairline, two cut corners, padding 1.25rem 1.5rem 1.35rem, drop shadow per Elevation. Hover or focus-within sets the hairline to gold and fades sibling cards to 70% opacity. A `.ko` card turns the hairline Dead Slate and the title muted. Panel opacity and filter transition at 0.4s.
-
-### Health Bar
-- Ten slanted cells, 18px high, on a 16% cyan track; fill cyan, width animates 0.6s and the cells light left to right (`cells-in`) when a card appears. If the card contains a `.warning`, the fill turns ember. At zero, no cell is lit.
+### Filter Bar (`.filter-bar`)
+- Wrapping row of outline buttons; the `.active` filter takes the yellow fill and Signal Ink 700 label.
 
 ### Inputs / Fields
-- Field fill (#0a1626), square, 2px cyan underline, no other border; padding 0.45rem 0.7rem. Focus moves the underline to gold and adds the gold 2px outline. Placeholder #7da0b2. Labels bold.
+- Void fill, 1px Seam Strong border, square, padding 0.45rem 0.8rem, min-height 44px. Focus: yellow border and yellow 2px outline. Placeholder Label Grey. Labels in the mono Label style.
 
-### Title Ornament
-- A gold hairline (12px tall, `min(100%, 26rem)` wide, 0.7rem below the h1) with a centred diamond (12px half-width), drawn by `h1::after` with a clip-path. Decoration tied to the title only; do not reuse it on other headings.
+### Alert (`.warning`)
+- Inline box, 1px Threat Red border, Threat Text mono 700 at 0.85rem, padding 0.3rem 0.65rem.
 
-### Motion
-- One easing, `cubic-bezier(0.16, 1, 0.3, 1)`, for every transition (0.2s buttons, 0.4s panel opacity and shadow, 0.6s health width). One authored moment: `.bar-fill` runs `cells-in`, a 0.9s left-to-right clip-path reveal, when a card appears. Transitions and animation are both disabled under `prefers-reduced-motion`.
+### Camera Readout (`header::before`)
+- One line of mono 0.8rem Label Grey, "● EN DIRECT · CAM 04 · OBSERVATION", hidden from assistive tech (`/ ""`). It is the camera's on-screen display, once per page, in the header only.
+
+### Tavern Clock (`.tavern-clock`)
+- Mono 0.9rem in Signal Yellow, tabular figures, inline in the header (chapter 6).
 
 ### Footer
-- 1px cyan-dim top rule, muted 1rem centered text.
+- 1px Seam top rule, mono 0.8rem Label Grey, centered.
+
+### Motion
+- One easing, `cubic-bezier(0.16, 1, 0.3, 1)`. Durations: 0.15s press, 0.2s button colour, 0.25s bracket colour, 0.3s card opacity, 0.5s health width, 0.8s `cells-in`. All transitions and animations are disabled under `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep gold for headings and one primary action per context.
-- **Do** pair every ember or disabled state with a text or strikethrough cue.
-- **Do** build new panels from the cut-corner polygon (16px) and new buttons from the parallelogram recipe.
-- **Do** show state through the cell count, K.O. hairline, and heading dimming.
-- **Do** use `drop-shadow` filter for panel shadow and respect `prefers-reduced-motion` (transitions and animation off).
-- **Do** retreat a disabled primary to the muted, slate-edged look; a disabled control must never read as active.
+- **Do** build every new panel as a `.card` screen and express its state by setting `--edge` (Seam Strong, Signal Yellow or Threat Red).
+- **Do** keep one filled yellow action per context: the submit that commits.
+- **Do** pair every red state with text: a `.warning`, the K.O. tag, or a button label naming the harm; set red text in #ff8a8a.
+- **Do** set labels, readouts and tags in Atkinson Hyperlegible Mono and prose in Atkinson Hyperlegible Next.
+- **Do** keep controls square and at least 44px tall.
+- **Do** show disabled with a 2px strikethrough, never with grey alone.
 
 ### Don't:
-- **Don't** use rounded corners, glowing elements, or neon blur; the world is hard-cut, opaque, and dark.
-- **Don't** use the violet-and-gold parchment fantasy card or a neon dashboard look.
-- **Don't** use gold or ember as decoration beyond the title ornament and page wash, or for secondary actions.
-- **Don't** use Cinzel for body, labels or buttons.
-- **Don't** let color alone carry state.
+- **Don't** add rounded corners, shadows, glows or gradient light.
+- **Don't** use yellow for warnings or red for decoration.
+- **Don't** add a second filled yellow button beside the submit.
+- **Don't** swap Atkinson for a face that confuses I, l, 1 or O, 0.
+- **Don't** repeat the camera readout as a label above sections or cards; it exists once, in the header.
+- **Don't** bring back parchment, serif inscriptions or neon dashboard styling.

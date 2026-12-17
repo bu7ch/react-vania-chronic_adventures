@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "createdAt": "2026-12-17T13:49:39.204Z",
+        "reason": "mask-image stop: #000 means opaque in the health-bar segment mask, not a painted colour"
+      }
+    ]
+  }
+}

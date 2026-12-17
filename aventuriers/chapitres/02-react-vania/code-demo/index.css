@@ -1,112 +1,118 @@
-/* 🎨 Thème du cours : « La console arcanique »
+/* 🎨 Thème du cours : « La Machine a ton numéro »
    Copie ce fichier à la place de src/index.css : il remplace le style du template Vite.
    Tu n'as RIEN à comprendre ici : c'est juste pour que la taverne soit belle.
    (Les polices viennent de Google Fonts : il faut Internet la première fois.) */
 
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Rajdhani:wght@500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap");
 
 :root {
   color-scheme: dark;
 
-  /* Palette : encre bleue, panneaux ardoise, filets cyan, or des runes, braise pour l'alerte */
-  --ink: #070d17;
-  --panel: #101e33;
-  --panel-raised: #172b47;
-  --field: #0a1626;
-  --cyan: #5ad2e6;
-  --cyan-dim: #2f7f93;
-  --gold: #e6b84a;
-  --gold-ink: #1a1405;
-  --ember: #ff8f7a;
-  --text: #e6f1f7;
-  --muted: #8fb4c6;
-  --slate: #4a5b6b;
+  /* Palette : un écran de surveillance de nuit. Le jaune signale ce qui est suivi ou actif,
+     le rouge ce qui est en danger, le blanc ce qui est stable. */
+  --void: #07080a;
+  --panel: #0e1013;
+  --panel-raised: #15181d;
+  --line: #262a31;
+  --line-strong: #3a3f47;
+  --signal: #ffd600;
+  --signal-ink: #07080a;
+  --threat: #ff3b3b;
+  --threat-text: #ff8a8a;
+  --text: #e8eaee;
+  --muted: #c9ced6;
+  --label: #9aa0aa;
+  --cell-off: #1d2026;
 
-  --font-display: "Cinzel", Georgia, serif;
-  --font-body: "Rajdhani", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Polices choisies pour la lisibilité : Atkinson Hyperlegible distingue nettement
+     les lettres faciles à confondre (I l 1, O 0), utile quand on recopie du code. */
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, monospace;
 
-  --cut: 16px; /* taille des coins coupés */
+  --bracket: 16px; /* longueur des crochets d'angle */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   font-family: var(--font-body);
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.45;
+  font-size: 1.05rem;
+  line-height: 1.55;
   font-variant-numeric: tabular-nums;
-  accent-color: var(--cyan);
-  scrollbar-color: #2b4a66 var(--ink);
+  accent-color: var(--signal);
+  scrollbar-color: var(--line-strong) var(--void);
   scrollbar-width: thin;
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--gold-ink);
+  background: var(--signal);
+  color: var(--signal-ink);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--ink);
-  background-image:
-    radial-gradient(circle, rgba(90, 210, 230, 0.12) 0 1.5px, transparent 2px),
-    radial-gradient(ellipse 900px 380px at 50% -6%, rgba(230, 184, 74, 0.13), transparent 70%),
-    linear-gradient(var(--ink), #0a1424);
-  background-size: 34px 34px, auto, auto;
+  background-color: var(--void);
+  /* lignes de balayage de l'écran, très discrètes */
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
   color: var(--text);
-  caret-color: var(--gold);
+  caret-color: var(--signal);
 }
 
 #root {
-  width: min(1040px, 100%);
+  width: min(1100px, 100%);
   margin: 0 auto;
   padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 1.5rem) 3rem;
   box-sizing: border-box;
 }
 
+/* ---------- En-tête : un flux caméra en direct ---------- */
+
+header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+header::before {
+  content: "● EN DIRECT · CAM 04 · OBSERVATION" / "";
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--label);
+}
+
 /* ---------- Titres ---------- */
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--gold);
+  text-transform: uppercase;
   text-wrap: balance;
+  color: var(--text);
 }
 
 h1 {
-  font-size: clamp(1.9rem, 5vw, 3.1rem);
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  margin: 0 0 0.5rem;
-}
-
-/* Ornement : un filet d'or avec un losange au centre, dessiné en CSS sous le titre */
-h1::after {
-  content: "";
-  display: block;
-  width: min(100%, 26rem);
-  height: 12px;
-  margin-top: 0.7rem;
-  background: var(--gold);
-  clip-path: polygon(
-    0 40%,
-    calc(50% - 12px) 40%,
-    50% 0,
-    calc(50% + 12px) 40%,
-    100% 40%,
-    100% 60%,
-    calc(50% + 12px) 60%,
-    50% 100%,
-    calc(50% - 12px) 60%,
-    0 60%
-  );
+  font-size: clamp(2.3rem, 7vw, 4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0;
+  margin: 0 0 0.6rem;
 }
 
 h2 {
-  font-size: 1.55rem;
-  line-height: 1.2;
-  letter-spacing: 0.03em;
-  margin: 0 0 0.25rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 0 0.35rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.05;
 }
 
 p {
@@ -119,53 +125,46 @@ p {
   color: var(--muted);
 }
 
-/* ---------- Panneau : ardoise opaque, filet cyan, deux coins coupés ----------
-   La forme est portée par des pseudo-éléments pour que l'ombre portée (filter)
-   suive les coins coupés et ne soit pas rognée. */
-
-.card {
-  --edge: var(--cyan-dim);
-  --shape: polygon(
-    0 var(--cut),
-    var(--cut) 0,
-    100% 0,
-    100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%,
-    0 100%
-  );
-  position: relative;
-  isolation: isolate;
-  margin: 1.25rem 0;
-  padding: 1.25rem 1.5rem 1.35rem;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
-  transition: opacity 0.4s var(--ease-out), filter 0.4s var(--ease-out);
+/* Dans l'en-tête, c'est le filet du bas qui fait la séparation */
+header .subtitle {
+  margin-bottom: 0.25rem;
 }
 
-.card::before,
-.card::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  clip-path: var(--shape);
+/* Des boutons dans l'en-tête gardent un peu d'air quand ils passent à la ligne */
+header button {
+  margin: 0.25rem 0.5rem 0.25rem 0;
+}
+
+/* ---------- Panneau : un écran de surveillance, quatre crochets d'angle ----------
+   Les crochets sont dessinés par ::before ; leur couleur suit --edge (blanc = stable,
+   jaune = suivi, rouge = danger). */
+
+.card {
+  --edge: var(--line-strong);
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 1.4rem 1.5rem 1.5rem;
+  background-color: var(--panel);
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px);
+  border: 1px solid var(--line);
+  transition: border-color 0.25s var(--ease-out), opacity 0.3s var(--ease-out);
 }
 
 .card::before {
-  inset: 0;
-  background: var(--edge);
-}
-
-.card::after {
-  inset: 1px;
-  background: var(--panel);
-  /* même découpe, rentrée d'un pixel : le filet garde une épaisseur égale sur les diagonales */
-  clip-path: polygon(
-    0 calc(var(--cut) - 0.59px),
-    calc(var(--cut) - 0.59px) 0,
-    100% 0,
-    100% calc(100% - var(--cut) + 0.59px),
-    calc(100% - var(--cut) + 0.59px) 100%,
-    0 100%
-  );
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  --b: linear-gradient(var(--edge), var(--edge));
+  background:
+    var(--b) top left / var(--bracket) 2px no-repeat,
+    var(--b) top left / 2px var(--bracket) no-repeat,
+    var(--b) top right / var(--bracket) 2px no-repeat,
+    var(--b) top right / 2px var(--bracket) no-repeat,
+    var(--b) bottom left / var(--bracket) 2px no-repeat,
+    var(--b) bottom left / 2px var(--bracket) no-repeat,
+    var(--b) bottom right / var(--bracket) 2px no-repeat,
+    var(--b) bottom right / 2px var(--bracket) no-repeat;
 }
 
 .card ul {
@@ -174,31 +173,30 @@ p {
 }
 
 li::marker {
-  color: var(--cyan);
+  color: var(--signal);
 }
 
 em {
   font-style: normal;
-  color: var(--muted);
+  color: var(--label);
 }
 
-/* ---------- Barre de santé : des cellules obliques, comptées ---------- */
+/* ---------- Barre de santé : dix segments, comptés ---------- */
 
 .bar {
-  height: 18px;
+  height: 12px;
   margin: 0.6rem 0 1rem;
-  background: rgba(90, 210, 230, 0.16);
-  transform: skewX(-20deg);
-  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 4px), transparent calc(10% - 4px) 10%);
-  mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 4px), transparent calc(10% - 4px) 10%);
+  background: var(--cell-off);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
 }
 
 .bar-fill {
   height: 100%;
-  background: var(--cyan);
-  transition: width 0.6s var(--ease-out);
-  /* À l'apparition d'une carte, les cellules s'allument de gauche à droite */
-  animation: cells-in 0.9s var(--ease-out) both;
+  background: var(--text);
+  transition: width 0.5s var(--ease-out);
+  /* à l'apparition d'une carte, les segments s'allument de gauche à droite */
+  animation: cells-in 0.8s var(--ease-out) both;
 }
 
 @keyframes cells-in {
@@ -210,168 +208,152 @@ em {
   }
 }
 
-/* Santé critique : la cellule passe à la braise (le texte d'alerte l'accompagne toujours) */
+/* Santé critique : crochets et segments passent au rouge (le texte d'alerte l'accompagne toujours) */
+.card:has(.warning) {
+  --edge: var(--threat);
+}
+
 .card:has(.warning) .bar-fill {
-  background: var(--ember);
+  background: var(--threat);
 }
 
 .warning {
-  color: var(--ember);
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--threat);
+  color: var(--threat-text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
-/* ---------- État K.O. : plus aucune cellule allumée, filet ardoise ---------- */
+/* ---------- État K.O. : une étiquette rouge, des crochets rouges ---------- */
 
 .card.ko {
-  --edge: var(--slate);
+  --edge: var(--threat);
+  border-color: rgba(255, 59, 59, 0.45);
+}
+
+.card.ko::after {
+  content: "K.O." / "";
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  padding: 0.1rem 0.5rem;
+  background: var(--threat);
+  color: var(--signal-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .card.ko h2 {
   color: var(--muted);
 }
 
-/* ---------- Boutons : parallélogrammes, un seul principal (l'or) ---------- */
+/* ---------- Boutons : des rectangles nets ; un seul plein, le jaune ---------- */
 
 button {
-  position: relative;
-  isolation: isolate;
   appearance: none;
-  border: 0;
-  background: none;
   margin: 0;
-  padding: 0.45rem 0.95rem;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
   font: inherit;
+  font-weight: 600;
   white-space: nowrap;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--cyan);
   cursor: pointer;
-  transition: color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
 }
 
-button::before,
-button::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-}
-
-button::before {
-  inset: 0;
-  background: var(--cyan);
-}
-
-button::after {
-  inset: 1px;
-  background: var(--panel);
-  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
-  transition: background 0.2s var(--ease-out);
-}
-
-button:hover:not(:disabled)::after {
+button:hover:not(:disabled) {
   background: var(--panel-raised);
+  border-color: var(--signal);
 }
 
 button:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-/* Le principal : « Soigner » dans une carte, et tout bouton d'envoi de formulaire */
-button[type="submit"],
-.actions button:nth-child(2) {
-  color: var(--gold-ink);
+/* Le principal : tout bouton d'envoi de formulaire */
+button[type="submit"] {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-button[type="submit"]::before,
-.actions button:nth-child(2)::before {
-  background: var(--gold);
+button[type="submit"]:hover:not(:disabled) {
+  background: #ffe34d;
+  border-color: #ffe34d;
 }
 
-button[type="submit"]::after,
-.actions button:nth-child(2)::after {
-  background: var(--gold);
-}
-
-button[type="submit"]:hover:not(:disabled)::after,
-.actions button:nth-child(2):hover:not(:disabled)::after {
-  background: #f2c963;
-}
-
-/* Désactivé : barré d'un trait et en retrait, jamais seulement grisé */
-button:disabled {
-  color: var(--muted);
+/* Désactivé : barré et en retrait, jamais seulement grisé */
+button:disabled,
+button[type="submit"]:disabled {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--label);
   text-decoration: line-through;
   text-decoration-thickness: 2px;
   cursor: not-allowed;
 }
 
-button:disabled::before {
-  background: var(--slate);
-}
-
-button:disabled::after {
-  background: var(--panel);
-}
-
-/* Le bouton principal désactivé recule lui aussi (sinon il resterait doré, donc d'apparence active) */
-button[type="submit"]:disabled,
-.actions button:nth-child(2):disabled {
-  color: var(--muted);
-}
-
-button[type="submit"]:disabled::before,
-.actions button:nth-child(2):disabled::before {
-  background: var(--slate);
-}
-
-button[type="submit"]:disabled::after,
-.actions button:nth-child(2):disabled::after {
-  background: var(--panel);
-}
-
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
 }
 
 /* ---------- Champs ---------- */
 
 label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label);
 }
 
 input,
 select {
   font: inherit;
   color: var(--text);
-  background: var(--field);
-  border: 0;
-  border-bottom: 2px solid var(--cyan);
+  background: var(--void);
+  border: 1px solid var(--line-strong);
   border-radius: 0;
-  padding: 0.45rem 0.7rem;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  box-sizing: border-box;
   min-width: 0;
 }
 
 input::placeholder {
-  color: #7da0b2;
+  color: var(--label);
 }
 
 input:focus,
 select:focus {
-  border-bottom-color: var(--gold);
+  border-color: var(--signal);
 }
 
-/* ---------- Pied de page ---------- */
+/* ---------- Pied de page : la fin du flux ---------- */
 
 footer {
   margin-top: 2.5rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--cyan-dim);
-  color: var(--muted);
-  font-size: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   text-align: center;
 }
 
