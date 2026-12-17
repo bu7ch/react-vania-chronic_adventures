@@ -535,7 +535,7 @@ Quand ça marche, réponds par écrit :
 3. Où as-tu placé le Provider de l'aventurier actif ? Pourquoi pas plus haut, ni plus bas ?
 4. Quand tu changes d'aventurier actif, quels composants se redessinent ? L'un d'eux lit-il ton contexte alors qu'une simple prop aurait suffi ?
 
-**Ces questions annoncent la suite du cours.** La 1 reprend celle de la Quête 4, en allant plus loin, et elle attend toujours sa réponse : ranger des données **en dehors** de React (dans le navigateur) pour les retrouver au rechargement, c'est un **effet de bord**, le sujet du Chapitre 6 et de `useEffect`. Les 2 à 4 vérifient que tu as choisi le contexte pour de bonnes raisons. Garde tes réponses.
+**Ces questions annoncent la suite du cours.** La 1 reprend celle de la Quête 4, en allant plus loin, et elle attend toujours sa réponse : ranger des données **en dehors** de React (dans le navigateur) pour les retrouver au rechargement, c'est un **effet de bord**, le sujet du [Chapitre 6](../06-effets/README.md) et de `useEffect`. Les 2 à 4 vérifient que tu as choisi le contexte pour de bonnes raisons. Garde tes réponses.
 
 ### Bonus (optionnel)
 

@@ -229,7 +229,7 @@ App                    ← possède sortOrder, heroName et la liste de quêtes
 
 **Total :** 120 pts
 
-- ✅ 90+ : Tu as compris ! Va au Chapitre 6 *(à venir)*
+- ✅ 90+ : Tu as compris ! Va au [Chapitre 6](../06-effets/README.md)
 - ⚠️ 75-89 : Bien, mais relis les sections 4 (« Ce que le contexte fait, et ce qu'il ne fait pas ») et 5 (« Quand ne pas utiliser le contexte »)
 - ❌ < 75 : Relis tout le chapitre
 
@@ -241,4 +241,4 @@ Pour que le test reste un vrai test, les solutions ne sont pas sur `main`. Une f
 
 ---
 
-**Prochaine étape :** Chapitre 6 *(à venir)*, `useEffect` et les effets de bord : tes données survivront à un rechargement.
+**Prochaine étape :** [Chapitre 6](../06-effets/README.md), `useEffect` et les effets de bord : tes données survivront à un rechargement.
