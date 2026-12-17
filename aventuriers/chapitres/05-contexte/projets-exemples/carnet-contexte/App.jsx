@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { QuestsProvider, useQuests } from "./QuestsContext.jsx";
+import { useQuests } from "./QuestsContext.js";
+import { QuestsProvider } from "./QuestsProvider.jsx";
 import { DisplayContext } from "./DisplayContext.jsx";
 import QuestForm from "./QuestForm.jsx";
 import FilterBar from "./FilterBar.jsx";
@@ -24,8 +25,11 @@ function Carnet() {
   // seul FilterBar (un niveau plus bas) en a besoin, le contexte serait du luxe.
   const [filter, setFilter] = useState("all"); // "all" | "todo" | "done"
 
-  // 🎛️ Le mode d'affichage, lui, est lu tout en bas (QuestCard) :
-  // c'est ici que le contexte évite de traverser 3 niveaux pour rien.
+  // 🎛️ Le mode d'affichage est lu par QuestCard. Ici, une simple prop ne traverserait
+  // qu'UN composant (QuestColumn) : une prop suffirait, comme pour le filtre.
+  // On en fait un contexte pour avoir un DEUXIÈME exemple, volontairement petit :
+  // une donnée qui n'est pas l'état principal, avec une valeur par défaut utile ("normal").
+  // Il deviendrait vraiment rentable pour un réglage lu par beaucoup de composants éloignés.
   const [display, setDisplay] = useState("normal"); // "normal" | "compact"
 
   // 🧮 Valeurs DÉRIVÉES : on les recalcule à chaque rendu, on ne les stocke pas.

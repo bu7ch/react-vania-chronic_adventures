@@ -1,7 +1,6 @@
-/* oxlint-disable react/only-export-components */
-// ☝️ Cette ligne ne fait que calmer l'outil de vérification : il préférerait un fichier par export
-// (pour le rechargement à chaud). Ici on garde Contexte + Provider + hook ensemble pour que ce soit lisible.
-import { createContext, useContext, useState } from "react";
+// 🧠 Ce fichier contient le PROVIDER : le composant qui détient l'état et le diffuse.
+import { useState } from "react";
+import { QuestsContext } from "./QuestsContext.js";
 
 // 📚 Les données de DÉPART. Elles ne changent jamais : c'est l'état qui évolue.
 const initialQuests = [
@@ -9,10 +8,6 @@ const initialQuests = [
   { id: 2, title: "Chasser le dragon de la montagne", difficulty: 5, reward: 900, done: false },
   { id: 3, title: "Livrer le message au roi", difficulty: 1, reward: 40, done: true },
 ];
-
-// 🌐 Le CONTEXTE : un « canal » que n'importe quel descendant peut écouter.
-// `null` est la valeur par défaut : elle veut dire « personne n'a fourni le canal ».
-export const QuestsContext = createContext(null);
 
 // 🧠 Le PROVIDER : il détient l'état et le diffuse à tout ce qu'il enveloppe.
 // L'état et les trois fonctions sont ceux du Carnet de départ, sans aucun changement.
@@ -44,14 +39,4 @@ export function QuestsProvider({ children }) {
       {children}
     </QuestsContext>
   );
-}
-
-// 🪝 Un petit hook maison : les composants écrivent `useQuests()` au lieu de `useContext(...)`.
-// Et si on oublie le Provider, tu as un message clair au lieu d'un obscur « undefined ».
-export function useQuests() {
-  const value = useContext(QuestsContext);
-  if (value === null) {
-    throw new Error("useQuests() doit être utilisé à l'intérieur de <QuestsProvider>.");
-  }
-  return value;
 }

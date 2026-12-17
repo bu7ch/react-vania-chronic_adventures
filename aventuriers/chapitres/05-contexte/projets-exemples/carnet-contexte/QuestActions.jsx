@@ -1,4 +1,4 @@
-import { useQuests } from "./QuestsContext.jsx";
+import { useQuests } from "./QuestsContext.js";
 
 // 🌐 Le seul composant qui AGIT sur les quêtes : il va chercher les fonctions
 // lui-même dans le contexte. Personne au-dessus n'a eu à les lui transmettre.
