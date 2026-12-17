@@ -336,10 +336,11 @@ Jour 1 : Survole Ch 1-2
 Jour 2-3 : Ch 3 (Composants + Listes) en détail
 Jour 4-5 : Ch 4 + 4.5 (État + technique)
 Jour 6 : Ch 5 (Contexte)
-Jour 7 : Projets (à venir)
+Jour 7 : Ch 6 (Effets)
+Jour 8+ : Passe UI, puis projets (à venir)
 ```
 
-**Tempo :** 1 week, 20-25h total
+**Tempo :** 1 semaine et demie, 27-32h total
 
 ### **Pour progresser au-delà**
 
