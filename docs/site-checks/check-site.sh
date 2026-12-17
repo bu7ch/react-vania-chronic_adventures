@@ -24,14 +24,14 @@ has() { # fichier motif
   grep -qF -- "$2" "$OUT/$1" || fail "$1 ne contient pas « $2 »"
 }
 
-has index.html "CAM 00"
+has index.html "EN DIRECT · CAM 00 · REACT-VANIA"
 has index.html 'aria-current="page"'
 has index.html "assets/css/site.css"
-has aventuriers/chapitres/06-effets/index.html "CAM 06"
-has aventuriers/chapitres/02-react-vania/quete-2.html "CAM 02"
-has aventuriers/chapitres/04-5-forge-reactomancien/index.html "CAM 04.5"
-has aventuriers/chapitres/04-5-forge-reactomancien/ateliers-comparatifs/react-vs-vanilla.html "CAM 04.5"
-has aventuriers/ROADMAP.html "CAM 00"
+has aventuriers/chapitres/06-effets/index.html "EN DIRECT · CAM 06 · REACT-VANIA"
+has aventuriers/chapitres/02-react-vania/quete-2.html "EN DIRECT · CAM 02 · REACT-VANIA"
+has aventuriers/chapitres/04-5-forge-reactomancien/index.html "EN DIRECT · CAM 04.5 · REACT-VANIA"
+has aventuriers/chapitres/04-5-forge-reactomancien/ateliers-comparatifs/react-vs-vanilla.html "EN DIRECT · CAM 04.5 · REACT-VANIA"
+has aventuriers/ROADMAP.html "EN DIRECT · CAM 00 · REACT-VANIA"
 
 # Aucune trace de Primer ni d'anchor-js
 while IFS= read -r f; do
