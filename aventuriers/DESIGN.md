@@ -140,7 +140,7 @@ components:
 
 **Creative North Star: "La Machine a ton numéro"**
 
-The Taverne de React-vania is watched by a surveillance AI. Every hero is a subject on a night camera screen: a dark panel with faint scanlines, framed by four corner brackets whose colour states the subject's condition. Grey brackets are a subject at rest, yellow brackets are the subject being tracked, red brackets are a subject in danger or down. The page opens on a live camera readout above a huge condensed uppercase title, and ends where the feed ends.
+The Taverne de React-vania is watched by a surveillance AI. Every hero is a subject on a night camera screen: a dark panel with faint scanlines, framed by four corner brackets whose colour states the subject's condition. White brackets are a stable subject, yellow brackets are the subject being tracked, red brackets are a subject in danger or down. The page opens on a live camera readout above a huge condensed uppercase title, and ends where the feed ends.
 
 It is quiet infrastructure for a lesson. Learners are told the CSS is not theirs to understand; its job is to make React state legible at a glance. Health is ten counted segments, a knocked-out hero gets red brackets and a red K.O. tag, a disabled button is struck through, and the one filled yellow button is the action that commits. The world refuses the fantasy parchment card and the neon-glow hacker dashboard: no glow, no gradient light, no rounded corners, no shadows.
 
@@ -156,7 +156,7 @@ The ground is near-black (`#07080a`) with 1px scanlines every 3px at 2.5% white;
 
 ## Colors
 
-A black-and-grey monitor wall with two signal colours: yellow for what the machine is tracking, red for what is in danger.
+A black-and-grey monitor wall with three signal colours on its brackets: white for what is stable, yellow for what the machine is tracking, red for what is in danger.
 
 ### Primary
 - **Signal Yellow** (#ffd600): the filled submit button, the active filter, tracked-card brackets on hover or focus, button hover borders, focus rings, input focus border, list markers, text selection, caret, `accent-color`, the Réinitialiser outline and the tavern clock. Hover fill lifts to Signal Hover (#ffe34d). Text on yellow is Signal Ink (#07080a).
@@ -167,8 +167,8 @@ A black-and-grey monitor wall with two signal colours: yellow for what the machi
 ### Neutral
 - **Void** (#07080a): page ground and input fill.
 - **Panel** (#0e1013): every `.card` screen. **Panel Raised** (#15181d): button hover fill.
-- **Seam** (#262a31, `--line`): 1px panel border, header and footer rules. **Seam Strong** (#3a3f47, `--line-strong`): resting brackets, input border, disabled button border, Renvoyer's dashed border, scrollbar thumb.
-- **Stable White** (#e8eaee, `--text`): body text, headings, and the health-bar fill of a healthy subject.
+- **Seam** (#262a31, `--line`): 1px panel border, header and footer rules. **Seam Strong** (#3a3f47, `--line-strong`): input border, disabled button border, Renvoyer's dashed border, scrollbar thumb.
+- **Stable White** (#e8eaee, `--text`): body text, headings, the health-bar fill of a healthy subject, and the corner brackets of every panel at rest.
 - **Muted** (#c9ced6): subtitles, K.O. headings, default button border.
 - **Label Grey** (#9aa0aa): labels, the camera readout, `em`, placeholders, disabled labels, footer.
 - **Cell Off** (#1d2026): unlit health segments.
@@ -223,7 +223,7 @@ Zero radius everywhere. Panels are rectangles with a 1px seam and four L-shaped 
 
 ### Camera Screen (`.card`)
 - **Character:** a subject on a monitor.
-- Panel fill with 3% scanlines, 1px Seam border, padding 1.4rem 1.5rem 1.5rem, four brackets in Seam Strong at rest.
+- Panel fill with 3% scanlines, 1px Seam border, padding 1.4rem 1.5rem 1.5rem, four brackets in Stable White at rest.
 - **Tracked** (`.hero-card:hover`, `:focus-within`): brackets turn Signal Yellow; sibling screens in the same `.gallery` fade to 60% opacity.
 - **Danger** (contains `.warning`): brackets and health fill turn Threat Red.
 - **K.O.** (`.ko`): red brackets, red seam at 45%, muted heading, and a "K.O." tag (red fill, Signal Ink mono text). A K.O. card keeps red brackets even when hovered.

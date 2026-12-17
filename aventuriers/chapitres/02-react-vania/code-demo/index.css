@@ -140,7 +140,7 @@ header button {
    jaune = suivi, rouge = danger). */
 
 .card {
-  --edge: var(--line-strong);
+  --edge: var(--text);
   position: relative;
   margin: 1.25rem 0;
   padding: 1.4rem 1.5rem 1.5rem;
