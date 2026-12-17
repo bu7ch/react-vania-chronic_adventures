@@ -226,6 +226,7 @@ Zero radius everywhere. Panels are rectangles with a 1px seam and four L-shaped 
 - Panel fill with 3% scanlines, 1px Seam border, padding 1.4rem 1.5rem 1.5rem, four brackets in Stable White at rest.
 - **Tracked** (`.hero-card:hover`, `:focus-within`): brackets turn Signal Yellow; sibling screens in the same `.gallery` fade to 60% opacity.
 - **Danger** (contains `.warning`): brackets and health fill turn Threat Red.
+- **Critical** (Taverne only, health 1–25%): read from the bar's inline `style="width: N%"`, since the JSX sends no warning before K.O.; red brackets and health fill, and a "CRITIQUE" tag (red outline, Threat Text mono) where the K.O. tag sits. It keeps red brackets when hovered.
 - **K.O.** (`.ko`): red brackets, red seam at 45%, muted heading, and a "K.O." tag (red fill, Signal Ink mono text). A K.O. card keeps red brackets even when hovered.
 - Border colour transitions 0.25s, opacity 0.3s.
 
