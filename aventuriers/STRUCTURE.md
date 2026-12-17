@@ -227,7 +227,7 @@ chapitres/
 ├── 03-composants-listes/
 ├── 04-etat/
 ├── 04-5-forge-reactomancien/
-├── 05-patterns-avances/          (à venir)
+├── 05-contexte/
 ├── 06-useeffect-sideeffects/     (à venir)
 └── ...
 ```
@@ -784,7 +784,7 @@ solutions/                      (kebab-case)
 ```
 main                            (code stable)
 solutions-ch1-phase2            (phases 2 et 4 du Ch 1 + test rapide)
-solutions-ch2-phase2            (phases 2 et 4 du Ch 2 + test rapide ; idem Ch 3 et Ch 4)
+solutions-ch2-phase2            (phases 2 et 4 du Ch 2 + test rapide ; idem Ch 3, Ch 4 et Ch 5)
 solutions-ch45-mini-exos        (mini-exos et test rapide du Ch 4.5)
 
 feat/new-chapter-5              (nouvelles features)

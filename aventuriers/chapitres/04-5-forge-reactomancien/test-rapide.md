@@ -151,7 +151,7 @@ function Notes() {
 
 **Total :** 120 pts
 
-- ✅ 90+ : Tu as compris ! Va au Chapitre 5 *(à venir)*
+- ✅ 90+ : Tu as compris ! Va au [Chapitre 5](../05-contexte/README.md)
 - ⚠️ 75-89 : Bien, mais relis les sections liées à tes erreurs (Q1-Q2 : section 1, Q3-Q4 : section 2, Q5 : section 3, Q6 : section 4)
 - ❌ < 75 : Relis tout le chapitre et refais les mini-exos
 
@@ -163,4 +163,4 @@ Pour que le test reste un vrai test, les solutions ne sont pas sur `main`. Une f
 
 ---
 
-**Prochaine étape :** le Chapitre 5, les patterns de composants avancés.
+**Prochaine étape :** le [Chapitre 5](../05-contexte/README.md), le contexte.

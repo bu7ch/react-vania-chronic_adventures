@@ -433,6 +433,6 @@ Pour que prédire garde son sens, les réponses ne sont pas sur `main`. Une fois
 
 ## Prochaines étapes
 
-Tu connais maintenant le moteur : comment React rend, compare et applique, comment il range ton état, et pourquoi la `key` et l'ordre des hooks comptent. Les chapitres suivants s'appuient dessus : les patterns de composants avancés, puis les effets de bord avec `useEffect` (par exemple sauvegarder tes quêtes pour qu'elles survivent à un rechargement de la page).
+Tu connais maintenant le moteur : comment React rend, compare et applique, comment il range ton état, et pourquoi la `key` et l'ordre des hooks comptent. Les chapitres suivants s'appuient dessus : le contexte, puis les effets de bord avec `useEffect` (par exemple sauvegarder tes quêtes pour qu'elles survivent à un rechargement de la page).
 
-👉 Chapitre 5 : Patterns de composants avancés *(à venir)*
+👉 [Chapitre 5 : Le contexte, la voix du royaume](../05-contexte/README.md)
