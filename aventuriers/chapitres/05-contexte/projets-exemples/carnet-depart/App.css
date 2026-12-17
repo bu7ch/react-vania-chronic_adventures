@@ -1,6 +1,5 @@
-/* 🎨 Style du Carnet de quêtes (à ajouter À CÔTÉ de src/index.css du Chapitre 2).
-   Rien à comprendre ici : le formulaire, les filtres, les deux colonnes.
-   Les boutons et les champs sont déjà habillés par index.css. */
+/* Rien à comprendre ici : le style du Carnet de quêtes (formulaire, filtres, deux colonnes).
+   🎨 À ajouter À CÔTÉ de src/index.css du Chapitre 2, qui habille déjà les boutons et les champs. */
 
 .quest-form {
   display: flex;
