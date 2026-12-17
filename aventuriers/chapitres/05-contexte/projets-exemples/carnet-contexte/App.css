@@ -1,6 +1,11 @@
 /* Rien à comprendre ici : le style du Carnet de quêtes (formulaire, filtres, deux colonnes).
    🎨 À ajouter À CÔTÉ de src/index.css du Chapitre 2, qui habille déjà les boutons et les champs. */
 
+/* La caméra de l'en-tête porte le numéro du chapitre */
+:root {
+  --cam: "CAM 05";
+}
+
 .quest-form {
   display: flex;
   flex-wrap: wrap;

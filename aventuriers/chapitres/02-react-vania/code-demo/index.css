@@ -31,6 +31,7 @@
   --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, monospace;
 
   --bracket: 16px; /* longueur des crochets d'angle */
+  --cam: "CAM 02"; /* numéro de caméra de l'en-tête : chaque chapitre le change dans son App.css */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   font-family: var(--font-body);
@@ -73,7 +74,7 @@ header {
 }
 
 header::before {
-  content: "● EN DIRECT · CAM 04 · OBSERVATION" / "";
+  content: "● EN DIRECT · " var(--cam) " · OBSERVATION" / "";
   display: block;
   margin-bottom: 0.6rem;
   font-family: var(--font-mono);

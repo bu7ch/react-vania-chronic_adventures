@@ -2,6 +2,11 @@
    Rien à comprendre ici : la grille, la rangée de boutons, le formulaire.
    Les boutons et les champs sont déjà habillés par index.css. */
 
+/* La caméra de l'en-tête porte le numéro du chapitre */
+:root {
+  --cam: "CAM 04";
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));

@@ -1,6 +1,11 @@
 /* 🎨 Style de la galerie (à ajouter À CÔTÉ de src/index.css du Chapitre 2).
    Rien à comprendre ici : une grille qui range les cartes, et un seul héros éclairé à la fois. */
 
+/* La caméra de l'en-tête porte le numéro du chapitre */
+:root {
+  --cam: "CAM 03";
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));

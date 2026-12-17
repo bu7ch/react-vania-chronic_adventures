@@ -251,7 +251,7 @@ Zero radius everywhere. Panels are rectangles with a 1px seam and four L-shaped 
 - Inline box, 1px Threat Red border, Threat Text mono 700 at 0.85rem, padding 0.3rem 0.65rem.
 
 ### Camera Readout (`header::before`)
-- One line of mono 0.8rem Label Grey, "● EN DIRECT · CAM 04 · OBSERVATION", hidden from assistive tech (`/ ""`). It is the camera's on-screen display, once per page, in the header only.
+- One line of mono 0.8rem Label Grey, "● EN DIRECT · CAM 0N · OBSERVATION", hidden from assistive tech (`/ ""`). The camera number comes from `--cam` ("CAM 02" in the shared theme); each demo's `App.css` sets it to its chapter. It is the camera's on-screen display, once per page, in the header only.
 
 ### Tavern Clock (`.tavern-clock`)
 - Mono 0.9rem in Signal Yellow, tabular figures, inline in the header (chapter 6).
