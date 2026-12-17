@@ -28,7 +28,9 @@
   --bracket-inset: 6px;
   --scanlines: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
   --scanlines-panel: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px);
-  --column: 72ch; /* largeur de lecture */
+  /* largeur de lecture : environ 72ch du corps de texte. En rem et non en ch, pour que
+     le bandeau, le contenu et le pied de page (polices différentes) aient la même largeur. */
+  --column: 40rem;
   --gutter: clamp(1rem, 4vw, 1.5rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -101,9 +103,11 @@ body {
   white-space: nowrap;
 }
 
+/* Sur écran étroit, la taille suit la largeur : la ligne garde ~15 % de marge à 320px,
+   même si une police de secours plus large se charge */
 @media (max-width: 400px) {
   .cam-line {
-    font-size: 0.72rem;
+    font-size: min(0.8rem, 3.5vw);
     letter-spacing: 0.03em;
   }
 }
@@ -230,6 +234,11 @@ i {
   color: var(--muted);
 }
 
+/* Dans un lien, la mise en valeur suit la couleur du lien (jaune au survol et au focus) */
+a :is(strong, b, em, i) {
+  color: inherit;
+}
+
 code,
 kbd,
 samp {
@@ -299,7 +308,9 @@ a:focus-visible {
 /* ---------- Crochets d'angle (réutilisables) ----------
    Une boîte en position: relative reçoit quatre crochets dessinés par ::before ;
    leur couleur suit --edge (blanc = stable, jaune = suivi, rouge = danger).
-   Pour l'appliquer à d'autres boîtes, ajouter leur sélecteur aux deux listes. */
+   Le contenu Markdown ne peut pas porter de classe : pour encadrer pre, blockquote…,
+   ajouter leur sélecteur aux deux règles ci-dessous (« .bracketed, .page > pre » et
+   « .bracketed::before, .page > pre::before »), puis régler --edge sur la boîte. */
 
 .bracketed {
   --edge: var(--text);
