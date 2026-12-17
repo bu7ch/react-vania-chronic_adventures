@@ -1,0 +1,30 @@
+/* 🎨 Style du Tableau des quêtes (à ajouter À CÔTÉ de src/index.css du Chapitre 2).
+   Rien d'obligatoire ici : la page marche aussi sans ce fichier. */
+
+.quest-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.quest {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  border-left: 4px solid var(--cyan-dim);
+}
+
+/* Classe ajoutée par une condition dans QuestCard (difficulté 4 ou 5) */
+.quest.deadly {
+  border-left-color: var(--ember);
+}
+
+.quest h3 {
+  margin: 0 0 0.25rem;
+}
+
+.quest p {
+  margin: 0 0 0.5rem;
+}
+
+.well-paid {
+  color: var(--gold);
+}
