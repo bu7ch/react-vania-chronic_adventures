@@ -1,0 +1,83 @@
+/* 🎨 Style du Carnet de quêtes (à ajouter À CÔTÉ de src/index.css du Chapitre 2).
+   Rien à comprendre ici : la mise en page du formulaire, des filtres et des cartes.
+   Les cartes, les boutons et les champs sont déjà habillés par index.css. */
+
+.quest-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.quest-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 10rem;
+}
+
+.quest-form .warning {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+/* Le filtre actif : fond or, texte sombre (et aria-pressed pour les lecteurs d'écran).
+   Dans index.css, le fond d'un bouton est dessiné par ::before et ::after. */
+.filter-bar button.active {
+  color: var(--gold-ink);
+}
+
+.filter-bar button.active::before,
+.filter-bar button.active::after {
+  background: var(--gold);
+}
+
+.quest-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+}
+
+.quest-list .card {
+  margin: 0;
+}
+
+.quest-card h2 {
+  margin: 0;
+}
+
+/* Une quête terminée s'efface un peu et prend le filet ardoise */
+.quest-card.done {
+  --edge: var(--slate);
+}
+
+.quest-card.done h2 {
+  color: var(--muted);
+}
+
+/* Liberté : la couleur suit la difficulté */
+.stars.level-4,
+.stars.level-5 {
+  text-shadow: 0 0 6px var(--ember);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.actions button {
+  flex: 1 1 auto;
+}
+
+.empty {
+  color: var(--muted);
+}
