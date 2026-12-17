@@ -92,6 +92,8 @@ h3 {
   font-family: var(--font-display);
   text-transform: uppercase;
   text-wrap: balance;
+  /* la police condensée a des espaces très fines : on les élargit pour que l'emoji ne colle pas au nom */
+  word-spacing: 0.15em;
   color: var(--text);
 }
 
