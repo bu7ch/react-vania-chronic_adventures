@@ -56,9 +56,9 @@ function Purse({ gold }) {
 
 `Frame` ne fait que transporter `gold` vers `Purse`. En suivant l'ordre des réflexes du chapitre, que fais-tu **d'abord** ?
 
-**A)** Créer un `GoldContext` et un Provider, tout de suite
-**B)** Copier la prop dans un état de `Frame` avec `const [shown] = useState(gold);`
-**C)** Faire écrire `<Frame><Purse gold={gold} /></Frame>` par le parent, et laisser `Frame` afficher ses `children`
+**A)** Créer un `GoldContext`, placer son Provider autour de `Frame` et lire `gold` avec `useContext` dans `Purse`
+**B)** Garder `Frame` tel quel, mais passer `gold` à `Purse` sous un autre nom de prop, `<Purse shown={gold} />`, pour que le chemin soit plus clair
+**C)** Faire écrire `<Frame><Purse gold={gold} /></Frame>` par le parent, et faire afficher ses `children` à `Frame`
 
 ---
 
@@ -76,7 +76,7 @@ function Region({ children }) {
   return <WeatherContext value="pluie">{children}</WeatherContext>;
 }
 
-export default function Map() {
+export default function WeatherMap() {
   return (
     <ul>
       <WeatherContext value="neige">
@@ -173,7 +173,7 @@ Tu cliques sur « Sonner l'alarme ». Que montre la tour ?
 
 **A)** `Tour : danger` : la tour **lit** le contexte, elle se redessine d'elle-même quand la valeur change
 **B)** `Tour : calme` : `Wall` est écrit par `Kingdom`, qui n'a pas changé, donc la tour ne bouge pas
-**C)** Une erreur, car `Wall` ne transmet pas `signal` à `Watchtower`
+**C)** Une erreur : `Wall` ne transmet aucune prop `signal` à `Watchtower`, qui ne peut donc pas la connaître
 
 ---
 
@@ -194,11 +194,11 @@ App                    ← possède sortOrder, heroName et la liste de quêtes
      └─ QuestList      ← le seul à utiliser la liste de quêtes
 ```
 
-Quelle organisation est la plus raisonnable ?
+`Hall`, `Table` et `Seat` gèrent chacun leur propre mise en page : `App` ne peut pas écrire leur contenu à leur place. Quelle organisation est la plus raisonnable ?
 
-**A)** Un contexte pour les trois données, pour que tout soit écrit de la même façon partout
-**B)** Des props pour les trois : le contexte est une dépendance cachée, donc à éviter, même pour `heroName`
-**C)** `sortOrder` en props (un seul niveau à traverser), `heroName` dans un contexte (lu à deux endroits, trois étages plus bas), et la liste de quêtes par composition (`App` écrit `<Frame><QuestList ... /></Frame>`)
+**A)** Un contexte pour chaque donnée partagée, afin de ne jamais avoir à passer de props
+**B)** Des props pour les trois données : le contexte est une dépendance cachée, donc à éviter, même pour `heroName`
+**C)** `sortOrder` en props (un seul niveau), `heroName` dans un contexte (lu loin, à deux endroits), la liste de quêtes par composition (`<Frame><QuestList ... /></Frame>`)
 
 ---
 
