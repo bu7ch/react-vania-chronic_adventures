@@ -1,0 +1,71 @@
+/* Rien à comprendre ici : le style du Carnet de quêtes (formulaire, filtres, deux colonnes).
+   🎨 À ajouter À CÔTÉ de src/index.css du Chapitre 2, qui habille déjà les boutons et les champs. */
+
+.quest-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.quest-form input[type="text"] {
+  flex: 1 1 12rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+/* Le filtre actif se voit : contour doré et texte en gras */
+.filter-bar button.active {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  font-weight: 700;
+}
+
+/* Deux colonnes côte à côte, une seule quand l'écran est étroit ou qu'un filtre en cache une */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.column h2 {
+  margin-top: 0;
+}
+
+.quest-card {
+  margin: 0 0 1rem;
+}
+
+.quest-card h3 {
+  margin: 0;
+}
+
+.quest-card .subtitle {
+  margin: 0 0 0.75rem;
+}
+
+.empty {
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.actions button {
+  flex: 1 1 auto;
+}
+
+/* ⭐ BONUS : le bouton et le panneau « Vu par Gandalf », sous le tableau */
+.gandalf-toggle,
+.gandalf-view {
+  margin-top: 1.25rem;
+}
