@@ -12,7 +12,6 @@
   --line: #262a31;
   --line-strong: #3a3f47;
   --signal: #ffd600;
-  --signal-hover: #ffe34d;
   --signal-ink: #07080a;
   --threat: #ff3b3b;
   --threat-text: #ff8a8a;
@@ -28,9 +27,11 @@
   --bracket-inset: 6px;
   --scanlines: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
   --scanlines-panel: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px);
-  /* largeur de lecture : environ 72ch du corps de texte. En rem et non en ch, pour que
-     le bandeau, le contenu et le pied de page (polices différentes) aient la même largeur. */
+  /* largeur commune au bandeau, au contenu (code, tableaux) et au pied de page. En rem
+     et non en ch, car leurs polices diffèrent. */
   --column: 40rem;
+  /* largeur de lecture du texte : environ 72 caractères par ligne (mesuré au chapitre 6) */
+  --measure: 33rem;
   --gutter: clamp(1rem, 4vw, 1.5rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -67,7 +68,7 @@ body {
 }
 
 /* Une seule colonne centrée pour le bandeau, le contenu et le pied de page :
-   la largeur de lecture (--column), plus la gouttière de chaque côté */
+   --column, plus la gouttière de chaque côté */
 .site-cam,
 .page,
 .site-footer {
@@ -78,6 +79,11 @@ body {
 
 .page {
   padding-block: clamp(1.5rem, 5vw, 2.75rem) 3rem;
+}
+
+/* Le texte s'arrête à --measure ; le code et les tableaux gardent toute la colonne */
+.page > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6) {
+  max-width: var(--measure);
 }
 
 /* ---------- Bandeau : un flux caméra en direct ---------- */
@@ -114,7 +120,8 @@ body {
 
 .cam-dot {
   color: var(--threat);
-  animation: cam-rec 2s steps(1, end) infinite;
+  /* trois clignotements à l'ouverture, puis le point reste plein */
+  animation: cam-rec 2s steps(1, end) 3;
 }
 
 @keyframes cam-rec {
@@ -296,8 +303,6 @@ a:hover {
 a:focus-visible {
   color: var(--signal);
   text-decoration-color: var(--signal);
-  outline: 2px solid var(--signal);
-  outline-offset: 3px;
 }
 
 :focus-visible {
@@ -356,6 +361,12 @@ a:focus-visible {
   font-size: 0.88em;
   /* un identifiant long peut se couper plutôt que d'élargir la page */
   overflow-wrap: anywhere;
+}
+
+/* Dans un tableau, les identifiants restent entiers : c'est le tableau qui défile */
+.page :is(th, td),
+.page :is(th, td) code {
+  overflow-wrap: normal;
 }
 
 /* Un identifiant garde sa casse, même dans un titre ou un en-tête de tableau en majuscules */
@@ -516,9 +527,10 @@ pre code {
   color: var(--text);
 }
 
-/* ---------- Détails repliables ---------- */
+/* ---------- Détails repliables : un panneau suivi, crochets jaunes ---------- */
 
 .page details {
+  --edge: var(--signal);
   margin: 0 0 1.5rem;
   padding: 0.5rem 1.5rem;
   border: 1px solid var(--line);
@@ -549,8 +561,6 @@ pre code {
 
 .page summary:focus-visible {
   color: var(--signal);
-  outline: 2px solid var(--signal);
-  outline-offset: 3px;
 }
 
 .page details > :last-child {
