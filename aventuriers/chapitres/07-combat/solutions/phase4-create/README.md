@@ -117,7 +117,7 @@ La consigne demande une règle qui donne envie de s'en servir, sans faire gagner
 
 Sur cinq combats, compte donc en moyenne deux victoires sans la règle, et trois ou quatre avec elle. Cinq combats, c'est peu : tes résultats peuvent s'en écarter.
 
-La règle aide nettement, mais elle n'est **pas obligatoire**. Un joueur parfait, qui calcule toutes les probabilités avant chaque choix, gagne presque toujours, avec ou sans elle :
+La règle aide nettement, mais elle n'est **pas obligatoire**. Un joueur parfait, qui calcule toutes les probabilités avant chaque choix, gagne presque toujours, avec ou sans elle. Ces deux nombres sont calculés, pas simulés :
 
 | Stratégie | Victoires |
 |-----------|-----------|
@@ -132,7 +132,11 @@ La règle aide nettement, mais elle n'est **pas obligatoire**. Un joueur parfait
 | 9 | 71 % |
 | 10 | 94 % |
 
-À 8, viser est un piège. À 10, on gagne presque à chaque fois. Le monstre est aussi passé de 45 à 50 points de vie. Avec 45, le bon sens gagnait déjà 85 % des combats sans viser, et 98 % en visant : la règle n'apportait plus grand-chose.
+À 8, viser est un piège. À 10, on gagne presque à chaque fois.
+
+L'écart vient surtout des 50 points de vie du monstre. Avec 9, trois coups préparés font 51 en moyenne : juste assez. Avec 8, ils font 48, et il faut souvent un coup de plus. Un bonus plus grand que la moyenne ne suffit donc pas : si tu changes la vie du monstre, mesure à nouveau.
+
+Le monstre est aussi passé de 45 à 50 points de vie. Avec 45, le bon sens gagnait déjà 85 % des combats sans viser, et 98 % en visant : la règle n'apportait plus grand-chose.
 
 Retiens la méthode plus que les nombres : change **une** valeur, mesure, recommence. C'est le premier bonus de la quête, plus bas.
 
@@ -192,7 +196,7 @@ Il répond aux cinq questions de la quête : le jeu, le lien (tout en haut), la 
 
 **Après une victoire**, l'action `"focus"` ne fait rien. La garde en haut du réducteur renvoie l'état reçu, tel quel.
 
-Un détail honnête : si tu tombes juste après avoir visé, `focused` reste à `true` dans l'état final. Ce n'est pas gênant. La garde bloque toute attaque, l'annonce ne s'affiche que pendant le combat, et « Rejouer » remet `false`.
+Un détail honnête : si tu tombes avec un coup encore préparé, `focused` reste à `true` dans l'état final. Ce n'est pas gênant. La garde bloque toute attaque, l'annonce ne s'affiche que pendant le combat, et « Rejouer » remet `false`.
 
 Pour une autre règle, cherche de la même façon. Une armure ou un stock de bombes peut passer sous 0. Un poison peut tuer le monstre sans que `phase` devienne `"won"`.
 
