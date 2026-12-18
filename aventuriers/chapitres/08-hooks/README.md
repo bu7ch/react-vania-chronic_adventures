@@ -65,7 +65,7 @@ Clique dix fois sur « Attaquer » pendant l'attente : un seul coup compte. Les 
 
 ### Ce que l'écran doit réapprendre
 
-Au Chapitre 7, l'écran calculait `const isOver = phase !== "fight";`. C'était juste : hors de `"fight"`, le combat était fini. Avec `"riposte"`, **cette ligne devient fausse**. À chaque coup, le titre du tour disparaîtrait et « Rejouer » s'allumerait, comme si le combat était terminé. Il faut dire ce qu'on pense vraiment :
+Au Chapitre 7, l'écran calculait `const isOver = phase !== "fight";`. C'était juste : hors de `"fight"`, le combat était fini. Avec `"riposte"`, **cette ligne devient fausse**. À chaque coup, le titre du tour disparaîtrait, comme si le combat était terminé. Il faut dire ce qu'on pense vraiment :
 
 ```jsx
 // combat-encombre/App.jsx
@@ -74,6 +74,8 @@ Au Chapitre 7, l'écran calculait `const isOver = phase !== "fight";`. C'était 
 ```
 
 Ces deux valeurs dérivées ne sont plus le contraire l'une de l'autre : pendant `"riposte"`, les deux sont fausses.
+
+« Rejouer » change aussi. Au Chapitre 7, il n'apparaissait qu'à la fin. Ici, il est **toujours visible**, puisque recharger la page ne suffit plus pour recommencer. Quand `isOver` est vrai, il passe simplement en jaune.
 
 Deuxième changement : sur les trois boutons d'action, `disabled` est devenu `aria-disabled`. « Attaquer », par exemple, a maintenant `aria-disabled={!canPlay}`.
 
@@ -95,7 +97,7 @@ La seconde ligne est l'initialisation paresseuse du Chapitre 6. La première est
 
 Une conséquence va te surprendre un jour. Change le nom d'Odalie dans `combatReducer.js`, puis recharge : **l'ancien nom est toujours là**. La partie sauvegardée contient déjà un héros, et c'est elle que `loadCombat` rend. Clique sur « Rejouer » : le combat repart de `initialState`, avec le nouveau nom. Retiens-le pour ton jeu : **après avoir modifié une valeur de départ, clique sur « Rejouer ».**
 
-> 📌 **Les clés.** Toutes les pages d'une même adresse partagent le même registre. Les démos de ce chapitre rangent leurs données sous `demo-08:combat` et `demo-08:rythme`. Ton jeu utilisera `mon-rpg:combat` et `mon-rpg:rythme`. Ainsi, aucune démo n'écrasera ta partie, même si elle tourne à la même adresse que ton jeu.
+> 📌 **Les clés.** Toutes les pages d'une même adresse partagent le même registre. Seul le **début** de l'adresse compte (`localhost:5173`, ou `ton-pseudo.github.io`), quel que soit le dossier qui suit. Les démos de ce chapitre rangent leurs données sous `demo-08:combat` et `demo-08:rythme`. Ton jeu utilisera `mon-rpg:combat` et `mon-rpg:rythme`. Ainsi, aucune démo n'écrasera ta partie, même si elle tourne à la même adresse que ton jeu.
 
 ### Trois questions, avant de continuer
 
@@ -185,13 +187,17 @@ export function useSave(key, value) {
 }
 ```
 
-**3. Remplace** chaque copie par un appel. Dans `App.jsx`, supprime les deux effets, écris ces deux lignes à leur place, et corrige les imports (`useEffect` n'y sert plus) :
+**3. Remplace** chaque copie par un appel. Dans `App.jsx`, supprime les deux effets, et retire `useEffect` de l'import. Ajoute ensuite, **en haut du fichier** :
 
 ```jsx
-import { useSave } from "./save.js"; // en haut du fichier
+import { useSave } from "./save.js";
+```
 
-useSave("essai-08:or", gold); // dans App, sous les deux états
-useSave("essai-08:clients", guests);
+Puis, **dans `App`**, à la place des effets :
+
+```jsx
+  useSave("essai-08:or", gold);
+  useSave("essai-08:clients", guests);
 ```
 
 **Prédis** : que va-t-il changer à l'écran et dans le registre ? Réponse : **rien**, et c'est le but. Tu viens d'écrire un hook personnalisé.
@@ -363,7 +369,7 @@ export default App;
 
 Réponse : **elle reste dans le noir**. Les deux salles ont la même technique, mais chacune a sa lanterne.
 
-L'état n'est pas rangé « dans le hook ». Un hook est une fonction : elle s'exécute, puis elle se termine. À chaque appel, elle exécute `useState`, et cet état appartient au **composant qui est en train de l'appeler**. Deux salles, deux appels, deux états. C'est exactement ce que tu aurais en recopiant les lignes du hook dans chaque salle.
+L'état n'est pas rangé « dans le hook ». Un hook est une fonction : elle s'exécute, puis elle se termine. Le `useState` qu'elle exécute crée un état qui appartient au **composant qui est en train de l'appeler**. Aux rendus suivants, le même appel, dans le même composant, **retrouve son état** : il n'en crée pas un nouveau. Deux salles, deux appels, deux états. C'est exactement ce que tu aurais en recopiant les lignes du hook dans chaque salle.
 
 La même chose arrive dans un seul composant : deux appels à `useLantern()` y créent deux lanternes.
 
@@ -506,8 +512,8 @@ C'est un calcul. Appelle-le `canDrink`, et tu pourras t'en servir partout, même
 
 ### Les questions, dans l'ordre
 
-1. **Y a-t-il un hook dans ce morceau de code ?** Non : c'est une simple fonction, ou rien du tout.
-2. **Est-ce qu'il dessine quelque chose ?** S'il renvoie du JSX, c'est un **composant**.
+1. **Est-ce que ce morceau de code dessine quelque chose ?** S'il renvoie du JSX, c'est un **composant**.
+2. **Y a-t-il un hook dedans ?** Non : c'est une **simple fonction** s'il sert à plusieurs endroits. Sinon, laisse le calcul sur place.
 3. **Est-ce que je cherche à partager un état ?** Remonte l'état, ou utilise un contexte. Un hook seul ne partage que du code (section 4).
 4. **Est-ce qu'il se répète, ou qu'il cache ce que fait le composant ?** Deux « non » : laisse-le où il est.
 5. **Est-ce que je sais le nommer en quelques mots ?** « Sauvegarder une valeur », « le tour du monstre » : oui. « Les trucs du haut d'`App` » : non, ce n'est pas encore une technique.
@@ -521,8 +527,8 @@ C'est un calcul. Appelle-le `canDrink`, et tu pourras t'en servir partout, même
 | Écouter le clavier dans deux écrans | **Hook** | Un écouteur et son nettoyage, deux usages |
 | Lire une clé du registre | **Simple fonction** | Aucun hook dedans |
 | Lancer un dé, calculer des dégâts | **Simple fonction** | Un calcul, ou un tirage : rien de React |
-| `isOver`, `canDrink` | **Rien** | Des valeurs dérivées, sur une ligne, là où on les lit |
-| Un panneau ouvert ou fermé | **Rien** : `useState` sur place | Une ligne, déjà claire |
+| `isOver`, `canDrink` | **Rien** | Aucun hook, un seul endroit : des valeurs dérivées, sur place |
+| Retenir si un panneau est ouvert | **Rien** : `useState` sur place | Une ligne, déjà claire |
 | La carte d'un combattant, utilisée deux fois | **Composant** | Ce qui se répète, c'est de l'affichage |
 | L'aventurier actif, lu partout dans l'application | **Contexte** | Il faut partager l'état, pas le code |
 
@@ -555,11 +561,11 @@ Sortons `useSave` et `useMonsterTurn` d'`App.jsx`. Il y reste le réducteur, le 
 
 Les cinq autres fichiers de `combat-encombre`, réducteur compris, sont **identiques** dans `combat-hooks`. Le JSX d'`App.jsx` aussi. Entre `function App() {` et `return (`, il y avait 58 lignes : il en reste 9. Le total, lui, n'a pas fondu. Il a même un peu grandi, de 169 à 189 lignes pour les fichiers concernés : le code a surtout déménagé. Le gain est ailleurs. Pour changer l'affichage, tu ouvres `App.jsx`. Pour changer le minuteur, `useMonsterTurn.js`. Chaque question a son fichier.
 
-Si ta version garde ses propres textes, sa règle personnelle et des clés en `mon-rpg:`, c'est normal : ce sont les seules différences attendues.
+Ta version a tes textes, ta règle personnelle et des clés en `mon-rpg:`, et c'est normal. D'autres commentaires, d'autres noms ou un autre ordre des lignes ne sont pas des fautes non plus. Ce qui compte : le même comportement, et le même partage entre les fichiers.
 
 ### Trois expériences
 
-Fais-les dans un projet à part, avec une copie de `combat-hooks`, pour ne pas abîmer ton jeu. **Prédis avant de lancer.**
+Reprends le projet de la section 1 (pas `mon-rpg`) : copies-y les neuf fichiers de `combat-hooks`, qui remplacent les anciens. **Prédis avant de lancer.**
 
 1. **Recharger pendant l'attente.** Mets le rythme sur « Lent ». Clique sur « Se défendre », puis recharge la page aussitôt. La riposte est-elle perdue ? Odalie est-elle encore protégée ? (Réponse : « Gratte-Pierre prépare sa riposte... » est toujours affiché. Le coup arrive, **une seule fois**, et il est bien réduit de moitié : `phase` et `guarding` étaient dans la sauvegarde. L'attente, elle, repart de zéro, car le registre ne sait pas depuis quand le minuteur tournait.)
 
@@ -589,7 +595,7 @@ Fais-les dans un projet à part, avec une copie de `combat-hooks`, pour ne pas a
    export default HeroCard;
    ```
 
-   Dans `App.jsx`, ajoute `import HeroCard from "./HeroCard.jsx";`, et remplace la première `<FighterCard ... />`, celle du héros, par `<HeroCard />`. Clique sur « Rejouer », recharge la page, et remets le rythme sur « Normal ». Puis joue cette scène, en prédisant chaque étape :
+   Dans `App.jsx`, ajoute `import HeroCard from "./HeroCard.jsx";`, et remplace la première `<FighterCard ... />`, celle du héros, par `<HeroCard />`. Prépare la scène **dans cet ordre** : remets le rythme sur « Normal », clique sur « Rejouer », puis recharge la page. (Le rythme est en double, lui aussi : la carte a sa propre copie, et ne relit le registre qu'au chargement.) Puis joue, en prédisant chaque étape :
 
    - **« Attaquer » deux fois**, en attendant chaque riposte. Que devient la vie d'Odalie ?
    - **« Se protéger »**, puis une seconde d'attente. Que disent la carte et le journal ?
@@ -608,7 +614,7 @@ Aucun message dans la console, aucun avertissement du linter : appeler un hook d
 ## 🧠 Encadré « Sans métaphore »
 
 - **Hook personnalisé** (*custom hook*) = une fonction dont le nom commence par `use` et qui appelle au moins un autre hook. React n'a pas de traitement spécial pour elle.
-- **État local à l'appel** = chaque appel d'un hook crée ses propres états et ses propres effets, rattachés au composant qui l'appelle.
+- **État local à l'appel** = chaque appel d'un hook écrit dans un composant a ses propres états et ses propres effets, rattachés à ce composant. Aux rendus suivants, il les retrouve.
 - **Initialisation paresseuse de `useReducer`** = le troisième argument, une fonction. React appelle `fonction(étatDeDépart)` au premier rendu et utilise le résultat comme état initial.
 - **`setTimeout(fonction, délai)`** = demande au navigateur d'appeler `fonction` une fois, après `délai` millisecondes. Renvoie un numéro, que `clearTimeout(numéro)` utilise pour annuler l'appel.
 - **`aria-disabled`** = un attribut HTML qui signale un élément comme indisponible aux technologies d'assistance, sans bloquer ni le focus ni le clic. C'est au code de refuser l'action.
