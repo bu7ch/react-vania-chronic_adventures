@@ -2,10 +2,10 @@
 
 Fais ce test pour vérifier que tu as **vraiment** compris le Chapitre 8.
 
-Temps : 20 min, hors défi bonus
+Temps : 20 min, plus 15 à 20 min pour le défi bonus
 Difficultés : Facile → Moyen → Difficile
 
-Essaie de **prédire** chaque résultat avant de le tester dans ton **projet d'essai**, pas dans `mon-rpg`. Les imports sont omis : chaque extrait utilise `useState` et `useEffect`, importés de `react`. La fonction `readSave` vient de ton fichier `save.js`.
+Essaie de **prédire** chaque résultat avant de le tester dans ton **projet d'essai**, pas dans `mon-rpg`. Les imports sont omis : importe de `react` les hooks que l'extrait utilise (`useState`, `useEffect`). La fonction `readSave` vient de ton fichier `save.js`.
 
 ---
 
@@ -310,7 +310,7 @@ Extrais-en **un seul** hook, celui qui est utile. À toi de trouver son nom, ses
 
 **Tes contraintes :**
 
-- Le hook a son propre fichier, et `CampKitchen` l'utilise à la place de **toutes** les lignes répétées.
+- Le hook a son propre fichier, et `CampKitchen` l'utilise à la place de toute la **logique** répétée : les états, les effets et les fonctions de départ.
 - L'écran et les boutons font exactement la même chose qu'avant. La soupe et la tisane peuvent chauffer en même temps, chacune à son rythme.
 - Ce qui ne mérite pas de hook reste dans `CampKitchen`. Écris en une phrase, pour `recipeOpen` puis pour `isFireFree`, pourquoi tu n'y as pas touché.
 - Zéro avertissement dans la console, et `npm run lint` sans message.
@@ -327,7 +327,7 @@ Extrais-en **un seul** hook, celui qui est utile. À toi de trouver son nom, ses
 **Total :** 120 pts
 
 - ✅ 90+ : Tu as compris ! Va au Chapitre 9 *(à venir)*
-- ⚠️ 75-89 : Bien, mais relis les sections 3 (« Un hook ou une simple fonction ? »), 4 (« Chacun son état »), 5 (« Le tour du monstre : un effet dans un hook ») et 6 (« Quand ne pas écrire de hook »)
+- ⚠️ 75-89 : Bien, mais relis les sections 2 (« Extraire son premier hook : `useSave` »), 3 (« Un hook ou une simple fonction ? »), 4 (« Chacun son état »), 5 (« Le tour du monstre : un effet dans un hook ») et 6 (« Quand ne pas écrire de hook »)
 - ❌ < 75 : Relis tout le chapitre
 
 ---
