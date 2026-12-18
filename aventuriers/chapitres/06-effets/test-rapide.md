@@ -244,7 +244,7 @@ Quels effets ont leur place dans un `useEffect` ? Pour les autres, le code va ai
 
 **Total :** 120 pts
 
-- ✅ 90+ : Tu as compris ! Va à la passe sur l'interface, puis au Chapitre 7 *(à venir)*
+- ✅ 90+ : Tu as compris ! Va au [Chapitre 7](../07-combat/README.md)
 - ⚠️ 75-89 : Bien, mais relis les sections 5 (« Le nettoyage et `StrictMode` ») et 6 (« Quand **ne pas** utiliser d'effet »)
 - ❌ < 75 : Relis tout le chapitre
 
@@ -256,4 +256,4 @@ Pour que le test reste un vrai test, les solutions ne sont pas sur `main`. Une f
 
 ---
 
-**Prochaine étape :** une passe sur l'interface pour donner fière allure à ton Carnet, puis le Chapitre 7 *(à venir)*.
+**Prochaine étape :** [Chapitre 7](../07-combat/README.md), `useReducer` : tu commences ton jeu et tu le mets en ligne.

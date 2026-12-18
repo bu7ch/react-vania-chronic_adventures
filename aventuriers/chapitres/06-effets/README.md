@@ -615,6 +615,6 @@ Une confusion à lever : **un effet n'est pas un « quand X change, fais Y ».**
 
 ## Prochaines étapes
 
-Ton Carnet se souvient de tout, et tu sais où ranger ce qui n'est pas un simple calcul. Avec l'état, le contexte et les effets, tu as en main les outils de base de React. Avant d'en ajouter d'autres, le cours fait une pause pour soigner l'apparence : une **passe sur l'interface**, pour que tes projets aient l'allure de vraies applications. Ensuite viendra le Chapitre 7.
+Ton Carnet se souvient de tout, et tu sais où ranger ce qui n'est pas un simple calcul. Avec l'état, le contexte et les effets, tu as en main les outils de base de React. Il est temps de les mettre au service d'un vrai projet. Au Chapitre 7, tu commences **ton jeu** : un combat dont les règles sont réunies dans une seule fonction, le **réducteur**, avec un nouveau hook, `useReducer`. Tu le mettras en ligne, et tu pourras le montrer dans ton portfolio.
 
-👉 La passe sur l'interface, puis le Chapitre 7 *(à venir)*
+👉 [Chapitre 7 : Le réducteur, les règles du combat](../07-combat/README.md)

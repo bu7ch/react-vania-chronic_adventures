@@ -502,7 +502,7 @@ Quand ça marche, réponds par écrit :
 3. Lance deux défis, l'horloge affichée. Combien de minuteurs tournent ? Comment l'as-tu vérifié ? Et après un abandon ?
 4. **Regarde ton Carnet comme un joueur.** Le temps qui défile attire-t-il l'œil ? Le message d'échec se remarque-t-il ? Les boutons de la carte bougent-ils quand le compte à rebours apparaît ou disparaît ? Note trois choses qui te gênent à l'écran, et une idée pour chacune.
 
-**Ces questions annoncent la suite du cours.** Les 1 et 2 montrent qu'un état vit dans un composant précis et disparaît avec lui : choisir où il vit, c'est choisir combien de temps il dure. La 3 vérifie que tu sais compter ce que tes effets laissent en marche. La 4 prépare la **passe sur l'interface** qui suit ce chapitre : ton Carnet marche, il est temps qu'il ait fière allure. Garde tes réponses.
+**Ces questions annoncent la suite du cours.** Les 1 et 2 montrent qu'un état vit dans un composant précis et disparaît avec lui : choisir où il vit, c'est choisir combien de temps il dure. La 3 vérifie que tu sais compter ce que tes effets laissent en marche. La 4 t'apprend à regarder ton Carnet comme un joueur : une application qui marche doit aussi être agréable à lire. Garde tes réponses.
 
 ### Bonus (optionnel)
 
