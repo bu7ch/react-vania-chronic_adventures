@@ -17,13 +17,13 @@ Un combat a des règles, et un seul clic change plusieurs choses à la fois. Tu 
 
 ## 1. Le constat : des règles éparpillées
 
-Le dossier [`projets-exemples/combat-eparpille/`](./projets-exemples/combat-eparpille/) contient un combat qui marche. Odalie affronte Gratte-Pierre, qui barre l'entrée d'une carrière. Crée un projet Vite, remplace son `src/index.css` par [celui du Chapitre 2](../02-react-vania/code-demo/index.css), copie les cinq fichiers du dossier dans `src/`, et joue quelques combats.
+Le dossier [`projets-exemples/combat-eparpille/`](./projets-exemples/combat-eparpille/) contient un combat qui marche. Odalie affronte Gratte-Pierre, qui barre l'entrée d'une carrière. Crée un projet Vite, remplace son `src/index.css` par [celui du Chapitre 2](../02-react-vania/code-demo/index.css), copie les cinq fichiers du dossier dans `src/`, et joue quelques combats. Garde-le intact pour l'instant : les petits exemples de ce chapitre iront dans un **second** projet.
 
 ### Les règles du jeu
 
 - À chaque tour, tu choisis **Attaquer**, **Se défendre** ou **Potion**. Le monstre **riposte** aussitôt : il rend le coup, dans le même clic.
 - **Se défendre** divise par deux les dégâts reçus.
-- Une **potion** rend 20 points de vie, sans dépasser le maximum. Tu en as deux.
+- Une **potion** rend 20 points de vie, sans dépasser le maximum. Tu en as deux. À pleine vie, ou s'il n'en reste plus, elle est refusée : le tour n'est pas joué.
 - **Un tour sur trois**, le monstre porte un **coup puissant** : ses dégâts sont doublés. L'écran te prévient **avant** ton choix.
 - Un monstre à 0 ne riposte pas : victoire. Si Odalie tombe à 0, c'est la défaite.
 
@@ -75,7 +75,7 @@ Réponses :
 
 1. **Quatre** : la vie du monstre, celle d'Odalie, le tour, le journal. « Rejouer » en appelle même **six**. Un seul oublié, et tu recommences avec la vie ou le journal du combat précédent.
 2. **Trois fois** : dans `handleAttack`, `handleDefend` et `handlePotion`.
-3. **Cinq** : trois dans les calculs, deux dans l'affichage. Si tu en oublies un, l'écran peut annoncer un coup normal alors qu'Odalie reçoit un coup double.
+3. **Cinq** : trois dans les calculs, deux dans l'affichage. Si tu en oublies un, l'écran peut annoncer un coup normal alors qu'Odalie reçoit un coup double. Et il faut corriger la phrase sous le titre, qui dit « un tour sur trois ».
 
 Ce code n'est pas faux. Il est **fragile**. Les règles sont éparpillées dans les gestionnaires, mélangées aux `set`, et chaque règle ajoutée devra être recopiée partout. Il manque un **arbitre** : quelqu'un qui connaît toutes les règles, et qui est le seul à changer la feuille de score.
 
@@ -101,7 +101,7 @@ Remarque ce que l'action ne dit **pas** : combien de vie il reste, ni si la cibl
 
 Un **réducteur** (*reducer*) est une fonction qui reçoit **l'état actuel** et **une action**, et qui renvoie **le nouvel état**. En résumé : `(état actuel, action) => nouvel état`.
 
-Entraîne-toi sur plus simple qu'un combat : un mannequin d'entraînement, le Vieux Sac. On peut le frapper ou le réparer. Crée ce fichier dans un projet Vite d'essai :
+Entraîne-toi sur plus simple qu'un combat : un mannequin d'entraînement, le Vieux Sac. On peut le frapper ou le réparer. Crée un **second** projet Vite, ton **projet d'essai**, pour ne pas toucher au combat. Ajoutes-y ce fichier :
 
 ```js
 // src/dummyReducer.js
@@ -167,7 +167,7 @@ Le nouvel état a encaissé le coup, et l'état de départ est **intact**. Tu vi
 
 ## 3. `useReducer` et `dispatch`
 
-Le réducteur sait calculer, mais il ne retient rien. Pour que React garde l'état et redessine l'écran, on lui confie le réducteur avec le hook `useReducer`. Remplace le contenu d'`App.jsx` dans ton projet d'essai :
+Le réducteur sait calculer, mais il ne retient rien. Pour que React garde l'état et redessine l'écran, on lui confie le réducteur avec le hook `useReducer`. Remplace le contenu d'`App.jsx` dans ton projet d'essai (pas dans celui du combat) :
 
 ```jsx
 // src/App.jsx
@@ -299,7 +299,7 @@ Les règles sont dans le réducteur, alors pourquoi pas le dé ? Essayons, pour 
 
 (Les accolades après `case "hit":` forment un bloc. Elles permettent à chaque `case` d'avoir ses propres `const`, sans conflit avec celles des autres.)
 
-Lance `npm run dev`, ouvre la console (F12). **Prédis avant de cliquer** : pour **un seul** clic sur « Frapper », combien de lignes « Dé : » ? Et combien de points de vie en moins ?
+Le gestionnaire envoie toujours `roll: 5`, mais ce nombre est maintenant **ignoré** : le réducteur lance son propre dé. Lance `npm run dev`, ouvre la console (F12). **Prédis avant de cliquer** : pour **un seul** clic sur « Frapper », combien de lignes « Dé : » ? Et combien de points de vie en moins ?
 
 ### Ce qu'on observe
 
@@ -311,8 +311,6 @@ Dé : 5
 ```
 
 Et l'écran affiche : « Vie : 25 », « Coups reçus : 1 ».
-
-Regarde bien :
 
 - **La console montre deux lancers** pour un seul clic. Ils sont souvent différents. (S'ils sont égaux, le navigateur peut n'écrire qu'une ligne, avec un petit « 2 » à côté.)
 - **L'écran n'en montre qu'un** : ici, le second. Un seul coup est compté, et un seul dé est retiré de la vie. Le premier lancer, 2, a disparu.
@@ -360,13 +358,11 @@ Le combat fait pareil, avec deux dés, un pour chaque combattant :
 
 ## 5. Les états impossibles
 
-Un **état impossible** est un état que les règles interdisent : une victoire avec un monstre debout, une vie à -3, un combat à la fois gagné et perdu. L'écran qui affiche un tel état a l'air cassé. Trois habitudes t'en protègent.
+Un **état impossible** est un état que les règles interdisent : une victoire avec un monstre debout, une vie à -3, un combat à la fois gagné et perdu. L'écran qui affiche un tel état a l'air cassé. Quatre habitudes t'en protègent.
 
 ### Un mot plutôt que plusieurs booléens
 
-Pour suivre la fin du combat, on pourrait écrire `{ isWon: false, isLost: false }`. Deux booléens, donc **quatre** combinaisons. L'une d'elles n'a aucun sens : gagné **et** perdu. Rien dans le code ne l'empêche.
-
-Avec `phase`, le combat est dans **une seule** situation à la fois : `"fight"`, `"won"` ou `"lost"`. La combinaison absurde ne peut même plus s'écrire.
+Pour suivre la fin du combat, on pourrait écrire `{ isWon: false, isLost: false }`. Deux booléens, donc **quatre** combinaisons. L'une d'elles n'a aucun sens : gagné **et** perdu. Rien dans le code ne l'empêche. Avec `phase`, le combat est dans **une seule** situation à la fois : `"fight"`, `"won"` ou `"lost"`. La combinaison absurde ne peut même plus s'écrire.
 
 ### Une garde à l'entrée
 
@@ -377,6 +373,7 @@ Que faire d'une attaque reçue après la victoire ? Rien. La première ligne du 
 export function combatReducer(state, action) {
   // Combat terminé : on renvoie l'état reçu, tel quel. Seul « Rejouer » passe encore.
   if (state.phase !== "fight" && action.type !== "restart") return state;
+  // ...
 ```
 
 Un test placé à l'entrée d'une fonction, qui la fait sortir tout de suite, s'appelle une **garde**. Renvoyer `state` lui-même, sans le copier, c'est dire à React : « rien n'a changé ». L'écran ne bouge pas.
@@ -445,7 +442,11 @@ C'est une **valeur dérivée** (Chapitre 4). Le réducteur s'en sert pour les d�
 
 ### Et `combat-eparpille`, il se trompe ?
 
-Pas quand tu joues, même en double-cliquant. Mais ses gestionnaires lisent les valeurs du **dernier rendu**. Si du **code** déclenche deux clics dans le même lot (le regroupement du Chapitre 4.5), avant que React ne redessine, comme peut le faire un test automatique, le second gestionnaire ne sait pas que le premier a fait tomber le monstre. On peut alors obtenir « Victoire ! » avec un monstre à 2 points de vie. Le réducteur, lui, reçoit l'état à jour à chaque action : la garde voit la victoire et renvoie l'état tel quel.
+Pas quand tu joues, même en double-cliquant. Mais ses gestionnaires lisent les valeurs du **dernier rendu**.
+
+Imagine que du **code**, un test automatique par exemple, déclenche deux clics dans le même lot (le regroupement du Chapitre 4.5), avant que React ne redessine. Le second gestionnaire ne sait pas que le premier a fait tomber le monstre. On peut alors obtenir « Victoire ! » avec un monstre à 2 points de vie.
+
+Le réducteur, lui, reçoit l'état à jour à chaque action : la garde voit la victoire et renvoie l'état tel quel.
 
 ---
 
@@ -565,13 +566,14 @@ Le dé du monstre part **toujours** avec l'attaque, même si le monstre tombe et
 function CombatLog({ entries }) {
   // reverse() modifie le tableau sur place : on retourne une COPIE, jamais la prop.
   const newestFirst = [...entries].reverse();
+  // ...
 ```
 
-Le journal garde ses lignes dans l'ordre du combat, mais on veut lire la dernière en haut. **`reverse()`** retourne un tableau : le dernier élément devient le premier. Attention, il modifie le tableau **sur place**. Or `entries` est le journal rangé dans l'état, et on ne modifie jamais l'état. `[...entries]` fabrique d'abord une **copie**, et c'est elle qu'on retourne.
+Le journal garde ses lignes dans l'ordre du combat, mais on veut lire la dernière en haut. **`reverse()`** inverse l'ordre d'un tableau : le dernier élément devient le premier. Attention, il modifie le tableau **sur place**. Or `entries` est le journal rangé dans l'état, et on ne modifie jamais l'état. `[...entries]` fabrique d'abord une **copie**, et c'est elle qu'on inverse.
 
 ### Trois expériences
 
-Fais-les sur ta version, ou sur `combat-reducteur` si la Phase 1 est finie. **Prédis avant de lancer.**
+Fais-les sur ta version, ou sur `combat-reducteur`. **Prédis avant de lancer.**
 
 1. **Un tour sans navigateur.** Crée ce fichier à côté de `combatReducer.js` :
 
@@ -600,9 +602,7 @@ Fais-les sur ta version, ou sur `combat-reducteur` si la Phase 1 est finie. **Pr
 
 Pour l'instant, ton jeu ne tourne que sur ton ordinateur. Personne d'autre ne peut y jouer. Le **mettre en ligne** (on dit aussi **déployer**), c'est copier sa version de production sur un serveur, un ordinateur accessible par une adresse web.
 
-Tu le feras dès ce chapitre, sans attendre que le jeu soit complet. Tu utiliseras **GitHub Pages**, un service de GitHub qui publie un site à partir d'un dépôt. Tu auras ainsi deux liens à montrer : le jeu, et son code.
-
-Tu n'as rien à installer maintenant. La Phase 4 de la [Quête 7](./quete-7.md) te guide **pas à pas** : créer le dépôt, envoyer le code, activer Pages, et quoi faire quand la page reste blanche.
+Tu le feras dès ce chapitre, sans attendre que le jeu soit complet. Tu utiliseras **GitHub Pages**, un service de GitHub qui publie un site à partir d'un dépôt. Tu auras ainsi deux liens à montrer : le jeu, et son code. Tu n'as rien à installer maintenant. La Phase 4 de la [Quête 7](./quete-7.md) te guide **pas à pas** : créer le dépôt, envoyer le code, activer Pages, et quoi faire quand la page reste blanche.
 
 ---
 
@@ -628,7 +628,7 @@ Une confusion à lever : **`useReducer` n'est pas un « meilleur `useState` ».*
 - Un réducteur est **pur** : il renvoie un nouvel objet (`{ ...state, ... }`) sans modifier celui qu'il reçoit.
 - Le **hasard reste dehors** : on lance le dé dans le gestionnaire de clic et on envoie le résultat dans l'action.
 - En développement, `StrictMode` appelle le réducteur **deux fois** par action. Un dé lancé dedans donne deux tirages, et l'écran n'en montre qu'un : la faute se voit dans la console, pas à l'écran.
-- Contre les états impossibles : une `phase` plutôt que plusieurs booléens, une **garde** à l'entrée, et des valeurs **dérivées** plutôt que stockées.
+- Contre les états impossibles, quatre habitudes : une `phase` plutôt que plusieurs booléens, une **garde** à l'entrée, une action qui renvoie un **état complet**, et des valeurs **dérivées** plutôt que stockées.
 - Un réducteur se vérifie **sans React**, comme n'importe quelle fonction. Sur une action inconnue, il **lance une erreur** : une faute de frappe se voit tout de suite.
 - **`useState` reste le premier choix.** Les deux hooks cohabitent dans le même composant.
 
