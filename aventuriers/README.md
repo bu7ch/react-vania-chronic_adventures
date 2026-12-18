@@ -22,7 +22,7 @@ Bienvenue dans React-vania Chronicle Adventures ! Ce n'est pas un manuel techniq
 | **Métaphore immersive** | ✅ RPG | ❌ Non | ❌ Non | ❌ Non |
 | **Chapitre technique** | ✅ Ch 4.5 | Oui | Non | Non |
 | **Dépôt public** | ✅ Solutions commentées | Non | Paywall | Oui |
-| **Temps d'apprentissage** | 30-40h | 50h+ | 20h | 50h+ |
+| **Temps d'apprentissage** (Ch 1 à 7) | 42-52h | 50h+ | 20h | 50h+ |
 
 **TL;DR :** Meilleur apprentissage pour le prix. Formation réelle, pas juste du code.
 
@@ -341,7 +341,7 @@ Semaine 8 : Chapitre 8 (Hooks personnalisés)                (à venir)
 Semaine 9 : Chapitre 9 (Le jeu complet)                     (à venir)
 ```
 
-**Tempo :** 1 chapitre/semaine, 5-6h/semaine
+**Tempo :** 1 chapitre/semaine, 4-8h/semaine (10-12h la semaine du Ch 4 et du Ch 4.5)
 
 ### **Pour un dev avec notions de JS**
 
