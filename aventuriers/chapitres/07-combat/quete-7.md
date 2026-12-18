@@ -15,7 +15,7 @@ Commencer **ton** jeu. Tu vas créer le projet `mon-rpg` et réunir les règles 
 | 3. Évaluer | Choisir entre `useState` et `useReducer` | 45-60 min |
 | 4. Défi | Ton univers, ta règle, ton jeu en ligne | 120-135 min |
 
-> 🎯 **Règle d'or :** tape le code toi-même. Fais la Phase 1 **sans ouvrir** `projets-exemples/combat-reducteur/` et sans relire les extraits de la section 5. Tu compareras à la fin. Bloqué plus de 15 minutes ? Relis la section indiquée dans l'étape, puis referme-la et recommence.
+> 🎯 **Règle d'or :** tape le code toi-même. Fais la Phase 1 **sans ouvrir** `projets-exemples/combat-reducteur/` et sans relire d'avance les extraits de la section 5. Tu compareras à la fin. Bloqué plus de 15 minutes ? Chaque étape finit par « Si tu bloques » : relis **seulement** le passage indiqué, même s'il est dans la section 5, puis referme-le et écris de mémoire. `combat-reducteur/`, lui, reste fermé jusqu'au bout.
 
 ---
 
@@ -44,6 +44,8 @@ En lisant le chapitre, tu as déjà créé deux projets : le combat de la sectio
 5. Lance `npm run dev` et ouvre l'adresse affichée.
 
 **Comment tester :** la page montre Odalie (40 / 40) et Gratte-Pierre (45 / 45). Joue un combat entier. Dans un second terminal, toujours dans `mon-rpg`, `npm run lint` ne signale rien.
+
+**Si tu bloques :** section 1 du chapitre, qui installe le même combat.
 
 ### Étape 2 : Le squelette du réducteur
 
@@ -80,11 +82,13 @@ La première ligne est `true`. Ensuite, Node affiche un bloc d'erreur, avec au m
 
 Si tu lis plutôt `Cannot find module`, vérifie que tu es bien dans `mon-rpg`, et que l'import se termine par `.js`. Node, lui, exige l'extension.
 
+**Si tu bloques :** section 2 pour le `switch` et l'erreur, et la fin de la section 3 (« Et dans le combat ? ») pour `initialState`.
+
 ### Étape 3 : L'attaque et la riposte
 
 Relis d'abord `handleAttack` dans `App.jsx` : toutes les règles y sont. À toi de les déplacer dans `combatReducer.js`.
 
-1. Écris et exporte `isHeavyTurn(turn)` : elle renvoie `true` un tour sur trois. C'est désormais le **seul** endroit où `% 3` apparaît.
+1. Écris et exporte `isHeavyTurn(turn)` : elle renvoie `true` un tour sur trois. Ce doit être le **seul** endroit de `combatReducer.js` où `% 3` apparaît. (Ceux d'`App.jsx` partiront à l'étape 6.)
 2. Écris le `case "attack"`, avec des accolades autour de son contenu, pour qu'il ait ses propres `const` (section 4). L'action apporte les deux dés, `heroRoll` et `monsterRoll`. Dans l'ordre :
    - le monstre perd `heroRoll` points de vie, sans passer sous 0 ;
    - s'il est à 0 : `phase` devient `"won"`, une ligne s'ajoute au journal, et c'est fini. Pas de riposte, et le tour n'avance pas ;
@@ -132,7 +136,12 @@ fight | tour 1 | héros 40 | monstre 45 | potions 2 | journal 1
 Tour 1 : Odalie frappe (8). Gratte-Pierre riposte (7).
 ```
 
-Une ligne diffère ? Son commentaire dans `essai.js` te dit quelle règle relire. Si c'est la cinquième, ton réducteur a modifié l'état reçu.
+Une ligne diffère ? Regarde **d'abord la cinquième**.
+
+- **Elle diffère** : ton réducteur a modifié l'état reçu. Les appels suivants sont partis d'un état abîmé, et les autres lignes peuvent être fausses à cause de cela. Corrige la modification en place, relance, et ne juge le reste qu'ensuite.
+- **Elle est juste** : le commentaire de la ligne fautive, dans `essai.js`, te dit quelle règle relire.
+
+**Si tu bloques :** section 5, « Une seule action, un état complet », et « Le coup puissant n'est pas dans l'état » pour `isHeavyTurn`.
 
 ### Étape 4 : La défense et la potion
 
@@ -158,6 +167,7 @@ show(combatReducer(initialState, defend)); // 9 devient 5
 show(combatReducer({ ...initialState, turn: 3 }, defend)); // 9, puis 18, puis 9
 show(combatReducer(hurt, potion)); // 10 + 20 - 9
 show(combatReducer(scratched, potion)); // plafond à 40, puis - 9
+show(initialState); // toujours intact ?
 console.log(combatReducer(initialState, potion) === initialState); // pleine vie : refusée
 console.log(combatReducer(emptyBag, potion) === emptyBag); // sac vide : refusée
 ```
@@ -169,11 +179,16 @@ fight | tour 2 | héros 35 | monstre 45 | potions 2 | journal 2
 fight | tour 4 | héros 31 | monstre 45 | potions 2 | journal 2
 fight | tour 2 | héros 21 | monstre 45 | potions 1 | journal 2
 fight | tour 2 | héros 31 | monstre 45 | potions 1 | journal 2
+fight | tour 1 | héros 40 | monstre 45 | potions 2 | journal 1
 true
 true
 ```
 
+Comme à l'étape 3, si une ligne diffère, regarde d'abord la cinquième : c'est elle qui dit si l'état reçu est resté intact.
+
 `===` entre deux objets vérifie que c'est **le même** objet, pas une copie. Un `false` ici veut dire que tu as renvoyé `{ ...state }` au lieu de `state`.
+
+**Si tu bloques :** section 1, « Les règles du jeu », et la fin de « Une seule action, un état complet », en section 5, pour l'arrondi.
 
 ### Étape 5 : La garde
 
@@ -184,10 +199,13 @@ Une fois le combat terminé, plus aucune action ne doit compter, sauf `"restart"
 ```js
 const attack = { type: "attack", heroRoll: 8, monsterRoll: 7 };
 const won = { ...initialState, phase: "won", turn: 6 };
+const lost = { ...initialState, phase: "lost", turn: 6 };
 
 show(combatReducer(won, attack));
-console.log(combatReducer(won, attack) === won);
+console.log(combatReducer(won, attack) === won); // après une victoire
+console.log(combatReducer(lost, attack) === lost); // après une défaite
 console.log(combatReducer(won, { type: "restart" }) === initialState);
+console.log(combatReducer(lost, { type: "restart" }) === initialState);
 ```
 
 Tu dois obtenir :
@@ -196,9 +214,15 @@ Tu dois obtenir :
 won | tour 6 | héros 40 | monstre 45 | potions 2 | journal 1
 true
 true
+true
+true
 ```
 
+Si seul le deuxième `true` devient `false`, ta garde ne connaît que la victoire : la défaite aussi termine le combat.
+
 Toutes tes règles sont vérifiées, et tu n'as pas encore ouvert le navigateur.
+
+**Si tu bloques :** section 5, « Une garde à l'entrée ».
 
 ### Étape 6 : Brancher le réducteur
 
@@ -220,11 +244,15 @@ Passe à `App.jsx`. Le jeu affichera des erreurs tant que les points 1 à 5 ne s
 - Gagne au moins une fois, et perds au moins une fois. Pour perdre vite, attaque sans jamais te défendre ni boire.
 - La console reste vide.
 
+**Si tu bloques :** section 3 pour `useReducer` et `dispatch`, section 4 (« Le remède ») pour les dés.
+
 ### Étape 7 : Changer une règle
 
 En section 1, passer à un coup puissant un tour sur **quatre** demandait cinq modifications dans le code. Essaie sur ta version : remplace le `3` par un `4` dans `isHeavyTurn`, et rien d'autre. Joue jusqu'au tour 4.
 
 **Comment tester :** rien au tour 3. Au tour 4, l'annonce **et** les dégâts doublés arrivent ensemble. (La phrase sous le titre dit encore « un tour sur trois » : c'est un texte, pas une règle.) Remets ensuite le `3`.
+
+**Si tu bloques :** section 5, « Le coup puissant n'est pas dans l'état ». Si le tour 3 est encore annoncé, un `% 3` traîne dans `App.jsx`.
 
 Pour finir, supprime `src/essai.js`.
 
@@ -242,7 +270,7 @@ Une fois fini, et seulement alors, reprends le chapitre à la [section 7](./READ
 
 ## Phase 2 : ANALYZE (Analyser) — 60-75 min
 
-Voici huit réducteurs, ou usages de réducteur, qui se comportent mal. Chaque extrait est **complet** et n'a pas besoin de ton combat. Il contient **une** faute.
+Voici huit réducteurs, ou usages de réducteur, qui se comportent mal. Chaque extrait est **complet** et n'a pas besoin de ton combat. Il contient **une** faute, avec une exception : dans le Bug 4, la faute en cache une seconde, toute petite. Tu corrigeras les deux, dans l'ordre.
 
 Pour tester un extrait dans `mon-rpg` :
 
@@ -544,7 +572,7 @@ export default function Bug7() {
 }
 ```
 
-*(Le monstre frappe à 6, donc à 12 un tour sur trois. Fais « Attaquer », « Attaquer », « Se défendre » : que dit l'annonce au tour 4 ? Attaque : combien de dégâts ? Recharge, puis fais « Attaquer », « Se défendre » : que dit l'annonce au tour 3 ? Attaque : combien de dégâts ? Ne te contente pas d'ajouter la ligne oubliée : fais en sorte qu'on ne puisse plus l'oublier.)*
+*(Le monstre frappe à 6, donc à 12 un tour sur trois. Fais « Attaquer », « Attaquer », « Se défendre » : que dit l'annonce au tour 4 ? Attaque : combien de dégâts ? Recharge, puis fais « Attaquer », « Se défendre » : que dit l'annonce au tour 3 ? Attaque : combien de dégâts ? Ne te contente pas de réparer ces deux parties : fais en sorte que l'annonce ne puisse **jamais** contredire le tour.)*
 
 ### Bug 8
 
@@ -599,7 +627,7 @@ export default function Bug8() {
 
 **Q5.** Bugs 6 et 7 : chacun affiche un état impossible. Lequel ? Pour chacun, ta correction répare-t-elle l'état **après** coup, ou l'empêche-t-elle d'exister ?
 
-**Q6.** Fais le tri. Quels bugs le linter a-t-il signalés ? Quels bugs aurais-tu pu trouver **sans navigateur**, avec un fichier `essai.js` comme en Phase 1 ? Pour deux d'entre eux, écris l'appel que tu ferais et ce que tu comparerais. Quelle partie du Bug 4 un tel fichier ne peut-il pas voir ?
+**Q6.** Fais le tri. Quels bugs le linter a-t-il signalés ? Quels bugs aurais-tu pu trouver **sans navigateur**, avec un fichier `essai.js` comme en Phase 1 ? (Imagine que chaque réducteur est exporté depuis son propre fichier `.js`, avec son état de départ.) Pour deux d'entre eux, écris l'appel que tu ferais et ce que tu comparerais. Quelle partie du Bug 4 un tel fichier ne peut-il pas voir ?
 
 > ✍️ Réponds par écrit. Les solutions sont sur la branche `solutions-ch7-phase2` (à consulter **après** avoir essayé).
 
@@ -613,7 +641,7 @@ Tu sais écrire un réducteur. Il reste à savoir quand **ne pas** en écrire. G
 
 ### Partie A : deux écrans, deux façons
 
-Chaque écran est écrit deux fois. Les deux versions d'un même écran font exactement la même chose. Lis-les, ou colle-les dans ton projet d'essai pour les voir tourner.
+Chaque écran est écrit deux fois. Les deux versions d'un même écran font exactement la même chose. Pour les voir tourner, sers-toi de ton **projet d'essai**, pas de `mon-rpg` : remplace **tout** le contenu de `src/App.jsx` par une version, recharge la page, essaie-la, puis passe à la suivante. Une seule version à la fois. Le composant ne s'appelle pas `App`, mais cela ne gêne pas : `main.jsx` importe ce que le fichier exporte par défaut, quel que soit son nom.
 
 **Écran 1 : la fiche du héros.** On tape un nom, on choisit une classe.
 
@@ -627,7 +655,7 @@ export default function HeroForm() {
   const [heroClass, setHeroClass] = useState("guerrier");
 
   return (
-    <form>
+    <section>
       <label htmlFor="hero-name">Nom</label>
       <input id="hero-name" value={name} onChange={(event) => setName(event.target.value)} />
       <label htmlFor="hero-class">Classe</label>
@@ -638,7 +666,7 @@ export default function HeroForm() {
       <p>
         {name || "Inconnu"}, {heroClass}
       </p>
-    </form>
+    </section>
   );
 }
 ```
@@ -665,7 +693,7 @@ export default function HeroForm() {
   const [state, dispatch] = useReducer(formReducer, initialForm);
 
   return (
-    <form>
+    <section>
       <label htmlFor="hero-name">Nom</label>
       <input
         id="hero-name"
@@ -684,7 +712,7 @@ export default function HeroForm() {
       <p>
         {state.name || "Inconnu"}, {state.heroClass}
       </p>
-    </form>
+    </section>
   );
 }
 ```
@@ -702,24 +730,15 @@ export default function Shop() {
   const [swords, setSwords] = useState(0);
   const [message, setMessage] = useState("Bienvenue !");
 
-  function handleBuyPotion() {
-    if (gold < 30) {
+  // L'achat, écrit une seule fois : `setCount` est la fonction qui range le nouveau nombre.
+  function buy(price, count, setCount, text) {
+    if (gold < price) {
       setMessage("Pas assez d'or.");
       return;
     }
-    setGold(gold - 30);
-    setPotions(potions + 1);
-    setMessage("Une potion de plus.");
-  }
-
-  function handleBuySword() {
-    if (gold < 60) {
-      setMessage("Pas assez d'or.");
-      return;
-    }
-    setGold(gold - 60);
-    setSwords(swords + 1);
-    setMessage("Une épée de plus.");
+    setGold(gold - price);
+    setCount(count + 1);
+    setMessage(text);
   }
 
   function handleSellPotion() {
@@ -738,10 +757,10 @@ export default function Shop() {
         Or : {gold} · Potions : {potions} · Épées : {swords}
       </p>
       <p>{message}</p>
-      <button type="button" onClick={handleBuyPotion}>
+      <button type="button" onClick={() => buy(30, potions, setPotions, "Une potion de plus.")}>
         Acheter une potion (30)
       </button>
-      <button type="button" onClick={handleBuySword}>
+      <button type="button" onClick={() => buy(60, swords, setSwords, "Une épée de plus.")}>
         Acheter une épée (60)
       </button>
       <button type="button" onClick={handleSellPotion}>
@@ -815,9 +834,14 @@ Pour le quatrième critère, imagine une vraie demande. Écran 1 : ajouter un ch
 | On risque peu d'oublier une mise à jour qui va avec une autre | | | | |
 | La nouvelle demande touche peu d'endroits | | | | |
 | Un camarade comprend vite ce que fait un clic ou une saisie | | | | |
+| On peut vérifier les règles sans React ni navigateur (aucune règle à vérifier : 5) | | | | |
 | **Total** | | | | |
 
-Puis réponds : quelle version gardes-tu pour chaque écran ? Le total est-il d'accord avec toi ? Si non, quel critère compte plus que les autres, ici ?
+Puis réponds :
+
+1. Quelle version gardes-tu pour chaque écran ? Le total est-il d'accord avec toi ? Si non, quel critère compte plus que les autres, ici ?
+2. C et D écrivent toutes les deux l'achat **une seule fois**. Ce n'est donc pas `useReducer` qui évite les règles recopiées : une fonction bien choisie suffit. Alors, qu'apporte vraiment le réducteur à la boutique ? Compte ce qu'un achat réussi change, et cherche ce qui garantit que tout change ensemble.
+3. Une boutique de cette taille peut-elle rester en version C ? Qu'est-ce qui te ferait passer à D ?
 
 ### Partie B : `useState`, `useReducer`, ou aucun des deux ?
 
@@ -826,10 +850,10 @@ Tranche chaque cas et justifie en une phrase. « Aucun des deux » est une répo
 | Situation | Ton choix | Pourquoi ? |
 |-----------|-----------|------------|
 | Le volume de la musique, réglé par un curseur | | |
-| Un morpion : la grille, le joueur dont c'est le tour, « Rejouer » | | |
+| Une expédition : la position, les rations, l'or et le journal. Marcher, camper ou fouiller mange une ration et ajoute une ligne au journal ; sans ration, l'expédition échoue | | |
 | La largeur de la barre de vie, en pourcentage | | |
 | Afficher ou masquer les règles du jeu | | |
-| Gagner de l'expérience : à 100 points, le niveau monte, le compteur repart et la vie est remplie | | |
+| Le niveau du héros, quand son expérience totale est déjà rangée et qu'un niveau vaut toujours 100 points | | |
 | Le monstre choisi dans une liste, avant le combat | | |
 | « Héros en danger » quand il a moins du quart de sa vie | | |
 | Un éditeur de carte avec « Annuler » et « Rétablir » : la carte, ses versions passées, ses versions annulées | | |
@@ -855,4 +879,4 @@ Un camarade a fini son jeu. Pour chaque choix, décide : **garder**, ou **change
 2. « Je mets `useReducer` partout, comme ça mon code est cohérent. » Que gagne ce camarade ? Que paient ceux qui lisent son code ?
 3. Reprends les trois questions de la section 6 pour le chronomètre de la Partie B. Combien de « oui » ? Deux élèves peuvent-ils répondre différemment et avoir raison tous les deux ?
 
-**Il n'y a pas de réponse unique** pour les notes de la Partie A ni pour le chronomètre. Pour les autres cas, une réponse est nettement meilleure que les autres : sauras-tu la défendre ?
+**Il n'y a pas de réponse unique** pour les notes de la Partie A ni pour le chronomètre. Pour les autres cas, une réponse est nettement meilleure que les autres. Sauras-tu la défendre ?
