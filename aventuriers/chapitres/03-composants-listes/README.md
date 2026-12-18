@@ -332,7 +332,7 @@ App           ← possède les DONNÉES (le tableau de héros)
 
 Les données **descendent** de parent en enfant, par les props. Un enfant ne modifie jamais directement les données de son parent : on appelle cela le **flux de données à sens unique**. Tu verras au Chapitre 4 pourquoi cette contrainte est une force, pas une limite.
 
-Le code complet est dans [`projets-exemples/hero-gallery/`](./projets-exemples/hero-gallery/) :
+Le code complet est dans [`projets-exemples/hero-gallery/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/03-composants-listes/projets-exemples/hero-gallery) :
 
 | Fichier | Rôle |
 |---------|------|
@@ -343,7 +343,7 @@ Le code complet est dans [`projets-exemples/hero-gallery/`](./projets-exemples/h
 
 Pour l'essayer, garde le `src/index.css` du Chapitre 2 et copie les quatre fichiers dans `src/`.
 
-Un second exemple, plus petit, montre `children` et le cas « liste vide » : [`projets-exemples/item-list/`](./projets-exemples/item-list/) (un inventaire).
+Un second exemple, plus petit, montre `children` et le cas « liste vide » : [`projets-exemples/item-list/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/03-composants-listes/projets-exemples/item-list) (un inventaire).
 
 ---
 
@@ -374,7 +374,7 @@ Une confusion fréquente à lever : **`props` et « état » sont deux choses di
 ## Ton plan d'attaque
 
 1. **Lis ce chapitre** en testant chaque exemple dans ton projet (1 h 15).
-2. **Fais tourner la démo** [`hero-gallery`](./projets-exemples/hero-gallery/) : ajoute un héros au tableau, retire sa `key` pour voir l'avertissement, retire son `weapon` pour voir la valeur par défaut (30 min).
+2. **Fais tourner la démo** [`hero-gallery`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/03-composants-listes/projets-exemples/hero-gallery) : ajoute un héros au tableau, retire sa `key` pour voir l'avertissement, retire son `weapon` pour voir la valeur par défaut (30 min).
 3. **Fais la Quête 3** dans [`quete-3.md`](./quete-3.md) (4-5 h, 4 phases).
 4. **Passe le [test rapide](./test-rapide.md)** (20 min).
 

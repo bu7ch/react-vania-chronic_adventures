@@ -8,7 +8,7 @@ Rendre ta galerie du Chapitre 3 **vivante** : des héros qu'on blesse, qu'on soi
 **Difficulté :** Facile → Moyen → Moyen → Difficile
 **Prérequis :** avoir lu le [Chapitre 4](./README.md) et gardé le projet de la Quête 3 (avec `src/index.css` du cours).
 
-> 🎯 **Règle d'or :** tape le code toi-même. Ne regarde pas [`projets-exemples/tavern-vivante/`](./projets-exemples/tavern-vivante/) avant d'avoir fini la Phase 1.
+> 🎯 **Règle d'or :** tape le code toi-même. Ne regarde pas [`projets-exemples/tavern-vivante/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/04-etat/projets-exemples/tavern-vivante) avant d'avoir fini la Phase 1.
 
 ---
 
@@ -89,7 +89,7 @@ Dans `App`, écris `addHero(name)` qui ajoute un héros au tableau (niveau 1, 50
 
 **Comment tester :** renvoie les trois héros : le message apparaît. Clique sur Réinitialiser : tout revient comme au départ, y compris les santés.
 
-Une fois fini, compare avec [`projets-exemples/tavern-vivante/`](./projets-exemples/tavern-vivante/).
+Une fois fini, compare avec [`projets-exemples/tavern-vivante/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/04-etat/projets-exemples/tavern-vivante).
 
 ---
 

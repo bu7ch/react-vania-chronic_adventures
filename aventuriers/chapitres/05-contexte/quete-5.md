@@ -8,13 +8,13 @@ Débarrasser le Carnet de quêtes de ses messagers : ces composants qui portent 
 **Difficulté :** Facile → Moyen → Moyen → Difficile
 **Prérequis :** avoir lu le [Chapitre 5](./README.md) et terminé la [Quête 4](../04-etat/quete-4.md).
 
-> 🎯 **Règle d'or :** tape le code toi-même. Tu as lu le chemin dans le README : en Phase 1, refais-le **sans regarder** [`projets-exemples/carnet-contexte/`](./projets-exemples/carnet-contexte/) ni les extraits du chapitre. Compare seulement une fois la Phase 1 finie.
+> 🎯 **Règle d'or :** tape le code toi-même. Tu as lu le chemin dans le README : en Phase 1, refais-le **sans regarder** [`projets-exemples/carnet-contexte/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/05-contexte/projets-exemples/carnet-contexte) ni les extraits du chapitre. Compare seulement une fois la Phase 1 finie.
 
 ---
 
 ## Phase 1 : CREATE (Créer) — 60-75 min
 
-Ton point de départ est le Carnet de départ, [`projets-exemples/carnet-depart/`](./projets-exemples/carnet-depart/). Tu vas le refaire, étape par étape, jusqu'à ce qu'**aucun composant ne transmette une prop qu'il n'utilise pas**.
+Ton point de départ est le Carnet de départ, [`projets-exemples/carnet-depart/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/05-contexte/projets-exemples/carnet-depart). Tu vas le refaire, étape par étape, jusqu'à ce qu'**aucun composant ne transmette une prop qu'il n'utilise pas**.
 
 ### Étape 1 : Installer le Carnet de départ et repérer les messagers
 
@@ -81,7 +81,7 @@ Sois honnête : ici, une prop ne traverserait qu'un seul composant (`QuestColumn
 
 Remplis à nouveau le tableau de l'étape 1. La dernière colonne doit être **vide** pour tous les composants : chacun se sert de chaque prop qu'il reçoit. La console n'affiche aucun avertissement, et `npm run lint` ne signale rien.
 
-Une fois fini, et seulement alors, compare avec [`projets-exemples/carnet-contexte/`](./projets-exemples/carnet-contexte/). Les noms peuvent différer : ce qui compte, c'est que plus aucune prop ne fasse que passer.
+Une fois fini, et seulement alors, compare avec [`projets-exemples/carnet-contexte/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/05-contexte/projets-exemples/carnet-contexte). Les noms peuvent différer : ce qui compte, c'est que plus aucune prop ne fasse que passer.
 
 ---
 

@@ -388,7 +388,7 @@ React retrouve ton état grâce à l'**ordre** dans lequel tu appelles les hooks
 
 ## 10. Assembler : la Taverne vivante
 
-La démo [`projets-exemples/tavern-vivante/`](./projets-exemples/tavern-vivante/) reprend la galerie du Chapitre 3 et la rend vivante :
+La démo [`projets-exemples/tavern-vivante/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/04-etat/projets-exemples/tavern-vivante) reprend la galerie du Chapitre 3 et la rend vivante :
 
 | Fichier | Rôle |
 |---------|------|
@@ -438,7 +438,7 @@ Une confusion à lever : **props et état sont deux choses différentes.** Les p
 ## Ton plan d'attaque
 
 1. **Lis ce chapitre** en testant chaque exemple dans ton projet (1 h 15).
-2. **Fais tourner la démo** [`tavern-vivante`](./projets-exemples/tavern-vivante/) et fais les trois expériences de la section 10 (30 min).
+2. **Fais tourner la démo** [`tavern-vivante`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/04-etat/projets-exemples/tavern-vivante) et fais les trois expériences de la section 10 (30 min).
 3. **Fais la Quête 4** dans [`quete-4.md`](./quete-4.md) (5-6 h, 4 phases).
 4. **Passe le [test rapide](./test-rapide.md)** (20 min).
 

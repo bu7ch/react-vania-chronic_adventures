@@ -17,7 +17,7 @@ Un combat a des règles, et un seul clic change plusieurs choses à la fois. Tu 
 
 ## 1. Le constat : des règles éparpillées
 
-Le dossier [`projets-exemples/combat-eparpille/`](./projets-exemples/combat-eparpille/) contient un combat qui marche. Odalie affronte Gratte-Pierre, qui barre l'entrée d'une carrière. Crée un projet Vite, remplace son `src/index.css` par [celui du Chapitre 2](../02-react-vania/code-demo/index.css), copie les cinq fichiers du dossier dans `src/`, et joue quelques combats. Garde-le intact pour l'instant : les petits exemples de ce chapitre iront dans un **second** projet.
+Le dossier [`projets-exemples/combat-eparpille/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-eparpille) contient un combat qui marche. Odalie affronte Gratte-Pierre, qui barre l'entrée d'une carrière. Crée un projet Vite, remplace son `src/index.css` par [celui du Chapitre 2](../02-react-vania/code-demo/index.css), copie les cinq fichiers du dossier dans `src/`, et joue quelques combats. Garde-le intact pour l'instant : les petits exemples de ce chapitre iront dans un **second** projet.
 
 ### Les règles du jeu
 
@@ -540,7 +540,7 @@ Masquer le journal n'est pas un coup joué. Aucune règle n'en dépend, et « Re
 
 ## 7. Assembler, puis mettre en ligne
 
-**Fais ici une pause dans ta lecture : c'est le moment de la Phase 1 de la [Quête 7](./quete-7.md).** Tu y transformes `combat-eparpille` toi-même. Reviens ensuite comparer ton jeu avec [`combat-reducteur/`](./projets-exemples/combat-reducteur/) et faire les expériences.
+**Fais ici une pause dans ta lecture : c'est le moment de la Phase 1 de la [Quête 7](./quete-7.md).** Tu y transformes `combat-eparpille` toi-même. Reviens ensuite comparer ton jeu avec [`combat-reducteur/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-reducteur) et faire les expériences.
 
 ### Qui fait quoi
 

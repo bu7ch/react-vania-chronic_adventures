@@ -8,7 +8,7 @@ Transformer tes trois fiches copiées-collées (Quête 2) en **un seul composant
 **Difficulté :** Facile → Moyen → Moyen → Difficile
 **Prérequis :** avoir lu le [Chapitre 3](./README.md) et gardé le projet de la Quête 2 (avec `src/index.css` du cours).
 
-> 🎯 **Règle d'or :** tape le code toi-même. Ne regarde pas [`projets-exemples/hero-gallery/`](./projets-exemples/hero-gallery/) avant d'avoir fini la Phase 1.
+> 🎯 **Règle d'or :** tape le code toi-même. Ne regarde pas [`projets-exemples/hero-gallery/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/03-composants-listes/projets-exemples/hero-gallery) avant d'avoir fini la Phase 1.
 
 ---
 
@@ -89,7 +89,7 @@ Dans `App`, avant le `return`, crée :
 
 **Comment tester :** mets `MIN_LEVEL = 99` : le message « liste vide » apparaît. Mets `MIN_LEVEL = 1` : tous les héros s'affichent, du plus haut niveau au plus bas.
 
-Une fois fini, compare avec [`projets-exemples/hero-gallery/`](./projets-exemples/hero-gallery/).
+Une fois fini, compare avec [`projets-exemples/hero-gallery/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/03-composants-listes/projets-exemples/hero-gallery).
 
 ---
 

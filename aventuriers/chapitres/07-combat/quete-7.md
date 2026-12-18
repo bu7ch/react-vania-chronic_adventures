@@ -42,7 +42,7 @@ En lisant le chapitre, tu as déjà créé deux projets : le combat de la sectio
 
    Si l'outil te propose d'installer et de démarrer tout de suite, réponds non : tu le fais toi-même avec ces commandes.
 3. Remplace `src/index.css` par [celui du Chapitre 2](../02-react-vania/code-demo/index.css).
-4. Copie dans `src/` les cinq fichiers de [`projets-exemples/combat-eparpille/`](./projets-exemples/combat-eparpille/) : `App.jsx`, `App.css`, `CombatLog.jsx`, `FighterCard.jsx` et `dice.js`. Les deux premiers remplacent ceux du gabarit.
+4. Copie dans `src/` les cinq fichiers de [`projets-exemples/combat-eparpille/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-eparpille) : `App.jsx`, `App.css`, `CombatLog.jsx`, `FighterCard.jsx` et `dice.js`. Les deux premiers remplacent ceux du gabarit.
 5. Lance `npm run dev` et ouvre l'adresse affichée.
 
 **Comment tester :** la page montre Odalie (40 / 40) et Gratte-Pierre (45 / 45). Joue un combat entier. Dans un second terminal, toujours dans `mon-rpg`, `npm run lint` ne signale rien.
@@ -266,7 +266,7 @@ Pour finir, supprime `src/essai.js`.
 - Le réducteur ne modifie jamais l'état qu'il reçoit.
 - La console est vide, et `npm run lint` ne signale rien.
 
-Une fois fini, et seulement alors, reprends le chapitre à la [section 7](./README.md#7-assembler-puis-mettre-en-ligne). Compare avec [`projets-exemples/combat-reducteur/`](./projets-exemples/combat-reducteur/) et fais les trois expériences. Tes petites fonctions peuvent avoir d'autres noms : ce qui compte, c'est que chaque règle soit écrite une seule fois, au même endroit.
+Une fois fini, et seulement alors, reprends le chapitre à la [section 7](./README.md#7-assembler-puis-mettre-en-ligne). Compare avec [`projets-exemples/combat-reducteur/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-reducteur) et fais les trois expériences. Tes petites fonctions peuvent avoir d'autres noms : ce qui compte, c'est que chaque règle soit écrite une seule fois, au même endroit.
 
 ---
 
