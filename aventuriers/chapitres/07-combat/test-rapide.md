@@ -296,7 +296,7 @@ Quelle organisation choisis-tu ?
 
 **Total :** 120 pts
 
-- ✅ 90+ : Tu as compris ! Va au Chapitre 8 *(à venir)*
+- ✅ 90+ : Tu as compris ! Va au [Chapitre 8](../08-hooks/README.md)
 - ⚠️ 75-89 : Bien, mais relis les sections 2 (« Un réducteur est pur »), 4 (« Le hasard reste dehors »), 5 (« Les états impossibles ») et 6 (« Quand garder `useState` »)
 - ❌ < 75 : Relis tout le chapitre
 
@@ -308,4 +308,4 @@ Pour que le test reste un vrai test, les solutions ne sont pas sur `main`. Une f
 
 ---
 
-**Prochaine étape :** le Chapitre 8, les hooks personnalisés *(à venir)*.
+**Prochaine étape :** [Chapitre 8](../08-hooks/README.md), les hooks personnalisés : ton jeu apprend à se souvenir.

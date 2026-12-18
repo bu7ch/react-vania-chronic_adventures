@@ -1225,4 +1225,4 @@ Tu as fini la Quête 7 quand :
 - ✅ Phase 3 : les grilles remplies et justifiées
 - ✅ Phase 4 : le jeu a ton univers et ta règle, « Rejouer » remet tout au départ, la console est vide, le jeu s'ouvre à son adresse publique, le README de ton dépôt est écrit, et les 4 questions de relecture sont répondues
 
-**Bravo, aventurier : ton combat a un arbitre, et ton jeu a une adresse.** Envoie-la à quelqu'un. Puis garde ce projet bien au chaud : au Chapitre 8, il apprendra à se souvenir.
+**Bravo, aventurier : ton combat a un arbitre, et ton jeu a une adresse.** Envoie-la à quelqu'un. Puis garde ce projet bien au chaud : au [Chapitre 8](../08-hooks/README.md), il apprendra à se souvenir.
