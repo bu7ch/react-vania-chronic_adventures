@@ -140,6 +140,8 @@ Pourquoi planter exprès sur une action inconnue ? Parce que le plus souvent, c'
 
 N'oublie pas `...state`. Il recopie les champs que l'action ne touche pas. Sans lui, le Vieux Sac perdrait son nom au premier coup.
 
+Attention : `{ ...state }` fait une **copie superficielle** (*shallow copy*). Elle copie les champs du premier niveau, pas ce qu'ils contiennent. Un tableau rangé dans l'état reste **le même tableau** : y faire un `push` modifie aussi l'état reçu. Pour ajouter une ligne, construis un nouveau tableau, avec `[...state.log, ligne]`.
+
 ### L'essayer sans React
 
 Regarde les premières lignes de `dummyReducer.js` : aucun import de React. Un réducteur est une fonction ordinaire, tu peux donc l'appeler toi-même. Crée ce fichier :

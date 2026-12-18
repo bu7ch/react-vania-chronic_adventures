@@ -254,15 +254,15 @@ function Tavern() {
 
 Voici ce qu'on veut de la taverne :
 
-- une partie terminée (`"busted"` ou `"done"`) ne bouge plus, quel que soit le bouton cliqué ;
-- tu as déjà oublié cette règle dans un gestionnaire, et tu vas ajouter un bouton « Doubler la mise » qui suit les mêmes règles ;
+- une partie terminée (`"busted"` ou `"done"`) ne bouge plus, quel que soit le bouton cliqué, sauf avec « Rejouer » ;
+- cette règle manque déjà dans deux de tes gestionnaires, et tu vas ajouter un bouton « Doubler la mise » qui suit les mêmes règles ;
 - la recherche et le panneau des règles ne concernent pas la partie.
 
 Quelle organisation choisis-tu ?
 
 **A)** Cinq `useState`, sans rien changer : un réducteur ajouterait une fonction et un `switch` sans changer le comportement
 **B)** Un seul `useReducer` pour les cinq valeurs : la taverne n'a ainsi qu'un état, et toutes ses règles sont au même endroit
-**C)** Un `useReducer` pour `phase`, `tries` et `score`, et deux `useState` pour `search` et `rulesOpen`
+**C)** Un `useReducer` pour `phase`, `tries` et `score`, et deux `useState` pour `search` et `rulesOpen` : la règle de fin de partie ne s'écrit qu'une fois
 
 ---
 
@@ -276,7 +276,7 @@ Quelle organisation choisis-tu ?
 - « Rejouer » remet l'état de départ.
 - Une fois le totem effondré, « Frapper » et « Réparer » ne changent plus rien, même si du code les déclenche. Seul « Rejouer » passe encore. Les deux boutons sont aussi désactivés.
 - Un bouton « Règles » affiche ou masque une phrase de règles.
-- Une action inconnue lance une erreur.
+- Tant que le totem tient, une action inconnue lance une erreur.
 
 **Tes contraintes :**
 
@@ -297,7 +297,7 @@ Quelle organisation choisis-tu ?
 **Total :** 120 pts
 
 - ✅ 90+ : Tu as compris ! Va au Chapitre 8 *(à venir)*
-- ⚠️ 75-89 : Bien, mais relis les sections 4 (« Le hasard reste dehors »), 5 (« Les états impossibles ») et 6 (« Quand garder `useState` »)
+- ⚠️ 75-89 : Bien, mais relis les sections 2 (« Un réducteur est pur »), 4 (« Le hasard reste dehors »), 5 (« Les états impossibles ») et 6 (« Quand garder `useState` »)
 - ❌ < 75 : Relis tout le chapitre
 
 ---
