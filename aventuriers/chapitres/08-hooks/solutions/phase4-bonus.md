@@ -55,7 +55,7 @@ Enfin, à la dernière ligne : `measure("Finir d'abord", finishFirst);`
 
 **Oui, elle bat le prudent, et de loin.** Une seule ligne change presque tout : chaque riposte évitée est de la vie gardée pour le combat suivant.
 
-Le jeu est-il donc trop facile ? Pour une joueuse qui compte, oui. L'objectif de la quête porte sur le prudent, qui ressemble à un joueur ordinaire. C'est la leçon de ce bonus : une mesure ne parle que de la **stratégie** mesurée. Si tes joueurs finissent tous par calculer ainsi, renforce les adversaires.
+**Ton jeu n'est pas raté.** Est-il trop facile ? Pour une joueuse qui compte, oui. L'objectif de la quête porte sur le prudent, qui ressemble à un joueur ordinaire. C'est la leçon de ce bonus : une mesure ne parle que de la **stratégie** mesurée. Si tes joueurs finissent tous par calculer ainsi, renforce les adversaires.
 
 ## Un adversaire à part
 
@@ -106,12 +106,19 @@ Puis le `case "attack"`, en entier :
     }
 ```
 
+Un commentaire du réducteur ment maintenant. Au-dessus de `strikeBack`, il disait : « C'est le SEUL endroit où le héros perd de la vie ». Corrige-le :
+
+```js
+// src/combatReducer.js
+// 👊 Temps 2 : le monstre frappe. Le héros perd de la vie ici, ou en attaquant un adversaire à piquants.
+```
+
 **Que devient `phase` ?** Le héros peut tomber pendant son propre tour. Elle passe alors **directement** à `"lost"`. Avec `waitForMonster`, l'écran annoncerait une riposte contre un héros à 0 point de vie, et le combat ne finirait qu'une seconde plus tard.
 
 **Et si les deux tombaient en même temps ?** Il fallait décider. Ici, **la victoire passe d'abord** : un adversaire à terre ne pique plus. Le dernier coup est donc toujours sans danger, même avec 1 point de vie. Deux raisons :
 
 - C'est la même règle que pour la riposte : un vaincu ne fait plus mal. Le joueur n'a qu'une chose à retenir.
-- L'état impossible n'existe pas. Un héros à 0 point de vie avec `phase: "won"` pourrait cliquer sur « Adversaire suivant », et ressusciter avec 20 points.
+- L'état impossible n'existe pas : un héros à 0 point de vie avec `phase: "won"`. Avec ce tableau, Dame Carapace est la dernière, et l'écran annoncerait la fin de l'aventure avec un héros à terre. S'il reste un adversaire après elle, ce serait pire : « Adversaire suivant » ressusciterait le héros, avec 20 points.
 
 L'autre décision se défend aussi : les piquants blessent toujours, et un double K.O. est une **défaite**. Il faut alors calculer la vie du héros avant de tester la victoire, et tester la défaite en premier. La seule mauvaise réponse est de ne pas choisir.
 

@@ -290,9 +290,15 @@ import { readSave, useSave } from "./save.js";
 
 const RECORD_KEY = "mon-rpg:record";
 
+// 📖 Relire le record : on n'accepte qu'un nombre. Tout autre texte donnerait NaN dans Math.max.
+function loadRecord() {
+  const saved = readSave(RECORD_KEY, 0);
+  return typeof saved === "number" ? saved : 0;
+}
+
 // 🏆 `score` : la vie restante d'une aventure finie, 0 tant qu'elle ne l'est pas.
 export function useBestScore(score) {
-  const [saved, setSaved] = useState(() => readSave(RECORD_KEY, 0));
+  const [saved, setSaved] = useState(loadRecord);
   const best = Math.max(saved, score); // dérivé : juste dès que l'aventure est gagnée
   useSave(RECORD_KEY, best);
 
@@ -315,6 +321,19 @@ export function useBestScore(score) {
     restart();
   }
 ```
+
+Dans le JSX, « Rejouer » change de geste, et le record s'affiche sous les réglages :
+
+```jsx
+// src/App.jsx
+          <button type="button" className={phase === "lost" || isFinished ? "restart ready" : "restart"} onClick={handleRestart}>
+            Rejouer
+          </button>
+        </div>
+        <p>Record : {best}</p>
+```
+
+`loadRecord` vérifie ce qu'elle lit, comme `loadSpeed`. Avec « tortue » dans le registre, `Math.max` donnerait `NaN`, et le joueur lirait « Record : NaN ».
 
 `best` est une valeur **dérivée** : le record s'affiche dès la victoire, sans `setState` dans un effet. « Rejouer » appelle `handleRestart`. Sans `keepBest`, le score retomberait à 0, et le record avec lui, jusque dans le registre.
 
@@ -377,7 +396,7 @@ L'univers, les adversaires, les textes, la règle « Viser » et `useShortcuts` 
 
 Mettre le second test dans la garde marcherait, mais elle grossirait à chaque nouvelle règle.
 
-**Sur un double clic**, si la garde acceptait `"next"` partout : le premier clic amène le deuxième adversaire, en phase `"fight"`. Le second clic passerait aussitôt au troisième. Tu aurais sauté un combat, et gagné deux fois 20 points de vie et une potion.
+**Sur un double clic**, si la garde acceptait `"next"` partout : le premier clic amène le deuxième adversaire, en phase `"fight"`. Le second clic passerait aussitôt au troisième. Tu aurais sauté un combat, et gagné deux repos et deux potions.
 
 ### 2. Ce qu'on sauvegarde
 
@@ -409,13 +428,18 @@ Pour les deux autres idées :
 
 ### Réponse
 
-**Trois `useCombat()`**, ce sont trois combats, et une seule sauvegarde que chacun écrase. L'or gagné dans le combat n'arriverait jamais à la taverne.
+**Que se passe-t-il si chaque écran appelle `useCombat()` ?** Cela dépend de ce qui est affiché :
+
+- **Les trois écrans ensemble :** trois combats, et une seule sauvegarde que chacun écrase. L'or gagné au combat n'apparaît pas à la taverne, et peut être perdu.
+- **Un seul écran à la fois :** l'or passe, car chaque écran relit la sauvegarde en arrivant. Mais la taverne emporte **tout** le combat, avec son minuteur. Si tu quittes le combat pendant l'attente, le monstre te frappe à la taverne.
+
+Dans les deux cas, le héros vit au mauvais endroit : il appartient au combat, alors que les trois écrans en ont besoin.
 
 | À qui ? | Les champs |
 |---------|------------|
 | À un combat | `phase`, `turn`, `monster`, `guarding`, `focused` |
 | Au héros, d'un écran à l'autre | Sa vie, ses potions, et bientôt son or |
-| À l'aventure | `stage`, les adversaires vaincus, les quêtes |
+| À l'aventure | `stage`, `log`, les adversaires vaincus, les quêtes |
 
 **« Rejouer »** ne devrait effacer que le combat, ou l'aventure en cours. Pas l'or, ni les quêtes. C'est une décision de jeu : écris la tienne.
 

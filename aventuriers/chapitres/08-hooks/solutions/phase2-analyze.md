@@ -4,7 +4,7 @@
 
 Chaque extrait a été exécuté **avec le `StrictMode`** du `main.jsx` par défaut, donc en développement. Quand la production se comporte autrement, c'est précisé. L'avis du linter est celui de `npx oxlint src/BugN.jsx`, lancé sur l'extrait seul.
 
-Pour chaque extrait : la **prédiction** (ce qui se passe vraiment), la **raison**, la **correction** complète, et la section du chapitre qui en parle. Les six questions viennent ensuite. Ta correction est écrite autrement, mais le symptôme a disparu et le linter se tait ? Elle est sans doute juste aussi.
+Pour chaque extrait : la **prédiction** (ce qui se passe vraiment), la **raison**, la **correction** complète, et la section du chapitre qui en parle. Les six questions viennent ensuite. Ta correction est écrite autrement, mais le symptôme a disparu et le linter se tait ? Elle est sans doute juste aussi. Une exception : le Bug 8 réparé par une garde seule. Le symptôme disparaît, mais la faute reste ([Q5](#q5--la-garde-seule-pour-le-bug-8)).
 
 Les autres corrigés de la quête : [Phase 1, les règles](./phase1-regles.md), [Phase 3](./phase3-evaluate.md), [Phase 4](./phase4-create/README.md).
 

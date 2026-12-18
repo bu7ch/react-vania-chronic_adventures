@@ -71,7 +71,7 @@ function strikeBack(state, damage) {
 
 - **Après la défense.** `damage` arrive déjà divisé par deux. Un coup de 9, en défense, devient 5. L'armure en prend 3 : le héros perd 2 points.
 - **`Math.min(state.armor, damage)`** empêche l'armure d'absorber plus que le coup. Sans lui, un coup plus faible que l'armure **soignerait** le héros.
-- **`armor` est dans les deux objets renvoyés.** Oublié dans le second, elle ne s'userait jamais.
+- **`armor` est dans les deux objets renvoyés.** Si tu l'oublies dans le second, elle ne s'use jamais.
 
 ## Viser
 
