@@ -1189,3 +1189,373 @@ Un camarade a terminé sa Phase 1. Pour chaque choix, décide : **garder**, ou *
 3. Reprends le dernier cas de la Partie B. Qu'est-ce qui te ferait changer d'avis ? Décris une **raison**, pas un nombre de lignes.
 
 **Il n'y a pas de réponse unique** pour les notes de la Partie A, ni pour le dernier cas de la Partie B. Pour les autres cas, une réponse est nettement meilleure que les autres. Sauras-tu la défendre ?
+
+---
+
+## Phase 4 : CREATE libre (Défi) — 120-135 min
+
+Ton jeu a un combat. Il lui faut une **aventure** : plusieurs adversaires, de plus en plus forts, et une vraie fin. Ensuite, tu écriras un hook que personne ne t'a dicté, et tu publieras la nouvelle version.
+
+| Étape | Ce que tu fais | Durée |
+|-------|----------------|-------|
+| 1 | Mettre de côté deux vieilles parties | 5 min |
+| 2 | Ranger les adversaires dans un tableau | 10-15 min |
+| 3 | Passer au suivant | 20-25 min |
+| 4 | Montrer l'aventure | 15 min |
+| 5 | Mesurer et régler | 20 min |
+| 6 | Ouvrir une vieille partie | 10 min |
+| 7 | Écrire un hook à toi | 25 min |
+| 8 | Mettre à jour le README et publier | 10 min |
+| 9 | Répondre aux questions de relecture | 5-10 min |
+
+Tu travailles dans `mon-rpg`. Comme en Phase 1, le jeu marche à la fin de chaque étape, et chaque étape finit par un commit. N'envoie rien avant l'étape 8.
+
+> 🧭 **Tu es parti de `combat-reducteur` ?** Choisis d'abord ton univers et ta règle (Phase 4 de la [Quête 7](../07-combat/quete-7.md#étape-1--ton-univers), étapes 1 et 2), avec les trois questions de l'[étape 3 d'ici](#étape-3--adapter-ta-règle). Garde la mise en ligne pour l'étape 8. Compte une heure de plus.
+
+### Étape 1 : Mettre de côté deux vieilles parties
+
+Tu vas changer la forme de l'état. Les parties enregistrées **avant** ce changement n'auront pas le nouveau champ. Gardes-en deux vraies, pour voir plus tard ce qu'elles deviennent.
+
+1. Ouvre le jeu, joue deux tours, puis attends que ce soit à toi. Dans la console, tape :
+
+   ```js
+   localStorage.setItem("vieille:cours", localStorage.getItem("mon-rpg:combat"))
+   ```
+
+2. Continue jusqu'à une **victoire** (« Rejouer » si tu perds). Puis tape :
+
+   ```js
+   localStorage.setItem("vieille:victoire", localStorage.getItem("mon-rpg:combat"))
+   ```
+
+**Comment tester :** dans le registre, les deux tiroirs `vieille:` existent. Le second contient `"phase":"won"`.
+
+**Si tu bloques :** un tiroir contient `null` ? Le nom de la clé est mal tapé, ou ton jeu a une autre clé que `mon-rpg:combat`.
+
+### Étape 2 : Ranger les adversaires dans un tableau
+
+**Invente** au moins deux adversaires de plus. Comme au Chapitre 7, ils sont à toi : ni film, ni roman, ni jeu existant. Puis crée leur fichier. Le premier est **ton monstre actuel**, avec ses nombres actuels. Par exemple :
+
+```js
+// src/opponents.js
+// 👹 Les adversaires, dans l'ordre où on les rencontre. `strength` s'ajoute au dé du monstre.
+export const opponents = [
+  { emoji: "🥀", name: "Ronce-Mère", health: 50, strength: 0 },
+  { emoji: "🐌", name: "Traîne-Rouille", health: 28, strength: 1 },
+  { emoji: "🪲", name: "Dame Carapace", health: 32, strength: 2 },
+];
+```
+
+Laisse `strength: 0` au premier : ainsi, ton combat d'aujourd'hui ne change pas.
+
+Dans `combatReducer.js` :
+
+1. Importe `opponents`, avec `.js` à la fin du chemin : Node en a besoin.
+2. Écris une petite fonction `createMonster(stage)`. Elle lit `opponents[stage]` et renvoie l'objet `monster` que ton jeu connaît déjà : `emoji`, `name`, `health`, et `maxHealth`, égal à `health`. Déclare-la avec `function`.
+3. Dans `initialState`, ajoute `stage: 0`, et remplace ton monstre par `monster: createMonster(0)`. `stage` est le rang de l'adversaire, et commence à 0, comme les tableaux.
+4. Ajoute la force à la riposte. Tout en haut de `case "riposte"` :
+
+   ```js
+      const monsterRoll = action.monsterRoll + opponents[state.stage].strength;
+   ```
+
+   Puis, dans tout ce `case`, remplace les **autres** `action.monsterRoll` par `monsterRoll`. Le coup puissant double donc aussi la force. Les dés de ta règle, comme `dodgeRoll`, ne bougent pas.
+
+**Pourquoi lire la force dans le tableau, et pas dans `state.monster` ?** Parce que `state` est sauvegardé. Une force rangée là resterait celle du jour de la sauvegarde, même après tes réglages. L'état retient **où on en est** : l'étape, et la vie qui reste. Le tableau dit **qui** est là.
+
+**Comment tester :** clique sur « Rejouer », puis joue un combat. Rien n'a changé. Écris ensuite `strength: 20` pour le premier, enregistre et attaque : la riposte fait très mal. Remets 0. Enfin, cherche `action.monsterRoll` dans le fichier : il n'en reste qu'un.
+
+**Si tu bloques :**
+
+- *`Cannot access 'createMonster' before initialization` :* tu l'as écrite avec `const` sous `initialState`. Utilise `function`, ou remonte-la.
+- *`NaN` dans la vie :* `strength` manque dans une ligne du tableau, ou son nom est mal écrit.
+
+### Étape 3 : Passer au suivant
+
+« Adversaire suivant » est une nouvelle action, `{ type: "next" }`. Elle n'est permise qu'**après une victoire**, et jamais après le dernier adversaire.
+
+**1. La garde.** Aujourd'hui, elle refuse tout après une victoire, sauf `"restart"`. Elle arrêterait donc `"next"` avant ton `case`. Chaque action doit avoir sa phase. Si ta garde ressemble à celle du cours, une seule ligne change, celle de `expectedPhase`. Remplace-la par :
+
+```js
+  let expectedPhase = "fight";
+  if (action.type === "riposte") expectedPhase = "riposte";
+  if (action.type === "next") expectedPhase = "won";
+```
+
+La ligne suivante, celle qui renvoie `state`, reste la même. Tu avais écrit ta garde autrement ? Garde ta forme, mais vérifie ces trois paires : `"riposte"` pendant `"riposte"`, `"next"` pendant `"won"`, tout le reste pendant `"fight"`. `"restart"` passe toujours.
+
+**2. Le dernier.** La règle et l'écran vont poser la même question : « est-ce le dernier ? » Comme `isHeavyTurn`, écris-la une fois, dans une fonction exportée, `isLastStage(stage)`. Ne compare pas avec `2` : sers-toi de `opponents.length`.
+
+**3. Ce que le héros garde.** C'est **ta** décision. Prends une feuille, et passe en revue **chaque** champ d'`initialState`. Demande-toi à qui il appartient :
+
+| À qui est ce champ ? | Exemples | Au combat suivant |
+|----------------------|----------|-------------------|
+| Au combat | `phase`, `turn`, `stage`, `monster` | Nouveau : `"fight"`, 1, l'étape d'après, son monstre |
+| À un geste ou au monstre d'avant | `guarding`, `focused`, une esquive choisie, le `poison` du vaincu | Sa valeur de départ, par exemple `initialState.poison` |
+| Au héros | la vie, `potions`, `armor`, `bombs` | À toi : il garde tout, ou il en récupère une partie |
+| Au récit | `log` | Il continue, avec une ligne qui annonce l'arrivant |
+
+Trois pièges, selon ta règle :
+
+- **Le poison oublié.** `...state` recopie tout. Sans ligne à lui, `poison` passe au suivant, qui arrive déjà malade.
+- **« Une fois par combat ».** C'est ce que promet ta bombe ? Alors son stock revient à chaque combat. Sinon, change ta phrase : « une fois par aventure ».
+- **Un champ qui retient un numéro de tour.** `turn` repart de 1, donc ce numéro ne veut plus rien dire. Remets-le au départ.
+
+**4. Le `case "next"`.** Il renvoie `state` si c'est le dernier. Sinon, il renvoie le nouvel état, décidé sur ta feuille. Pour commencer, rends 20 points de vie, sans dépasser le maximum, et une potion. Range ces nombres dans des constantes : tu les règleras à l'étape 5.
+
+**Comment tester, sans navigateur :** recrée `src/essai.js`.
+
+```js
+// src/essai.js
+import { combatReducer, initialState } from "./combatReducer.js";
+import { opponents } from "./opponents.js";
+
+const next = { type: "next" };
+
+// Une victoire contre le premier, avec un héros blessé.
+// Ajoute ici les champs de ta règle, ACTIFS : `poison: 2`, `armor: 1`...
+const won = { ...initialState, phase: "won", guarding: true, hero: { ...initialState.hero, health: 7 } };
+const after = combatReducer(won, next);
+
+console.log(after); // lis chaque champ : est-ce ce que tu as décidé ?
+
+// Refusé dans ces trois phases, et après le dernier. Puis « Rejouer ». Cinq fois true.
+["fight", "riposte", "lost"].forEach((phase) => {
+  const state = { ...won, phase };
+  console.log(combatReducer(state, next) === state);
+});
+const end = { ...won, stage: opponents.length - 1 };
+console.log(combatReducer(end, next) === end);
+console.log(combatReducer(after, { type: "restart" }) === initialState);
+
+// Le même dé contre chacun : la vie qui reste au héros.
+opponents.forEach((opponent, stage) => {
+  const waiting = { ...initialState, phase: "riposte", stage };
+  console.log(opponent.name, combatReducer(waiting, { type: "riposte", monsterRoll: 5 }).hero.health);
+});
+```
+
+**Prédis** l'état affiché, champ par champ, puis lance `node src/essai.js`. Tu dois lire ensuite cinq `true`, et une vie qui baisse quand la force monte (une armure peut cacher une petite différence). Dans le navigateur, rien n'a encore changé : personne n'envoie `"next"`. Supprime `src/essai.js`, puis fais un commit.
+
+**Si tu bloques :**
+
+- *L'état affiché est toujours en `"won"` :* la garde refuse encore `"next"`, ou ton `case` se croit au dernier adversaire.
+- *`Cannot read properties of undefined` :* tu as dépassé la fin du tableau. Le refus du dernier doit venir **avant** `createMonster`.
+
+### Étape 4 : Montrer l'aventure
+
+Tu connais le chemin : un geste dans `useCombat`, des valeurs dérivées et du JSX dans `App`.
+
+1. **`useCombat.js`** : écris `nextOpponent()`, qui envoie l'action, et ajoute-la à l'objet renvoyé.
+2. **`App.jsx`, les valeurs.** Une victoire n'est plus toujours la fin. Il te faut deux valeurs dérivées : `isFinished`, vrai après une victoire contre le dernier, et `canGoOn`, vrai après une victoire contre un autre. Calcule-les avec `phase` et `isLastStage(stage)`. `isOver`, lui, ne change pas : il dit que **ce combat** est fini.
+3. **`App.jsx`, l'écran :**
+   - « Adversaire 2 sur 3 », calculé avec `stage` et `opponents.length`. Attention, le joueur compte à partir de 1.
+   - Un titre et une annonce pour une victoire d'étape, d'autres pour la **fin de l'aventure**. Ton ancienne phrase de victoire convient sans doute à la fin.
+   - Un bouton « Adversaire suivant », le dernier de `<div className="actions">`. Il est **toujours là**, avec `aria-disabled={!canGoOn}`. S'il apparaissait puis disparaissait, le joueur au clavier perdrait sa place après chaque victoire.
+   - « Rejouer » n'est mis en avant qu'après une défaite ou à la fin de l'aventure. Avec `isOver`, il brillerait après chaque victoire, et inviterait à tout effacer.
+4. **Tes phrases.** Relis celles du journal. « Se dessèche » va bien à une ronce, moins à un escargot. Choisis des mots qui vont à tous, ou ajoute une colonne au tableau.
+
+**Comment tester :** pour aller vite, mets la vie de chaque adversaire à 5 dans le tableau, puis « Rejouer ».
+
+- Gagne : « Adversaire suivant » s'allume, « Rejouer » non. **Recharge** : la victoire est toujours là.
+- Double-clique sur « Adversaire suivant » : tu avances d'**un** adversaire.
+- Attaque et recharge pendant l'attente du deuxième combat (remets-lui assez de vie) : la riposte arrive une fois, et tu es toujours au deuxième.
+- Bats le dernier : la fin s'affiche, « Adversaire suivant » reste en pointillés. « Rejouer » ramène au premier, avec tout au départ, ta règle comprise.
+
+Remets les vraies vies, clique sur « Rejouer », et fais un commit.
+
+**Si tu bloques :** le bouton ne fait rien, sans aucune erreur ? Vérifie le type `"next"`, lettre par lettre. Après une victoire, la garde refuse un type inconnu **sans rien dire** : l'erreur « Action inconnue » n'arrive que pendant `"fight"`. Vérifie aussi que `nextOpponent` est dans l'objet renvoyé.
+
+### Étape 5 : Mesurer et régler
+
+Ton aventure est-elle jouable ? Ne devine pas : fais jouer l'ordinateur. Ton réducteur n'a besoin ni de React, ni du navigateur. C'est le moment d'en profiter.
+
+1. À la racine de `mon-rpg`, **à côté** de `src`, crée un dossier `simulation`. Copie dedans [`simulation/combats.js`](./simulation/combats.js).
+2. Lis-le. Il joue 10 000 aventures entières, avec deux joueurs : un pressé, qui attaque toujours, et un prudent, qui boit et se protège à temps. Les endroits à adapter sont marqués ✏️ : tes dés, et le geste de ta règle.
+3. Lance-le, à la racine de `mon-rpg` :
+
+   ```bash
+   node simulation/combats.js
+   ```
+
+Il affiche, pour chaque joueur, la part des aventures menées au bout, puis qui l'a battu. Vise **moins de 10 %** pour le pressé, et **entre 60 et 80 %** pour le prudent. Sinon, réfléchir ne sert à rien, ou gagner est impossible.
+
+Ta première mesure sera sans doute terrible. C'est normal : un héros réglé pour **un** combat en affronte trois. Voici les réglages possibles, du plus doux au plus fort :
+
+- la vie que le héros récupère entre deux combats ;
+- la vie des adversaires, dans le tableau (elle peut être plus basse que celle de ton ancien monstre) ;
+- leur force : chaque point compte à **chaque** riposte, et double au coup puissant ;
+- les potions gagnées.
+
+Change **un** nombre à la fois, relance, et note le résultat. Voici un exemple, avec les trois adversaires de l'étape 2, 20 points de vie et une potion après chaque victoire :
+
+| Réglage | Le pressé | Le prudent |
+|---------|-----------|------------|
+| Premier adversaire à 50 points de vie, comme au Chapitre 7 | 0 % | environ 12 % |
+| Premier adversaire à 24 | environ 4 % | environ 75 % |
+
+Enfin, ajoute le geste de ta règle au prudent. Il doit gagner un peu plus souvent. S'il gagne à tous les coups, ta règle est trop forte. S'il gagne moins, elle est trop faible, ou ta stratégie la joue au mauvais moment.
+
+**Comment tester :** relance deux fois le script : les résultats diffèrent d'un point environ, c'est le hasard. Puis joue une aventure entière dans le navigateur, après « Rejouer ». Le dernier adversaire doit te faire peur. Fais un commit, avec tes mesures dans le message.
+
+**Si tu bloques :**
+
+- *`Cannot find module` :* le dossier n'est pas à côté de `src`, ou un import de ton code a oublié `.js`.
+- *`does not provide an export named 'isLastStage'` :* il manque `export`, ou ta fonction a un autre nom.
+- *`Action refusée` :* ta stratégie joue un geste impossible, comme viser deux fois. Ajoute la même condition que dans ton `case`.
+- *Les nombres ne bougent pas quand ta règle joue :* son dé manque dans la fonction `riposte()` du script.
+
+### Étape 6 : Ouvrir une vieille partie
+
+Qui possède une sauvegarde sans `stage` ? Toi, dans ce navigateur. Tes visiteurs aussi, si tu as publié le jeu après la Phase 1. Et la question reviendra à chaque nouveau champ, une fois le jeu en ligne.
+
+**Regarde d'abord, ne change rien.** Pour chaque ligne, prédis, tape la commande dans la console, puis recharge :
+
+| Dans la console | Ce que tu dois voir |
+|-----------------|---------------------|
+| `localStorage.setItem("mon-rpg:combat", localStorage.getItem("vieille:cours"))` | Le combat reprend contre ton **ancien** monstre, avec son ancienne vie. La fusion a ajouté `stage: 0` |
+| `localStorage.setItem("mon-rpg:combat", localStorage.getItem("vieille:victoire"))` | La victoire, et « Adversaire suivant » marche |
+| `localStorage.setItem("mon-rpg:combat", '{"stage":99}')` | « Adversaire 100 ». Attaque et attends la riposte : **page vide**. Recharge, attends encore : toujours vide |
+
+Les deux premières survivent, grâce à la fusion `{ ...start, ...saved }`. La première est un peu fausse : elle mélange un monstre d'hier et un tableau d'aujourd'hui. La troisième est grave. Le tableau n'a pas de rang 99, et la partie cassée est **sauvegardée** : recharger ne répare rien. Personne ne tapera cette ligne, mais le jour où tu retireras un adversaire du tableau, les joueurs arrivés jusqu'à lui seront dans ce cas.
+
+**Ensuite, décide**, dans `loadCombat`. La question à poser est : `opponents[...] === undefined`, « ce rang existe-t-il ? » Si la réponse est non, renvoie `start`. Reste à choisir où la poser :
+
+- **Avant la fusion**, sur `saved.stage` : une vieille partie n'a pas d'étape, donc elle est refusée, comme l'étape 99. Le joueur recommence une aventure propre, mais perd son combat.
+- **Après la fusion**, sur l'objet fusionné : une vieille partie vaut l'étape 0, donc elle continue. Seule l'étape 99 est refusée. Le joueur garde son combat, avec un monstre d'hier.
+
+Les deux se défendent. Écris ton choix et sa raison dans un commentaire.
+
+**Comment tester :** refais les trois lignes du tableau. La troisième donne un jeu neuf. Les deux autres font ce que **tu** as décidé. Refais aussi les trois sabotages de l'[étape 5 de la Phase 1](#étape-5--sauvegarder-et-relire-la-partie). Si tu as choisi « avant », `{"turn":7}` donne maintenant un jeu neuf : il n'a pas d'étape. Enfin, avance au deuxième adversaire et recharge : tu y es toujours. Supprime les deux tiroirs `vieille:`, puis fais un commit.
+
+**Si tu bloques :** *tout recommence à chaque rechargement ?* Ton test refuse aussi les bonnes parties. Affiche `saved` avec `console.log`, et lis son `stage`. *`opponents is not defined` ?* `useCombat.js` doit l'importer aussi.
+
+> 📌 Plus tard, tu changeras peut-être l'**ordre** des adversaires. Le rang existe toujours, mais désigne quelqu'un d'autre, et aucun test ne le voit. Dans ce cas, change de clé, comme en Phase 1.
+
+### Étape 7 : Écrire un hook à toi
+
+Jusqu'ici, tous tes hooks étaient prévus par le cours. Celui-ci vient de toi. Il est **obligatoire**, et il doit servir à quelque chose que le joueur **voit**.
+
+**Ses règles :**
+
+1. Il a son fichier, `src/use....js`, et il appelle au moins un hook. Tu n'utilises que les hooks que tu connais déjà, et ceux que tu as écrits.
+2. Ce n'est pas un hook déjà écrit dans ce cours, et il ne contient aucune règle du combat.
+3. Ses dépendances sont exactes, son nettoyage est là s'il branche quelque chose, et `npm run lint` ne signale rien.
+
+Pars d'une de ces idées, ou de la tienne :
+
+| Idée | Ce que le joueur voit | Ce que le hook reçoit et renvoie |
+|------|-----------------------|----------------------------------|
+| **Raccourcis clavier** | A attaque, D défend, et les touches sont écrites à l'écran | Reçoit un objet : une touche, un geste. Ne renvoie rien |
+| **L'onglet qui appelle** | Il regarde un autre onglet, et c'est à lui de jouer : le titre de l'onglet le dit | Ne reçoit rien. Renvoie vrai si l'onglet est caché |
+| **Meilleur score** | « Record : 17 », la vie qui restait à la fin de sa meilleure aventure | Reçoit le score. Renvoie le record, et un geste pour le garder |
+| **Ton idée** | À toi | Cherche ce qui change, et ce qui manque à `App` |
+
+#### Les pièges des raccourcis
+
+Appelle-le dans `App` : `useShortcuts({ a: attack, d: defend })`. L'écouteur `keydown` se branche sur `window`, comme au [Chapitre 6](../06-effets/README.md), et `event.key` donne la touche. La première version marche tout de suite, et cache quatre surprises. **Provoque chacune avant de la corriger :**
+
+- **La touche maintenue.** Rythme « Rapide », garde A enfoncée : le combat se joue tout seul. Le clavier répète la touche, et `event.repeat` vaut alors `true`.
+- **Le menu du rythme.** Clique dessus, referme-le, puis tape D : ton héros se défend. Et L, dans ce menu, choisit « Lent ». Une même touche ferait deux choses. `event.target.tagName` donne le nom de la balise qui a reçu la touche, en majuscules : ici, `"SELECT"`.
+- **Les raccourcis du navigateur.** Ctrl+D (Cmd+D sur Mac) ajoute un favori **et** défend. `event.ctrlKey` et `event.metaKey` disent si ces touches sont enfoncées.
+- **La majuscule.** Avec Verr. Maj, `event.key` vaut `"A"`, et plus rien ne marche. `toLowerCase()` met un texte en minuscules.
+
+Et une touche tapée **pendant l'attente** ? Essaie : rien ne se passe. Tu n'as rien à écrire, la garde du réducteur s'en charge. Laisse aussi Espace et Entrée aux boutons.
+
+Dernier point : l'objet `{ a: attack, ... }` est neuf à chaque rendu. L'effet se relance donc à chaque rendu, et rebranche l'écouteur. C'est juste, et sans danger. Ne vide pas le tableau de dépendances pour l'éviter.
+
+#### Les pièges de l'onglet
+
+**`document.hidden`** vaut `true` quand l'onglet est caché. L'événement `"visibilitychange"`, écouté sur `document`, prévient quand cela change. Tu as déjà vu un hook de cette forme, avec la connexion, en Phase 3.
+
+- **Le titre n'est pas le hook.** Depuis React 19, une balise `<title>` écrite dans ton JSX change le titre de l'onglet. Pour un titre qui suit seulement la partie, une ligne suffit, sans hook. Ce qui mérite le tien, c'est de **savoir si le joueur est parti**.
+- **Un seul texte dans `<title>`.** Prépare-le avec une condition, dans une seule paire d'accolades.
+- **Quand appeler ?** Pendant l'attente, ce n'est pas encore à lui. Et quand il revient, le titre normal doit revenir aussi.
+- Un navigateur ralentit les minuteurs d'un onglet caché. La riposte peut donc tarder un peu.
+
+#### Les pièges du record
+
+Le score n'existe qu'à la fin de l'aventure : donne 0 au hook tant que `isFinished` est faux. Le record a sa propre clé, par exemple `mon-rpg:record`. Ne le range pas dans l'état du combat : « Rejouer » l'effacerait.
+
+- **Le record qui s'oublie.** Tu écriras sans doute `Math.max(ancien, score)`, sauvegardé avec `useSave`. Gagne : le record s'affiche. Clique sur « Rejouer » : il retombe à l'ancienne valeur, **dans le registre aussi**. Le score est revenu à 0, et le calcul avec lui.
+- **L'effet de trop.** Un `setState` directement dans un effet marche, mais le linter le signale (`set-state-in-effect`). Son conseil est bon : change l'état dans le **geste** qui cause le changement. Ton hook peut renvoyer une fonction qui garde le record, à appeler avec « Rejouer ».
+- **Compter les victoires, à la place ?** Une victoire est sauvegardée. Recharge l'écran de fin trois fois : un effet la compterait à chaque fois.
+
+#### Justifie-le par écrit
+
+Réponds en six à dix lignes. Tu les mettras dans le README de ton dépôt, à l'étape 8.
+
+1. Que voit le joueur, grâce à lui ?
+2. **Pourquoi pas une simple fonction ?** Quels hooks appelle-t-il, et que ne ferait plus la fonction sans eux ?
+3. **Pourquoi pas un composant ?** Que faudrait-il dessiner ? Qui a besoin de ce que ton hook fait ou renvoie ?
+4. Est-ce qu'il se répète, ou est-ce qu'il encombrait `App` ? Sois franc : un seul usage est permis, s'il cache un effet délicat.
+5. Quel piège as-tu provoqué, puis corrigé ?
+
+Si tu ne trouves rien à répondre à la question 2 ou 3, ce n'est pas un échec : ton code n'a pas besoin d'un hook. Garde-le sans hook, et choisis une autre idée pour cette étape. La [section 6](./README.md#6-quand-ne-pas-écrire-de-hook) t'aide à trancher.
+
+**Comment tester :** provoque chaque piège de ton idée, et constate qu'il ne se produit plus. Joue ensuite une aventure entière avec ton hook, et recharge au milieu. La console est vide, et `npm run lint` ne signale rien. Fais un commit.
+
+**Si tu bloques :** écris d'abord la logique dans `App.jsx`, sans hook. Quand elle marche, extrais-la, comme à l'étape 8 de la Phase 1. Au bout de 25 minutes, prends l'onglet qui appelle : c'est le plus court.
+
+### Étape 8 : Mettre à jour le README et publier
+
+C'est ton premier envoi depuis la Phase 1. Tous tes commits partiront ensemble.
+
+1. **Le README de ton dépôt** raconte encore l'ancien jeu. Ajoute, avec tes mots : l'aventure et ses adversaires, la partie qui survit au rechargement, ce que le héros garde entre deux combats **et pourquoi** (cite une mesure de ta simulation, et la commande pour la relancer), puis ta justification de l'étape 7.
+2. **Vérifie la version construite** :
+
+   ```bash
+   npm run lint
+   npm run build
+   npm run preview
+   ```
+
+   Ouvre l'adresse affichée et gagne un combat. La partie y est neuve : l'adresse est différente, donc le registre aussi. Arrête avec Ctrl+C.
+3. **Envoie**, avec les trois commandes du [Chapitre 7](../07-combat/quete-7.md#étape-6--publier-le-jeu) :
+
+   ```bash
+   git add .
+   git commit -m "Une aventure complète et un hook à moi"
+   git push
+   ```
+
+**Tu n'as pas encore de dépôt en ligne ?** Suis les étapes 3 à 7 de la [Phase 4 de la Quête 7](../07-combat/quete-7.md#étape-3--préparer-le-jeu), puis reviens ici.
+
+**Comment tester :** attends la coche verte dans l'onglet **Actions**, puis ouvre ton adresse publique, console ouverte. Bats le premier adversaire, recharge, passe au suivant. Essaie ton hook. Puis fais-le sur ton téléphone, en navigation privée, comme un inconnu.
+
+**Si tu bloques :** tout est dans [« Ça ne marche pas ? »](../07-combat/quete-7.md#ça-ne-marche-pas-), au Chapitre 7. L'ancienne version s'affiche encore ? Attends dix minutes, puis recharge.
+
+### Étape 9 : Et maintenant, le vrai travail
+
+Réponds par écrit :
+
+1. **La garde et le `case`.** `"next"` est refusé à deux endroits : lesquels, et pourquoi pas un seul ? Que se passerait-il, sur un double clic, si la garde acceptait `"next"` dans toutes les phases ?
+2. **Ce qu'on sauvegarde.** La force de l'adversaire n'est pas dans l'état, mais sa vie y est. Pourquoi cette différence ? Tu publies demain un tableau plus facile : qu'est-ce qui change pour un joueur arrêté au milieu du deuxième combat, et qu'est-ce qui ne change pas ?
+3. **Ton hook, deux fois.** Appelle-le deux fois dans `App`, et joue. Que vois-tu ? Combien y a-t-il d'effets, d'états ou d'écouteurs ? Si rien ne se voit, qui te protège, et est-ce une bonne nouvelle ?
+4. **La suite.** Imagine trois écrans. Au **combat**, vaincre rapporte de l'or. À la **taverne**, l'or soigne le héros. Au tableau des **quêtes**, « Vaincre le deuxième adversaire » se coche tout seul. Aujourd'hui, le héros vit dans `useCombat`. Que se passe-t-il si chaque écran appelle `useCombat()` ? Quels champs appartiennent à un combat, et lesquels au héros, d'un écran à l'autre ? Que devrait alors effacer « Rejouer » ? Dessine les composants, et place chaque état : dans un écran, dans leur parent, ou dans un contexte.
+
+**La question 4 prépare le Chapitre 9.** Le combat, la taverne, les quêtes et les récompenses y deviendront un seul jeu. Garde ton dessin.
+
+### Bonus (optionnel)
+
+- **Un troisième joueur.** Dans `combats.js`, écris une stratégie qui te ressemble, et mesure-la. Bat-elle le prudent ? Combien de potions lui reste-t-il à la fin ?
+- **Un adversaire à part.** Donne-lui une colonne à lui dans le tableau, par exemple `thorns: 2`, les dégâts que ton héros reçoit quand il le frappe. Attention : ton héros peut maintenant tomber pendant **son** tour. Que devient `phase` ? Mesure à nouveau.
+- **Deux pages à la fois.** Ouvre ton jeu dans deux onglets et joue un coup dans chacun. Recharge le premier. Quel combat revient ? Explique-le avec la section 7 du chapitre, sans le réparer.
+
+---
+
+## Validation finale
+
+Tu as fini la Quête 8 quand :
+
+- ✅ Phase 1 : le tour se joue en deux temps, ta règle suit, la partie survit au rechargement, même pendant une attente, et la logique vit dans `save.js`, `useMonsterTurn.js` et `useCombat.js`
+- ✅ Phase 2 : les 8 hooks fautifs prédits, expliqués et corrigés, les 6 questions répondues par écrit
+- ✅ Phase 3 : les grilles remplies et justifiées
+- ✅ Phase 4 :
+  - au moins trois adversaires à toi se suivent, la fin de l'aventure se voit, et « Rejouer » ramène au premier
+  - une partie sans étape, ou avec une étape inconnue, ne casse pas la page
+  - tu as mesuré ton équilibre : le pressé va rarement au bout, le prudent assez souvent
+  - ton hook sert à quelque chose de visible, et sa justification est dans le README de ton dépôt
+  - la console est vide, `npm run lint` ne signale rien, la nouvelle version est en ligne, et les 4 questions de relecture sont répondues
+
+**Bravo, aventurier : ton héros a maintenant des techniques à lui, et une aventure entière pour s'en servir.** Passe le [test rapide](./test-rapide.md), puis garde ce projet au chaud. Au Chapitre 9 *(à venir)*, il deviendra un jeu complet.
