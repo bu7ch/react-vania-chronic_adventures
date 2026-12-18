@@ -37,6 +37,7 @@ function playSafe(state) {
   // ✏️ Le geste de ta règle, ici. Ne le joue que quand le réducteur l'accepte. Par exemple :
   // if (state.poison === 0) return { type: "poison" };
   // if (state.bombs > 0) return { type: "bomb", bombRoll: rollDice(14, 20) };
+  // if (!state.focused && state.monster.health > 10) return { type: "focus" };
   return { type: "attack", heroRoll: rollHero() };
 }
 

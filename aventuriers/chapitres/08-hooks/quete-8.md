@@ -1207,18 +1207,18 @@ Ton jeu a un combat. Il lui faut une **aventure** : plusieurs adversaires, de pl
 | Étape | Ce que tu fais | Durée |
 |-------|----------------|-------|
 | 1 | Mettre de côté deux vieilles parties | 5 min |
-| 2 | Ranger les adversaires dans un tableau | 10-15 min |
-| 3 | Passer au suivant | 20-25 min |
+| 2 | Ranger les adversaires dans un tableau | 10 min |
+| 3 | Passer au suivant | 20 min |
 | 4 | Montrer l'aventure | 15 min |
-| 5 | Mesurer et régler | 20 min |
+| 5 | Mesurer et régler | 15-20 min |
 | 6 | Ouvrir une vieille partie | 10 min |
-| 7 | Écrire un hook à toi | 25 min |
+| 7 | Écrire un hook à toi | 30-35 min |
 | 8 | Mettre à jour le README et publier | 10 min |
 | 9 | Répondre aux questions de relecture | 5-10 min |
 
-Tu travailles dans `mon-rpg`. Comme en Phase 1, le jeu marche à la fin de chaque étape, et chaque étape finit par un commit. N'envoie rien avant l'étape 8.
+Tu travailles dans `mon-rpg`. Comme en Phase 1, le jeu marche à la fin de chaque étape. Les étapes 2 à 8 finissent chacune par un commit. La première ne change aucun fichier : il n'y a rien à enregistrer. N'envoie rien avant l'étape 8.
 
-> 🧭 **Tu es parti de `combat-reducteur` ?** Choisis d'abord ton univers et ta règle (Phase 4 de la [Quête 7](../07-combat/quete-7.md#étape-1--ton-univers), étapes 1 et 2), avec les trois questions de l'[étape 3 d'ici](#étape-3--adapter-ta-règle). Garde la mise en ligne pour l'étape 8. Compte une heure de plus.
+> 🧭 **Tu es parti de `combat-reducteur` ?** Choisis d'abord ton univers et ta règle (Phase 4 de la [Quête 7](../07-combat/quete-7.md#étape-1--ton-univers), étapes 1 et 2), avec les trois questions de l'[étape 3 d'ici](#étape-3--adapter-ta-règle). Relis aussi la fin de l'encadré 🧭 qui ouvre la Phase 1 : le geste de ta règle n'envoie que **son** action, car `useMonsterTurn` envoie déjà la riposte, et tu sautes la comparaison avant / après. Garde la mise en ligne pour l'étape 8. Compte une heure de plus.
 
 ### Étape 1 : Mettre de côté deux vieilles parties
 
@@ -1271,7 +1271,7 @@ Dans `combatReducer.js` :
 
 **Pourquoi lire la force dans le tableau, et pas dans `state.monster` ?** Parce que `state` est sauvegardé. Une force rangée là resterait celle du jour de la sauvegarde, même après tes réglages. L'état retient **où on en est** : l'étape, et la vie qui reste. Le tableau dit **qui** est là.
 
-**Comment tester :** clique sur « Rejouer », puis joue un combat. Rien n'a changé. Écris ensuite `strength: 20` pour le premier, enregistre et attaque : la riposte fait très mal. Remets 0. Enfin, cherche `action.monsterRoll` dans le fichier : il n'en reste qu'un.
+**Comment tester :** clique sur « Rejouer », puis joue un combat. Rien n'a changé. Écris ensuite `strength: 20` pour le premier, enregistre et attaque : la riposte fait très mal. Remets 0. Enfin, cherche `action.monsterRoll` dans le fichier : il n'en reste qu'un. Fais un commit.
 
 **Si tu bloques :**
 
@@ -1321,7 +1321,8 @@ import { opponents } from "./opponents.js";
 const next = { type: "next" };
 
 // Une victoire contre le premier, avec un héros blessé.
-// Ajoute ici les champs de ta règle, ACTIFS : `poison: 2`, `armor: 1`...
+// Ajoute ici les champs de ta règle, avec une valeur DIFFÉRENTE de celle du départ :
+// `poison: 2`, `armor: 1`, `bombs: 0`...
 const won = { ...initialState, phase: "won", guarding: true, hero: { ...initialState.hero, health: 7 } };
 const after = combatReducer(won, next);
 
@@ -1342,6 +1343,8 @@ opponents.forEach((opponent, stage) => {
   console.log(opponent.name, combatReducer(waiting, { type: "riposte", monsterRoll: 5 }).hero.health);
 });
 ```
+
+**Pourquoi une valeur différente ?** Tu as décidé de rendre la bombe à chaque combat, et tu as oublié la ligne. Avec `bombs: 1`, la valeur de départ, tu lirais 1 et tout semblerait juste. Avec `bombs: 0`, tu lis 0 : l'oubli se voit.
 
 **Prédis** l'état affiché, champ par champ, puis lance `node src/essai.js`. Tu dois lire ensuite cinq `true`, et une vie qui baisse quand la force monte (une armure peut cacher une petite différence). Dans le navigateur, rien n'a encore changé : personne n'envoie `"next"`. Supprime `src/essai.js`, puis fais un commit.
 
@@ -1367,7 +1370,7 @@ Tu connais le chemin : un geste dans `useCombat`, des valeurs dérivées et du J
 
 - Gagne : « Adversaire suivant » s'allume, « Rejouer » non. **Recharge** : la victoire est toujours là.
 - Double-clique sur « Adversaire suivant » : tu avances d'**un** adversaire.
-- Attaque et recharge pendant l'attente du deuxième combat (remets-lui assez de vie) : la riposte arrive une fois, et tu es toujours au deuxième.
+- **Avant** de passer au deuxième adversaire, remets-lui sa vraie vie dans le tableau : elle n'est lue qu'à son arrivée. (Trop tard ? « Rejouer », et recommence.) Attaque-le, puis recharge pendant l'attente : la riposte arrive une fois, et tu es toujours au deuxième.
 - Bats le dernier : la fin s'affiche, « Adversaire suivant » reste en pointillés. « Rejouer » ramène au premier, avec tout au départ, ta règle comprise.
 
 Remets les vraies vies, clique sur « Rejouer », et fais un commit.
@@ -1386,23 +1389,34 @@ Ton aventure est-elle jouable ? Ne devine pas : fais jouer l'ordinateur. Ton ré
    node simulation/combats.js
    ```
 
-Il affiche, pour chaque joueur, la part des aventures menées au bout, puis qui l'a battu. Vise **moins de 10 %** pour le pressé, et **entre 60 et 80 %** pour le prudent. Sinon, réfléchir ne sert à rien, ou gagner est impossible.
+Il affiche, pour chaque joueur, la part des aventures menées au bout, puis qui l'a battu.
 
-Ta première mesure sera sans doute terrible. C'est normal : un héros réglé pour **un** combat en affronte trois. Voici les réglages possibles, du plus doux au plus fort :
+**L'objectif, pour le jeu fini, ta règle comprise :** le pressé réussit **moins d'une fois sur dix**, et le prudent **entre 60 et 80 %** du temps. Au-dessous, gagner est presque impossible. Au-dessus, il n'y a plus de suspense.
+
+Vas-y en deux temps.
+
+**1. Sans ta règle.** Lance le script sans lui ajouter ton geste. La première mesure sera sans doute terrible. C'est normal : un héros réglé pour **un** combat en affronte trois. Voici les réglages, du plus doux au plus fort :
 
 - la vie que le héros récupère entre deux combats ;
 - la vie des adversaires, dans le tableau (elle peut être plus basse que celle de ton ancien monstre) ;
 - leur force : chaque point compte à **chaque** riposte, et double au coup puissant ;
 - les potions gagnées.
 
-Change **un** nombre à la fois, relance, et note le résultat. Voici un exemple, avec les trois adversaires de l'étape 2, 20 points de vie et une potion après chaque victoire :
+Change **un** nombre à la fois, relance, et note le résultat. Arrête-toi quand le prudent réussit **environ une fois sur deux** : ta règle doit encore l'aider.
 
-| Réglage | Le pressé | Le prudent |
-|---------|-----------|------------|
-| Premier adversaire à 50 points de vie, comme au Chapitre 7 | 0 % | environ 12 % |
-| Premier adversaire à 24 | environ 4 % | environ 75 % |
+**2. Avec ta règle.** Ajoute son geste au prudent, et relance. S'il dépasse 80 %, affaiblis ta règle (moins de dégâts, un stock plus rare) ou renforce les adversaires, jusqu'à revenir entre 60 et 80 %. S'il réussit moins qu'avant, ta règle est trop faible, ou ta stratégie la joue au mauvais moment : viser un adversaire presque à terre, par exemple, gaspille un tour.
 
-Enfin, ajoute le geste de ta règle au prudent. Il doit gagner un peu plus souvent. S'il gagne à tous les coups, ta règle est trop forte. S'il gagne moins, elle est trop faible, ou ta stratégie la joue au mauvais moment.
+**Ta règle n'a pas de geste** (Armure, Dernier souffle) ? Le script la joue déjà, dès la première mesure. Pour la première, éteins-la : `armor: 0` dans `initialState`, ou un bonus de 0. Pour la seconde, rallume-la.
+
+Voici un exemple, avec la règle « Viser », les trois adversaires de l'étape 2, 20 points de vie et une potion après chaque victoire :
+
+| Vie des trois adversaires | Le pressé | Le prudent, sans la règle | Le prudent, avec la règle |
+|---------------------------|-----------|---------------------------|---------------------------|
+| 50, 28, 32 : le premier comme au Chapitre 7 | 0 % | environ 12 % | environ 38 % |
+| 24, 28, 32 | environ 4 % | environ 75 % | environ 92 % : trop facile |
+| 24, 28, 36 | environ 1 % | environ 50 % | environ 71 % : réglé |
+
+La deuxième ligne semblait parfaite, **sans** la règle. Les règles n'ont pas toutes le même poids : sur cette même deuxième ligne, une bombe rendue à chaque combat fait gagner à tous les coups. Donnée une seule fois pour toute l'aventure, avec les adversaires de la troisième ligne, elle redescend vers 76 %.
 
 **Comment tester :** relance deux fois le script : les résultats diffèrent d'un point environ, c'est le hasard. Puis joue une aventure entière dans le navigateur, après « Rejouer ». Le dernier adversaire doit te faire peur. Fais un commit, avec tes mesures dans le message.
 
@@ -1427,7 +1441,7 @@ Qui possède une sauvegarde sans `stage` ? Toi, dans ce navigateur. Tes visiteur
 
 Les deux premières survivent, grâce à la fusion `{ ...start, ...saved }`. La première est un peu fausse : elle mélange un monstre d'hier et un tableau d'aujourd'hui. La troisième est grave. Le tableau n'a pas de rang 99, et la partie cassée est **sauvegardée** : recharger ne répare rien. Personne ne tapera cette ligne, mais le jour où tu retireras un adversaire du tableau, les joueurs arrivés jusqu'à lui seront dans ce cas.
 
-**Ensuite, décide**, dans `loadCombat`. La question à poser est : `opponents[...] === undefined`, « ce rang existe-t-il ? » Si la réponse est non, renvoie `start`. Reste à choisir où la poser :
+**Ensuite, décide**, dans `loadCombat`. La question à poser est : `opponents[...] === undefined`, « ce rang existe-t-il ? » Si la réponse est non, renvoie `start`. **D'abord l'objet, ensuite l'étape** : garde en premier ton test qui refuse `null` et les tableaux, car `null` n'a pas de `stage`. Reste à choisir où la poser :
 
 - **Avant la fusion**, sur `saved.stage` : une vieille partie n'a pas d'étape, donc elle est refusée, comme l'étape 99. Le joueur recommence une aventure propre, mais perd son combat.
 - **Après la fusion**, sur l'objet fusionné : une vieille partie vaut l'étape 0, donc elle continue. Seule l'étape 99 est refusée. Le joueur garde son combat, avec un monstre d'hier.
@@ -1436,7 +1450,7 @@ Les deux se défendent. Écris ton choix et sa raison dans un commentaire.
 
 **Comment tester :** refais les trois lignes du tableau. La troisième donne un jeu neuf. Les deux autres font ce que **tu** as décidé. Refais aussi les trois sabotages de l'[étape 5 de la Phase 1](#étape-5--sauvegarder-et-relire-la-partie). Si tu as choisi « avant », `{"turn":7}` donne maintenant un jeu neuf : il n'a pas d'étape. Enfin, avance au deuxième adversaire et recharge : tu y es toujours. Supprime les deux tiroirs `vieille:`, puis fais un commit.
 
-**Si tu bloques :** *tout recommence à chaque rechargement ?* Ton test refuse aussi les bonnes parties. Affiche `saved` avec `console.log`, et lis son `stage`. *`opponents is not defined` ?* `useCombat.js` doit l'importer aussi.
+**Si tu bloques :** *tout recommence à chaque rechargement ?* Ton test refuse aussi les bonnes parties. Affiche `saved` avec `console.log`, et lis son `stage`. *`opponents is not defined` ?* `useCombat.js` doit l'importer aussi. *`Cannot read properties of null (reading 'stage')`, et une page vide ?* Tu cherches l'étape avant d'avoir vérifié que c'est un objet.
 
 > 📌 Plus tard, tu changeras peut-être l'**ordre** des adversaires. Le rang existe toujours, mais désigne quelqu'un d'autre, et aucun test ne le voit. Dans ce cas, change de clé, comme en Phase 1.
 
@@ -1483,7 +1497,7 @@ Dernier point : l'objet `{ a: attack, ... }` est neuf à chaque rendu. L'effet s
 
 #### Les pièges du record
 
-Le score n'existe qu'à la fin de l'aventure : donne 0 au hook tant que `isFinished` est faux. Le record a sa propre clé, par exemple `mon-rpg:record`. Ne le range pas dans l'état du combat : « Rejouer » l'effacerait.
+Ce hook cache à `App` tout ce qu'elle n'a pas à savoir : où le record est rangé, comment on le relit, et quand il change. Le score n'existe qu'à la fin de l'aventure : donne 0 au hook tant que `isFinished` est faux. Le record a sa propre clé, par exemple `mon-rpg:record`. Ne le range pas dans l'état du combat : « Rejouer » l'effacerait.
 
 - **Le record qui s'oublie.** Tu écriras sans doute `Math.max(ancien, score)`, sauvegardé avec `useSave`. Gagne : le record s'affiche. Clique sur « Rejouer » : il retombe à l'ancienne valeur, **dans le registre aussi**. Le score est revenu à 0, et le calcul avec lui.
 - **L'effet de trop.** Un `setState` directement dans un effet marche, mais le linter le signale (`set-state-in-effect`). Son conseil est bon : change l'état dans le **geste** qui cause le changement. Ton hook peut renvoyer une fonction qui garde le record, à appeler avec « Rejouer ».
@@ -1503,7 +1517,7 @@ Si tu ne trouves rien à répondre à la question 2 ou 3, ce n'est pas un échec
 
 **Comment tester :** provoque chaque piège de ton idée, et constate qu'il ne se produit plus. Joue ensuite une aventure entière avec ton hook, et recharge au milieu. La console est vide, et `npm run lint` ne signale rien. Fais un commit.
 
-**Si tu bloques :** écris d'abord la logique dans `App.jsx`, sans hook. Quand elle marche, extrais-la, comme à l'étape 8 de la Phase 1. Au bout de 25 minutes, prends l'onglet qui appelle : c'est le plus court.
+**Si tu bloques :** écris d'abord la logique dans `App.jsx`, sans hook. Quand elle marche, extrais-la, comme à l'étape 8 de la Phase 1. Au bout de 20 minutes, prends l'onglet qui appelle : c'est le plus court.
 
 ### Étape 8 : Mettre à jour le README et publier
 
@@ -1527,7 +1541,12 @@ C'est ton premier envoi depuis la Phase 1. Tous tes commits partiront ensemble.
    git push
    ```
 
-**Tu n'as pas encore de dépôt en ligne ?** Suis les étapes 3 à 7 de la [Phase 4 de la Quête 7](../07-combat/quete-7.md#étape-3--préparer-le-jeu), puis reviens ici.
+**Tu n'as pas encore de dépôt sur GitHub ?** À la place du point 3, suis la Phase 4 de la Quête 7, avec ces différences :
+
+1. Fais l'[étape 3](../07-combat/quete-7.md#étape-3--préparer-le-jeu), puis le point 5 de l'[étape 4](../07-combat/quete-7.md#étape-4--git-et-github), qui prépare la connexion.
+2. Crée le dépôt vide, au début de l'[étape 5](../07-combat/quete-7.md#étape-5--le-premier-envoi). Ensuite, `git status` répond `On branch main` (`Sur la branche main`), et la Quête 7 te dit alors de t'arrêter et de déplacer le dossier. **Pas ici : cette réponse est attendue.** Tu as créé ton dépôt Git en Phase 1. Pour en être sûr, tape `git log --oneline` : la liste montre **tes** commits. Si ce sont ceux du cours, là, arrête-toi et déplace `mon-rpg`.
+3. **Saute `git init -b main`**, et reprends à `git add .`. Suis la fin de l'étape 5 : `git commit`, `git remote add origin`, puis `git push -u origin main`. Le commit répond `nothing to commit` (`rien à valider`) ? Continue, tout était déjà enregistré. Tous tes commits partent ensemble.
+4. Finis par l'[étape 6](../07-combat/quete-7.md#étape-6--publier-le-jeu), qui publie le jeu, et par l'[étape 7](../07-combat/quete-7.md#étape-7--le-readme-de-ton-dépôt) : ton README est encore celui de Vite. Puis reviens ici.
 
 **Comment tester :** attends la coche verte dans l'onglet **Actions**, puis ouvre ton adresse publique, console ouverte. Bats le premier adversaire, recharge, passe au suivant. Essaie ton hook. Puis fais-le sur ton téléphone, en navigation privée, comme un inconnu.
 
