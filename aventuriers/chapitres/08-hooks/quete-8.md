@@ -40,7 +40,7 @@ Tu ne pars pas d'un projet vide. Tu modifies un jeu **vivant**, avec tes personn
 | 9 | Extraire `useMonsterTurn` | 10 min |
 | 10 | Assembler `useCombat` | 15 min |
 
-> 🧭 **Tu n'as pas fini le Chapitre 7 ?** Crée `mon-rpg` comme à l'[étape 1 de la Quête 7](../07-combat/quete-7.md#étape-1--créer-mon-rpg), mais copie dans `src/` les six fichiers de [`combat-reducteur/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-reducteur), avec le même `index.css`. Tape ensuite `git init -b main` à la racine de `mon-rpg` (installe Git et présente-toi à lui avec l'[étape 4](../07-combat/quete-7.md#étape-4--git-et-github), points 1 à 4). Tu n'as pas encore de règle à toi : à la place de l'étape 3, supprime `src/avant.js` et `src/essai.js`, puis fais un commit. Tu choisiras ta règle et tu mettras le jeu en ligne plus tard, avec la Phase 4 de la Quête 7. Ses conseils de code datent du tour d'un seul bloc : pour écrire ta règle, suis plutôt l'**étape 3 d'ici**. Son `case` finit par `waitForMonster`, pas par la riposte.
+> 🧭 **Tu n'as pas fini le Chapitre 7 ?** Crée `mon-rpg` comme à l'[étape 1 de la Quête 7](../07-combat/quete-7.md#étape-1--créer-mon-rpg), mais copie dans `src/` les six fichiers de [`combat-reducteur/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-reducteur), avec le même `index.css`. Tape ensuite `git init -b main` à la racine de `mon-rpg` (installe Git et présente-toi à lui avec l'[étape 4](../07-combat/quete-7.md#étape-4--git-et-github), points 1 à 4). Tu n'as pas encore de règle à toi : à la place de l'étape 3, supprime `src/avant.js` et `src/essai.js`, puis fais un commit. Tu choisiras ta règle et tu mettras le jeu en ligne plus tard, avec la Phase 4 de la Quête 7. Ses conseils de code datent du tour d'un seul bloc : pour écrire ta règle, suis plutôt l'**étape 3 d'ici**. Son `case` finit par `waitForMonster`, pas par la riposte. Son geste, dans `useCombat.js`, envoie **seulement** son action : `useMonsterTurn` envoie déjà la riposte, et c'est là que va un dé lu par elle. Saute la comparaison avant / après : tu n'as pas d'ancienne version de ta règle.
 
 ### Séance a : les règles
 
@@ -159,7 +159,7 @@ true
 
 Tu avais changé la force de la potion ? Seule la vie de la cinquième ligne diffère alors.
 
-Ta règle a un champ que la riposte lit, comme `poison` ou `armor` ? Ajoute-le à `start`, **actif** cette fois (`poison: 3`), et relance. Des nombres changent, c'est normal. Mais la deuxième ligne doit toujours commencer par `fight | tour 2`. Si elle commence par `riposte`, un de tes `return` a oublié `phase: "fight"`.
+Ta règle a un champ que la riposte lit, comme `poison` ou `armor` ? Ajoute-le à `start`, **actif** cette fois (`poison: 3`), et relance. Des nombres changent, c'est normal. Mais la deuxième ligne doit toujours commencer par `fight | tour 2`. Si elle commence par `riposte`, un de tes `return` a oublié `phase: "fight"`. Regarde aussi la quatrième ligne : elle doit dire `protégé : false`. Sinon, il a oublié `guarding: false`.
 
 **Maintenant, l'écran.** Plus personne n'envoie la riposte : le jeu resterait bloqué après ton premier coup. En attendant le minuteur de l'étape 6, chaque gestionnaire l'envoie lui-même. Dans `App.jsx`, réécris ainsi ceux du cours :
 
@@ -200,7 +200,9 @@ Une même règle peut dire « oui » plusieurs fois.
 dispatch({ type: "riposte", monsterRoll: rollMonster(), dodgeRoll: rollDodge() });
 ```
 
-La riposte est la même pour tous les choix : **tous** les gestionnaires envoient alors ce dé. Le réducteur l'ignore quand l'esquive n'a pas été choisie. Et si l'esquive réussit, ton nouveau `return` remet lui aussi `phase` à `"fight"`, avance le tour, et efface le choix.
+La riposte est la même pour tous les choix : **tous** les gestionnaires envoient alors ce dé. Le réducteur l'ignore quand l'esquive n'a pas été choisie. Si l'esquive réussit, ton nouveau `return` remet lui aussi `phase` à `"fight"` et `guarding` à `false`, et avance le tour.
+
+**Le piège :** le choix s'efface **dans tous les cas**, esquive réussie ou ratée, comme `guarding`. Écris donc `dodging: false` dans ce `return`, **et** dans les deux `return` de ta fonction de riposte. Si tu l'oublies après un échec, le héros esquivera plus tard un coup sans l'avoir demandé.
 
 Voici le mode d'emploi des cinq idées du Chapitre 7. Lis seulement la tienne, ou la plus proche. Les nombres et les noms sont des exemples : **garde les tiens**.
 
@@ -309,7 +311,9 @@ import { combatReducer, initialState } from "./combatReducer.js";
 
 // Un combat décidé d'avance. Ajoute l'action de ta règle où tu veux, avec TOUS les dés du tour,
 // comme au Chapitre 7. Par exemple : { type: "focus", monsterRoll: 7 },
-// ou : { type: "dodge", dodgeRoll: 5, monsterRoll: 7 },
+// ou, une esquive ratée puis une réussie :
+//   { type: "dodge", dodgeRoll: 2, monsterRoll: 7 },
+//   { type: "dodge", dodgeRoll: 5, monsterRoll: 7 },
 const turns = [
   { type: "attack", heroRoll: 8, monsterRoll: 7 },
   { type: "defend", monsterRoll: 9 },
@@ -332,9 +336,13 @@ let now = initialState;
 
 // forEach appelle cette fonction une fois par élément du tableau, dans l'ordre.
 turns.forEach((action) => {
-  old = oldReducer(old, action);
-  now = combatReducer(now, action);
-  now = combatReducer(now, { ...action, type: "riposte" }); // la riposte reçoit les mêmes dés
+  // La riposte lit un dé de ta règle ? Ajoute-le ici, avec une valeur qui la fait réussir :
+  // const played = { dodgeRoll: 5, ...action };
+  const played = { ...action };
+
+  old = oldReducer(old, played);
+  now = combatReducer(now, played);
+  now = combatReducer(now, { ...played, type: "riposte" }); // la riposte reçoit les mêmes dés
   console.log(view(old) === view(now) ? "pareil" : "DIFFÉRENT", "|", action.type, "|", view(now));
 });
 
@@ -343,7 +351,7 @@ now.log.forEach((entry) => console.log(entry.text));
 
 Lance `node src/compare.js`.
 
-**Comment tester :** chaque ligne commence par `pareil`, et le journal, dessous, raconte le combat en deux temps. Vérifie que **ta règle y a vraiment joué** : sinon, change la liste. Essaie aussi une liste où elle donne la victoire, si elle le peut. Enfin, joue un combat dans le navigateur avec ta règle.
+**Comment tester :** chaque ligne commence par `pareil`, et le journal, dessous, raconte le combat en deux temps. Vérifie que **ta règle y a vraiment joué** : sinon, change la liste. Si la riposte lit un dé de ta règle, donne ce dé à **tous** les tours, dans `played` : en vrai, il est lancé à chaque riposte. Mets aussi un échec dans la liste, suivi d'une attaque. Un choix mal effacé donne alors `DIFFÉRENT`. Essaie aussi une liste où elle donne la victoire, si elle le peut. Enfin, joue un combat dans le navigateur avec ta règle.
 
 Une ligne dit `DIFFÉRENT` ? Ne regarde que **la première** : les suivantes en découlent souvent. Puis demande-toi si cet écart est **voulu**. C'est possible quand ta règle a changé de moment. Deux exemples, avec le poison du mode d'emploi :
 
@@ -784,7 +792,7 @@ export default function Bug5() {
 }
 ```
 
-*(Prends l'arc : le lieu ne bouge pas, tout semble juste. Recharge. Où es-tu ? Ouvre le registre et compte les tiroirs. Supprime la clé `bug-08:choix`, recharge, entre dans la grotte, recharge encore : quelle est ton arme ? Supprime encore l'ancienne clé avant de vérifier ta correction : si tu la gardes pour l'un des deux, il relirait la valeur de l'autre.)*
+*(Prends l'arc : le lieu ne bouge pas, tout semble juste. Recharge. Où es-tu ? Ouvre le registre et compte les tiroirs. Supprime la clé `bug-08:choix`, recharge, entre dans la grotte, recharge encore : quelle est ton arme ? Après ta correction, supprime **toutes** les clés en `bug-08:`, puis recharge, et vérifie seulement ensuite : la page restée ouverte a déjà écrit la mauvaise valeur sous tes nouvelles clés.)*
 
 ### Bug 6
 
