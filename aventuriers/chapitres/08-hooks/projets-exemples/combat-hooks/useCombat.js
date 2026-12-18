@@ -7,10 +7,11 @@ import { useMonsterTurn } from "./useMonsterTurn.js";
 // 🎲 La force du héros : change ces nombres pour régler la difficulté.
 const rollHero = () => rollDice(6, 10);
 
-// 💾 Deux tiroirs du registre. Le préfixe « mon-rpg: » évite de lire la sauvegarde d'un autre jeu :
-// tous les sites publiés sous la même adresse partagent le même registre.
-const COMBAT_KEY = "mon-rpg:combat";
-const SPEED_KEY = "mon-rpg:rythme";
+// 💾 Deux tiroirs du registre. Toutes les pages d'une même adresse (localhost:5173, ou ton-pseudo.github.io)
+// partagent le même registre. Le préfixe « demo-08: » sépare les tiroirs de cette démo de ceux des autres :
+// sans lui, deux jeux avec un tiroir « combat » écraseraient leurs parties. Chaque jeu doit avoir le sien.
+const COMBAT_KEY = "demo-08:combat";
+const SPEED_KEY = "demo-08:rythme";
 
 // ⏱️ Le temps que prend le monstre avant de frapper, en millisecondes (1000 = une seconde).
 const DELAYS = { fast: 300, normal: 1000, slow: 2000 };

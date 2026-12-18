@@ -1,7 +1,8 @@
 // 📜 TOUTES les règles du combat sont ici, et aucune ligne de React.
 
 // L'état de départ. « Rejouer » y revient.
-// Change un nom ici : les cartes, les annonces et le journal suivent.
+// Change un nom ici, puis clique sur « Rejouer » : les cartes, les annonces et le journal suivent.
+// Sans « Rejouer », la partie sauvegardée revient avec l'ancien nom.
 export const initialState = {
   phase: "fight", // "fight" (à toi de jouer) | "riposte" (le monstre va frapper) | "won" | "lost"
   turn: 1,

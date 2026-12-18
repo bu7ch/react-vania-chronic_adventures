@@ -9,10 +9,11 @@ import "./App.css";
 const rollHero = () => rollDice(6, 10);
 const rollMonster = () => rollDice(5, 9);
 
-// 💾 Deux tiroirs du registre. Le préfixe « mon-rpg: » évite de lire la sauvegarde d'un autre jeu :
-// tous les sites publiés sous la même adresse partagent le même registre.
-const COMBAT_KEY = "mon-rpg:combat";
-const SPEED_KEY = "mon-rpg:rythme";
+// 💾 Deux tiroirs du registre. Toutes les pages d'une même adresse (localhost:5173, ou ton-pseudo.github.io)
+// partagent le même registre. Le préfixe « demo-08: » sépare les tiroirs de cette démo de ceux des autres :
+// sans lui, deux jeux avec un tiroir « combat » écraseraient leurs parties. Chaque jeu doit avoir le sien.
+const COMBAT_KEY = "demo-08:combat";
+const SPEED_KEY = "demo-08:rythme";
 
 // ⏱️ Le temps que prend le monstre avant de frapper, en millisecondes (1000 = une seconde).
 const DELAYS = { fast: 300, normal: 1000, slow: 2000 };
@@ -75,6 +76,8 @@ function App() {
     // 🧹 Si la phase ou le délai change, ou si le composant disparaît, clearTimeout annule la riposte
     // prévue. Sans lui, « Rejouer » puis « Attaquer » ferait arriver l'ancienne riposte, trop tôt.
     return () => clearTimeout(timerId);
+    // `dispatch` ne change jamais : ici, on pourrait l'omettre. Dans un hook qui le reçoit
+    // en paramètre, il devient obligatoire : rien n'y dit qu'il est stable.
   }, [phase, delay, dispatch]);
 
   // Ces fonctions ne connaissent aucune règle : elles disent ce que le joueur a fait.
