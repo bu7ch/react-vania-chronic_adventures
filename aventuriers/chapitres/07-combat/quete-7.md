@@ -1,0 +1,858 @@
+# 🗡️ Quête 7 : L'arbitre du combat
+
+## Objectif global
+
+Commencer **ton** jeu. Tu vas créer le projet `mon-rpg` et réunir les règles du combat dans un réducteur. Ensuite, traquer huit réducteurs fautifs, décider quand `useState` suffit, puis donner au jeu ton univers et une règle à toi, et le mettre en ligne.
+
+**Durée estimée :** 5-6 heures
+**Difficulté :** Moyen → Moyen → Moyen → Difficile
+**Prérequis :** avoir lu les sections 1 à 6 du [Chapitre 7](./README.md) et terminé la [Quête 6](../06-effets/quete-6.md).
+
+| Phase | Ce que tu fais | Durée |
+|-------|----------------|-------|
+| 1. Créer | Créer ton projet et passer au réducteur | 75-90 min |
+| 2. Analyser | Corriger huit réducteurs fautifs | 60-75 min |
+| 3. Évaluer | Choisir entre `useState` et `useReducer` | 45-60 min |
+| 4. Défi | Ton univers, ta règle, ton jeu en ligne | 120-135 min |
+
+> 🎯 **Règle d'or :** tape le code toi-même. Fais la Phase 1 **sans ouvrir** `projets-exemples/combat-reducteur/` et sans relire les extraits de la section 5. Tu compareras à la fin. Bloqué plus de 15 minutes ? Relis la section indiquée dans l'étape, puis referme-la et recommence.
+
+---
+
+## Phase 1 : CREATE (Créer) — 75-90 min
+
+Le projet que tu crées maintenant n'est pas un exercice à jeter. C'est **ton jeu**, celui de ton portfolio. Tu le garderas aux Chapitres 8 et 9, où il gagnera une sauvegarde, d'autres monstres et un vrai début d'aventure.
+
+Pour l'instant, garde Odalie et Gratte-Pierre. Tu choisiras tes personnages en Phase 4, quand les règles marcheront.
+
+### Étape 1 : Créer `mon-rpg`
+
+En lisant le chapitre, tu as déjà créé deux projets : le combat de la section 1 et ton projet d'essai. Laisse-les tranquilles. `mon-rpg` est un **troisième** projet, tout neuf. Le combat de la section 1 reste intact : il te servira de modèle pour vérifier que ton jeu se comporte pareil.
+
+1. Dans le terminal, place-toi **en dehors** du dossier du cours, là où tu ranges tes projets. Ton jeu aura son propre dépôt Git en Phase 4 : il ne doit pas vivre dans celui du cours.
+2. Crée le projet :
+
+   ```bash
+   npm create vite@latest mon-rpg -- --template react
+   cd mon-rpg
+   npm install
+   ```
+
+   Si l'outil te propose d'installer et de démarrer tout de suite, réponds non : tu le fais toi-même avec ces commandes.
+3. Remplace `src/index.css` par [celui du Chapitre 2](../02-react-vania/code-demo/index.css).
+4. Copie dans `src/` les cinq fichiers de [`projets-exemples/combat-eparpille/`](./projets-exemples/combat-eparpille/) : `App.jsx`, `App.css`, `CombatLog.jsx`, `FighterCard.jsx` et `dice.js`. Les deux premiers remplacent ceux du gabarit.
+5. Lance `npm run dev` et ouvre l'adresse affichée.
+
+**Comment tester :** la page montre Odalie (40 / 40) et Gratte-Pierre (45 / 45). Joue un combat entier. Dans un second terminal, toujours dans `mon-rpg`, `npm run lint` ne signale rien.
+
+### Étape 2 : Le squelette du réducteur
+
+Crée `src/combatReducer.js`. Aucun import de React dans ce fichier : il n'en aura jamais besoin.
+
+1. Déclare et exporte `initialState`. C'est un seul objet, avec six champs : `phase`, `turn`, `hero`, `monster`, `potions` et `log`.
+   - `hero` et `monster` sont eux-mêmes des objets, avec `emoji`, `name`, `health` et `maxHealth`.
+   - Les valeurs sont celles d'`App.jsx` : 40 points de vie pour Odalie, 45 pour Gratte-Pierre, deux potions, et la première ligne du journal. Les émojis, eux, sont écrits dans le JSX, sur les deux `FighterCard`.
+2. Déclare et exporte la fonction `combatReducer(state, action)`. Écris un `switch` sur `action.type`, avec seulement deux branches :
+   - `"restart"` renvoie `initialState` ;
+   - `default` lance l'erreur `"Action inconnue : "`, suivie du type reçu.
+
+Ces trois noms (`combatReducer`, `initialState`, et `isHeavyTurn` à l'étape suivante) serviront dans tout le cours. Écris-les exactement ainsi.
+
+**Comment tester, sans React :** comme dans la section 2, on appelle le réducteur avec **Node**, dans le terminal. Crée ce fichier :
+
+```js
+// src/essai.js
+import { combatReducer, initialState } from "./combatReducer.js";
+
+const later = { ...initialState, turn: 5, potions: 0 };
+
+console.log(combatReducer(later, { type: "restart" }) === initialState);
+console.log(combatReducer(later, { type: "atack" }));
+```
+
+À la racine de `mon-rpg`, tape :
+
+```bash
+node src/essai.js
+```
+
+La première ligne est `true`. Ensuite, Node affiche un bloc d'erreur, avec au milieu `Error: Action inconnue : atack`. C'est ce qu'on voulait : la faute de frappe est dénoncée.
+
+Si tu lis plutôt `Cannot find module`, vérifie que tu es bien dans `mon-rpg`, et que l'import se termine par `.js`. Node, lui, exige l'extension.
+
+### Étape 3 : L'attaque et la riposte
+
+Relis d'abord `handleAttack` dans `App.jsx` : toutes les règles y sont. À toi de les déplacer dans `combatReducer.js`.
+
+1. Écris et exporte `isHeavyTurn(turn)` : elle renvoie `true` un tour sur trois. C'est désormais le **seul** endroit où `% 3` apparaît.
+2. Écris le `case "attack"`, avec des accolades autour de son contenu, pour qu'il ait ses propres `const` (section 4). L'action apporte les deux dés, `heroRoll` et `monsterRoll`. Dans l'ordre :
+   - le monstre perd `heroRoll` points de vie, sans passer sous 0 ;
+   - s'il est à 0 : `phase` devient `"won"`, une ligne s'ajoute au journal, et c'est fini. Pas de riposte, et le tour n'avance pas ;
+   - sinon, il riposte : dégâts doublés si le tour est puissant, et la vie du héros ne passe pas sous 0 ;
+   - si le héros est à 0 : `phase` devient `"lost"`, avec une ligne au journal. Sinon, le tour avance de 1, avec une ligne au journal.
+3. Dans les phrases du journal, remplace `HERO_NAME` par `state.hero.name` et `MONSTER_NAME` par `state.monster.name`.
+4. Chaque `return` renvoie un **nouvel** objet. Pour changer la vie du monstre, il faut copier à deux niveaux : `state`, et `state.monster` à l'intérieur ([Chapitre 4](../04-etat/README.md)).
+
+**Conseil :** la riposte et la fin du combat vont resservir pour la défense et la potion. Écris-les dès maintenant dans une petite fonction à part, au-dessus du réducteur. Elle reçoit l'état, les dégâts et le début de la phrase, et renvoie le nouvel état. Même chose pour « ajouter une ligne au journal ».
+
+**Comment tester :** remplace **tout** le contenu de `src/essai.js` :
+
+```js
+// src/essai.js
+import { combatReducer, initialState } from "./combatReducer.js";
+
+// Affiche un état sur une ligne, pour comparer facilement.
+function show(state) {
+  console.log(
+    `${state.phase} | tour ${state.turn} | héros ${state.hero.health}`,
+    `| monstre ${state.monster.health} | potions ${state.potions} | journal ${state.log.length}`,
+  );
+}
+
+const attack = { type: "attack", heroRoll: 8, monsterRoll: 7 };
+const weakMonster = { ...initialState.monster, health: 5 };
+const weakHero = { ...initialState.hero, health: 4 };
+
+show(combatReducer(initialState, attack)); // une attaque ordinaire
+show(combatReducer({ ...initialState, turn: 3 }, attack)); // un coup puissant
+show(combatReducer({ ...initialState, monster: weakMonster }, attack)); // la victoire
+show(combatReducer({ ...initialState, hero: weakHero }, attack)); // la défaite
+show(initialState); // l'état de départ est-il intact ?
+console.log(combatReducer(initialState, attack).log[1].text);
+```
+
+**Prédis** les cinq états sur une feuille, puis lance `node src/essai.js` :
+
+```
+fight | tour 2 | héros 33 | monstre 37 | potions 2 | journal 2
+fight | tour 4 | héros 26 | monstre 37 | potions 2 | journal 2
+won | tour 1 | héros 40 | monstre 0 | potions 2 | journal 2
+lost | tour 1 | héros 0 | monstre 37 | potions 2 | journal 2
+fight | tour 1 | héros 40 | monstre 45 | potions 2 | journal 1
+Tour 1 : Odalie frappe (8). Gratte-Pierre riposte (7).
+```
+
+Une ligne diffère ? Son commentaire dans `essai.js` te dit quelle règle relire. Si c'est la cinquième, ton réducteur a modifié l'état reçu.
+
+### Étape 4 : La défense et la potion
+
+Relis `handleDefend` et `handlePotion`, puis écris les deux `case`.
+
+1. `"defend"` : les dégâts sont calculés comme pour l'attaque (doublés si le tour est puissant), **puis** divisés par deux, avec `Math.ceil` qui arrondit à l'entier du dessus.
+2. `"potion"` :
+   - s'il ne reste aucune potion, ou si le héros est à pleine vie, renvoie `state` tel quel ;
+   - sinon, retire une potion, rends 20 points de vie sans dépasser `maxHealth`, **puis** laisse le monstre riposter. Range le nombre 20 dans une constante `POTION_HEAL`.
+
+La riposte ne doit toujours être écrite qu'**une** fois dans le fichier.
+
+**Comment tester :** dans `src/essai.js`, garde l'import et la fonction `show`. Remplace **tout ce qui suit** par :
+
+```js
+const defend = { type: "defend", monsterRoll: 9 };
+const potion = { type: "potion", monsterRoll: 9 };
+const hurt = { ...initialState, hero: { ...initialState.hero, health: 10 } };
+const scratched = { ...initialState, hero: { ...initialState.hero, health: 35 } };
+const emptyBag = { ...hurt, potions: 0 };
+
+show(combatReducer(initialState, defend)); // 9 devient 5
+show(combatReducer({ ...initialState, turn: 3 }, defend)); // 9, puis 18, puis 9
+show(combatReducer(hurt, potion)); // 10 + 20 - 9
+show(combatReducer(scratched, potion)); // plafond à 40, puis - 9
+console.log(combatReducer(initialState, potion) === initialState); // pleine vie : refusée
+console.log(combatReducer(emptyBag, potion) === emptyBag); // sac vide : refusée
+```
+
+Tu dois obtenir :
+
+```
+fight | tour 2 | héros 35 | monstre 45 | potions 2 | journal 2
+fight | tour 4 | héros 31 | monstre 45 | potions 2 | journal 2
+fight | tour 2 | héros 21 | monstre 45 | potions 1 | journal 2
+fight | tour 2 | héros 31 | monstre 45 | potions 1 | journal 2
+true
+true
+```
+
+`===` entre deux objets vérifie que c'est **le même** objet, pas une copie. Un `false` ici veut dire que tu as renvoyé `{ ...state }` au lieu de `state`.
+
+### Étape 5 : La garde
+
+Une fois le combat terminé, plus aucune action ne doit compter, sauf `"restart"`. Écris cette **garde** en première ligne de `combatReducer`, avant le `switch`. Elle renvoie `state` tel quel.
+
+**Comment tester :** dans `src/essai.js`, garde toujours l'import et `show`, et remplace la suite par :
+
+```js
+const attack = { type: "attack", heroRoll: 8, monsterRoll: 7 };
+const won = { ...initialState, phase: "won", turn: 6 };
+
+show(combatReducer(won, attack));
+console.log(combatReducer(won, attack) === won);
+console.log(combatReducer(won, { type: "restart" }) === initialState);
+```
+
+Tu dois obtenir :
+
+```
+won | tour 6 | héros 40 | monstre 45 | potions 2 | journal 1
+true
+true
+```
+
+Toutes tes règles sont vérifiées, et tu n'as pas encore ouvert le navigateur.
+
+### Étape 6 : Brancher le réducteur
+
+Passe à `App.jsx`. Le jeu affichera des erreurs tant que les points 1 à 5 ne sont pas finis : c'est normal, l'ancien et le nouveau code ne peuvent pas cohabiter.
+
+1. Importe `useReducer` à la place de `useState`. Importe aussi `combatReducer`, `initialState` et `isHeavyTurn`.
+2. Remplace les six `useState` par un seul `useReducer`. Sors ensuite les six valeurs de `state` par destructuring : `phase`, `turn`, `hero`, `monster`, `potions` et `log`.
+3. Réécris les quatre gestionnaires. Chacun se réduit à **un** `dispatch`. Les dés se lancent ici, avec `rollHero()` et `rollMonster()`, et leur résultat part dans l'action (section 4).
+4. Supprime les constantes devenues inutiles en haut du fichier : les noms, les vies maximales, `POTION_HEAL` et `initialLog`. Elles vivent maintenant dans `combatReducer.js`. Garde `rollHero` et `rollMonster`.
+5. Dans `canDrink` et dans le JSX, lis tout dans `hero` et `monster` (par exemple `hero.health`, `monster.name`, `hero.emoji`). Pour annoncer le coup puissant, appelle `isHeavyTurn(turn)`.
+
+`FighterCard.jsx`, `CombatLog.jsx`, `dice.js` et `App.css` ne changent pas.
+
+**Comment tester :** recharge la page, console ouverte (F12). Compare avec ton projet de la section 1.
+
+- Au départ, « Potion (2) » est désactivé : Odalie est à pleine vie.
+- Au tour 3, l'écran annonce « Coup puissant : dégâts doublés ». La riposte écrite au journal est entre 10 et 18 si tu attaques, entre 5 et 9 si tu te défends.
+- Finis un combat : les trois boutons se désactivent et « Rejouer » apparaît. Clique dessus : vies, potions, tour et journal reviennent **tous** au départ.
+- Gagne au moins une fois, et perds au moins une fois. Pour perdre vite, attaque sans jamais te défendre ni boire.
+- La console reste vide.
+
+### Étape 7 : Changer une règle
+
+En section 1, passer à un coup puissant un tour sur **quatre** demandait cinq modifications dans le code. Essaie sur ta version : remplace le `3` par un `4` dans `isHeavyTurn`, et rien d'autre. Joue jusqu'au tour 4.
+
+**Comment tester :** rien au tour 3. Au tour 4, l'annonce **et** les dégâts doublés arrivent ensemble. (La phrase sous le titre dit encore « un tour sur trois » : c'est un texte, pas une règle.) Remets ensuite le `3`.
+
+Pour finir, supprime `src/essai.js`.
+
+### Critère de fin
+
+- Le jeu se comporte exactement comme `combat-eparpille`.
+- `App.jsx` ne contient plus aucun `useState`, et ses quatre gestionnaires ne calculent rien : un `dispatch` chacun.
+- `combatReducer.js` ne contient ni import de React, ni dé, ni `Math.random`, ni `console.log`. La riposte et `% 3` n'y sont écrits qu'une fois.
+- Le réducteur ne modifie jamais l'état qu'il reçoit.
+- La console est vide, et `npm run lint` ne signale rien.
+
+Une fois fini, et seulement alors, reprends le chapitre à la [section 7](./README.md#7-assembler-puis-mettre-en-ligne). Compare avec [`projets-exemples/combat-reducteur/`](./projets-exemples/combat-reducteur/) et fais les trois expériences. Tes petites fonctions peuvent avoir d'autres noms : ce qui compte, c'est que chaque règle soit écrite une seule fois, au même endroit.
+
+---
+
+## Phase 2 : ANALYZE (Analyser) — 60-75 min
+
+Voici huit réducteurs, ou usages de réducteur, qui se comportent mal. Chaque extrait est **complet** et n'a pas besoin de ton combat. Il contient **une** faute.
+
+Pour tester un extrait dans `mon-rpg` :
+
+1. Crée `src/Bug1.jsx` et colle l'extrait.
+2. Dans `src/main.jsx`, change **une** ligne : l'import d'`App`. Écris `./Bug1.jsx` à la place de `./App.jsx`, sans toucher au reste. C'est l'extrait qui s'affiche, et `StrictMode` reste en place.
+3. Ouvre la console (F12) et recharge la page.
+
+Fais de même avec `Bug2.jsx`, `Bug3.jsx`... **Recharge la page** à chaque changement d'extrait, et après chaque correction. Pour chacun, **avant** de le tester :
+
+1. **Prédis** ce qui va se passer quand tu cliques, à l'écran et dans la console.
+2. **Explique** pourquoi.
+3. **Corrige**, puis vérifie que le symptôme a disparu.
+
+Demande aussi son avis au linter, sur l'extrait seul : `npx oxlint src/Bug1.jsx` (avec le bon numéro). Note pour chaque bug s'il a vu quelque chose. Tu en auras besoin dans les questions.
+
+### Bug 1
+
+```jsx
+import { useReducer, useState } from "react";
+
+const initialState = { name: "Gratte-Pierre", health: 45 };
+
+function monsterReducer(state, action) {
+  switch (action.type) {
+    case "hit":
+      state.health = Math.max(0, state.health - action.roll);
+      return state;
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function Bug1() {
+  const [state, dispatch] = useReducer(monsterReducer, initialState);
+  const [lanternOn, setLanternOn] = useState(false);
+
+  return (
+    <section>
+      <p>
+        {state.name} : {state.health} points de vie
+      </p>
+      <button type="button" onClick={() => dispatch({ type: "hit", roll: 8 })}>
+        Frapper (8)
+      </button>
+      <button type="button" onClick={() => setLanternOn(!lanternOn)}>
+        {lanternOn ? "Éteindre la lanterne" : "Allumer la lanterne"}
+      </button>
+    </section>
+  );
+}
+```
+
+*(Clique une fois sur « Frapper » : que montre l'écran ? Y a-t-il une erreur dans la console ? Allume maintenant la lanterne, qui n'a aucun rapport avec le monstre, et relis ses points de vie. Combien en a-t-il perdu, pour un seul coup de 8 ? Compare l'objet reçu et l'objet renvoyé par le réducteur.)*
+
+### Bug 2
+
+```jsx
+import { useReducer } from "react";
+
+function rollDice(min, max) {
+  const roll = min + Math.floor(Math.random() * (max - min + 1));
+  console.log(`🎲 Dé : ${roll}`);
+  return roll;
+}
+
+const initialState = { gold: 0, chests: 0 };
+
+function treasureReducer(state, action) {
+  switch (action.type) {
+    case "open":
+      return { gold: state.gold + rollDice(1, 100), chests: state.chests + 1 };
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function Bug2() {
+  const [state, dispatch] = useReducer(treasureReducer, initialState);
+
+  return (
+    <section>
+      <p>Coffres ouverts : {state.chests}</p>
+      <p>Bourse : {state.gold} pièces d'or</p>
+      <button type="button" onClick={() => dispatch({ type: "open" })}>
+        Ouvrir un coffre
+      </button>
+    </section>
+  );
+}
+```
+
+*(L'écran semble juste : c'est la **console** qu'il faut lire. Pour un seul coffre ouvert, combien de lignes « 🎲 » ? Laquelle correspond à la bourse ? Si les deux dés sont égaux, le navigateur peut n'écrire qu'une ligne avec un petit « 2 » : ouvre un autre coffre. Après ta correction, combien de lignes par clic ?)*
+
+### Bug 3
+
+```jsx
+import { useReducer } from "react";
+
+const initialState = { turn: 1, health: 40, potions: 2 };
+
+function heroReducer(state, action) {
+  switch (action.type) {
+    case "wound":
+      return { ...state, turn: state.turn + 1, health: Math.max(0, state.health - action.roll) };
+    case "potion": {
+      const health = Math.min(40, state.health + 10);
+      const healed = { ...state, turn: state.turn + 1, health, potions: state.potions - 1 };
+    }
+    case "restart":
+      return initialState;
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function Bug3() {
+  const [state, dispatch] = useReducer(heroReducer, initialState);
+
+  return (
+    <section>
+      <h2>Tour {state.turn}</h2>
+      <p>Vie : {state.health} / 40</p>
+      <button type="button" onClick={() => dispatch({ type: "wound", roll: 9 })}>
+        Encaisser un coup (9)
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "potion" })} disabled={state.potions === 0}>
+        Potion ({state.potions})
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "restart" })}>
+        Rejouer
+      </button>
+    </section>
+  );
+}
+```
+
+*(Encaisse **trois** coups, puis bois une potion. À quel tour devrais-tu être, avec combien de vie et de potions ? Que montre l'écran ? Quel autre bouton fait exactement la même chose ? Suis le code ligne par ligne à partir de `case "potion"`. Cette fois, lis bien ce que dit le linter.)*
+
+### Bug 4
+
+```jsx
+import { useReducer } from "react";
+
+const initialState = { turn: 1, health: 40 };
+
+function heroReducer(state, action) {
+  switch (action.type) {
+    case "wound":
+      return { turn: state.turn + 1, health: Math.max(0, state.health - action.roll) };
+    case "defend":
+      return { turn: state.turn + 1, health: Math.max(0, state.health - Math.ceil(action.roll / 2)) };
+    default:
+      return state;
+  }
+}
+
+export default function Bug4() {
+  const [state, dispatch] = useReducer(heroReducer, initialState);
+
+  return (
+    <section>
+      <h2>Tour {state.turn}</h2>
+      <p>Vie : {state.health} / 40</p>
+      <button type="button" onClick={() => dispatch({ type: "wound", roll: 9 })}>
+        Encaisser un coup (9)
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "defnd", roll: 9 })}>
+        Se défendre
+      </button>
+    </section>
+  );
+}
+```
+
+*(Clique sur « Se défendre ». L'écran bouge-t-il ? La console dit-elle quelque chose ? Le bouton a un problème, mais ce n'est pas la faute à chercher : trouve d'abord **la ligne qui le cache**. Corrige-la seule, recharge et reclique : la page devient blanche. Que dit maintenant la console ? Tu sais alors quoi corriger dans le bouton.)*
+
+### Bug 5
+
+```jsx
+import { useReducer } from "react";
+
+const initialState = { phase: "fight", health: 20, gold: 0 };
+
+function combatReducer(state, action) {
+  switch (action.type) {
+    case "attack": {
+      const health = Math.max(0, state.health - action.heroRoll);
+      if (health === 0) {
+        return { phase: "won", health, gold: state.gold + 50 };
+      }
+      return { ...state, health };
+    }
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function Bug5() {
+  const [state, dispatch] = useReducer(combatReducer, initialState);
+
+  return (
+    <section>
+      <h2>{state.phase === "won" ? "Victoire !" : "Combat en cours"}</h2>
+      <p>Vie du monstre : {state.health} / 20</p>
+      <p>Récompense : {state.gold} pièces d'or</p>
+      <button type="button" onClick={() => dispatch({ type: "attack", heroRoll: 10 })}>
+        Attaquer (10)
+      </button>
+    </section>
+  );
+}
+```
+
+*(Deux attaques suffisent pour gagner. Continue à cliquer et regarde la récompense. Corrige dans le **réducteur**, pas dans le bouton.)*
+
+### Bug 6
+
+```jsx
+import { useReducer } from "react";
+
+const initialState = { phase: "fight", health: 20 };
+
+function combatReducer(state, action) {
+  if (state.phase !== "fight") return state;
+
+  switch (action.type) {
+    case "attack": {
+      const health = state.health - action.heroRoll;
+      return { phase: health === 0 ? "won" : "fight", health };
+    }
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function Bug6() {
+  const [state, dispatch] = useReducer(combatReducer, initialState);
+
+  return (
+    <section>
+      <h2>{state.phase === "won" ? "Victoire !" : "Combat en cours"}</h2>
+      <p>Vie du monstre : {state.health} / 20</p>
+      <button type="button" onClick={() => dispatch({ type: "attack", heroRoll: 5 })}>
+        Coup léger (5)
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "attack", heroRoll: 8 })}>
+        Coup lourd (8)
+      </button>
+    </section>
+  );
+}
+```
+
+*(Gagne d'abord avec quatre coups légers : tout va bien. Recharge, puis donne trois coups lourds. Que montrent la vie et le titre ? Le combat peut-il encore se terminer ? Un camarade propose d'écrire seulement `health <= 0` à la place de `health === 0` : qu'est-ce qui resterait faux à l'écran ?)*
+
+### Bug 7
+
+```jsx
+import { useReducer } from "react";
+
+const initialState = { turn: 1, heavy: false, health: 60, lastDamage: 0 };
+
+function combatReducer(state, action) {
+  const damage = state.turn % 3 === 0 ? action.monsterRoll * 2 : action.monsterRoll;
+
+  switch (action.type) {
+    case "attack": {
+      const turn = state.turn + 1;
+      const health = Math.max(0, state.health - damage);
+      return { turn, heavy: turn % 3 === 0, health, lastDamage: damage };
+    }
+    case "defend": {
+      const halved = Math.ceil(damage / 2);
+      const health = Math.max(0, state.health - halved);
+      return { ...state, turn: state.turn + 1, health, lastDamage: halved };
+    }
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function Bug7() {
+  const [state, dispatch] = useReducer(combatReducer, initialState);
+
+  return (
+    <section>
+      <h2>Tour {state.turn}</h2>
+      <p>{state.heavy ? "💥 Coup puissant : dégâts doublés" : "Coup normal"}</p>
+      <p>Vie : {state.health} / 60</p>
+      <p>Derniers dégâts reçus : {state.lastDamage}</p>
+      <button type="button" onClick={() => dispatch({ type: "attack", monsterRoll: 6 })}>
+        Attaquer
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "defend", monsterRoll: 6 })}>
+        Se défendre
+      </button>
+    </section>
+  );
+}
+```
+
+*(Le monstre frappe à 6, donc à 12 un tour sur trois. Fais « Attaquer », « Attaquer », « Se défendre » : que dit l'annonce au tour 4 ? Attaque : combien de dégâts ? Recharge, puis fais « Attaquer », « Se défendre » : que dit l'annonce au tour 3 ? Attaque : combien de dégâts ? Ne te contente pas d'ajouter la ligne oubliée : fais en sorte qu'on ne puisse plus l'oublier.)*
+
+### Bug 8
+
+```jsx
+import { useReducer } from "react";
+
+const HITS_KEY = "react-vania:hits";
+const initialState = { health: 45, hits: 0 };
+
+function combatReducer(state, action) {
+  switch (action.type) {
+    case "hit": {
+      const total = Number(localStorage.getItem(HITS_KEY) ?? 0) + 1;
+      localStorage.setItem(HITS_KEY, String(total));
+      return { health: Math.max(0, state.health - action.roll), hits: state.hits + 1 };
+    }
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function Bug8() {
+  const [state, dispatch] = useReducer(combatReducer, initialState);
+
+  function handleHit() {
+    dispatch({ type: "hit", roll: 3 });
+  }
+
+  return (
+    <section>
+      <p>Vie du monstre : {state.health} / 45</p>
+      <p>Coups portés : {state.hits}</p>
+      <button type="button" onClick={handleHit}>
+        Frapper (3)
+      </button>
+    </section>
+  );
+}
+```
+
+*(Le registre compte tous les coups portés, même d'une partie à l'autre. Avant de commencer, ouvre le registre du navigateur : dans Chrome ou Edge, onglet **Application**, puis **Local Storage** ; dans Firefox, onglet **Stockage**, puis **Stockage local**. Si la clé `react-vania:hits` existe déjà, supprime-la et recharge. Frappe ensuite trois fois. Que dit l'écran ? Que dit le registre ? Où déplacer l'écriture pour qu'elle n'ait lieu qu'une fois par clic ? Supprime la clé avant de tester ta correction.)*
+
+### Questions de compréhension
+
+**Q1.** Bug 1 : la vie du monstre avait bien changé. Pourquoi l'écran restait-il figé ? Et pourquoi la lanterne a-t-elle tout révélé, avec deux fois trop de dégâts ?
+
+**Q2.** Bugs 2 et 8 : un camarade répond « En production, le réducteur n'est appelé qu'une fois par clic. Je retire `<StrictMode>` et il n'y a plus de bug. » Que lui réponds-tu ? Donne deux raisons de garder le dé et le registre hors du réducteur.
+
+**Q3.** Bug 4 : `default: return state;` a l'air prudent. Pourquoi est-ce un piège ? Pourtant, la garde de ton combat renvoie elle aussi `state` sans rien dire, et elle a raison. Quelle est la différence ?
+
+**Q4.** Bug 5 : un camarade ajoute seulement `disabled={state.phase === "won"}` au bouton. Le symptôme disparaît. Pourquoi gardes-tu quand même une garde dans le réducteur ? Faut-il choisir entre les deux ?
+
+**Q5.** Bugs 6 et 7 : chacun affiche un état impossible. Lequel ? Pour chacun, ta correction répare-t-elle l'état **après** coup, ou l'empêche-t-elle d'exister ?
+
+**Q6.** Fais le tri. Quels bugs le linter a-t-il signalés ? Quels bugs aurais-tu pu trouver **sans navigateur**, avec un fichier `essai.js` comme en Phase 1 ? Pour deux d'entre eux, écris l'appel que tu ferais et ce que tu comparerais. Quelle partie du Bug 4 un tel fichier ne peut-il pas voir ?
+
+> ✍️ Réponds par écrit. Les solutions sont sur la branche `solutions-ch7-phase2` (à consulter **après** avoir essayé).
+
+**Avant de continuer :** remets `./App.jsx` dans l'import de `main.jsx` et supprime tes fichiers `Bug1.jsx` à `Bug8.jsx`. Dans le registre du navigateur, supprime la clé `react-vania:hits` laissée par le Bug 8. Recharge : ton combat est de retour, la console est vide, et `npm run lint` ne signale rien.
+
+---
+
+## Phase 3 : EVALUATE (Évaluer) — 45-60 min
+
+Tu sais écrire un réducteur. Il reste à savoir quand **ne pas** en écrire. Garde sous les yeux les trois questions de la [section 6](./README.md#6-quand-garder-usestate).
+
+### Partie A : deux écrans, deux façons
+
+Chaque écran est écrit deux fois. Les deux versions d'un même écran font exactement la même chose. Lis-les, ou colle-les dans ton projet d'essai pour les voir tourner.
+
+**Écran 1 : la fiche du héros.** On tape un nom, on choisit une classe.
+
+*Version A, avec `useState` :*
+
+```jsx
+import { useState } from "react";
+
+export default function HeroForm() {
+  const [name, setName] = useState("");
+  const [heroClass, setHeroClass] = useState("guerrier");
+
+  return (
+    <form>
+      <label htmlFor="hero-name">Nom</label>
+      <input id="hero-name" value={name} onChange={(event) => setName(event.target.value)} />
+      <label htmlFor="hero-class">Classe</label>
+      <select id="hero-class" value={heroClass} onChange={(event) => setHeroClass(event.target.value)}>
+        <option value="guerrier">Guerrier</option>
+        <option value="mage">Mage</option>
+      </select>
+      <p>
+        {name || "Inconnu"}, {heroClass}
+      </p>
+    </form>
+  );
+}
+```
+
+*Version B, avec `useReducer` :*
+
+```jsx
+import { useReducer } from "react";
+
+const initialForm = { name: "", heroClass: "guerrier" };
+
+function formReducer(state, action) {
+  switch (action.type) {
+    case "nameChanged":
+      return { ...state, name: action.value };
+    case "classChanged":
+      return { ...state, heroClass: action.value };
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function HeroForm() {
+  const [state, dispatch] = useReducer(formReducer, initialForm);
+
+  return (
+    <form>
+      <label htmlFor="hero-name">Nom</label>
+      <input
+        id="hero-name"
+        value={state.name}
+        onChange={(event) => dispatch({ type: "nameChanged", value: event.target.value })}
+      />
+      <label htmlFor="hero-class">Classe</label>
+      <select
+        id="hero-class"
+        value={state.heroClass}
+        onChange={(event) => dispatch({ type: "classChanged", value: event.target.value })}
+      >
+        <option value="guerrier">Guerrier</option>
+        <option value="mage">Mage</option>
+      </select>
+      <p>
+        {state.name || "Inconnu"}, {state.heroClass}
+      </p>
+    </form>
+  );
+}
+```
+
+**Écran 2 : la boutique.** On achète des potions et des épées, on revend ses potions. Chaque clic affiche un message.
+
+*Version C, avec `useState` :*
+
+```jsx
+import { useState } from "react";
+
+export default function Shop() {
+  const [gold, setGold] = useState(100);
+  const [potions, setPotions] = useState(0);
+  const [swords, setSwords] = useState(0);
+  const [message, setMessage] = useState("Bienvenue !");
+
+  function handleBuyPotion() {
+    if (gold < 30) {
+      setMessage("Pas assez d'or.");
+      return;
+    }
+    setGold(gold - 30);
+    setPotions(potions + 1);
+    setMessage("Une potion de plus.");
+  }
+
+  function handleBuySword() {
+    if (gold < 60) {
+      setMessage("Pas assez d'or.");
+      return;
+    }
+    setGold(gold - 60);
+    setSwords(swords + 1);
+    setMessage("Une épée de plus.");
+  }
+
+  function handleSellPotion() {
+    if (potions === 0) {
+      setMessage("Rien à vendre.");
+      return;
+    }
+    setGold(gold + 15);
+    setPotions(potions - 1);
+    setMessage("Potion vendue.");
+  }
+
+  return (
+    <section>
+      <p>
+        Or : {gold} · Potions : {potions} · Épées : {swords}
+      </p>
+      <p>{message}</p>
+      <button type="button" onClick={handleBuyPotion}>
+        Acheter une potion (30)
+      </button>
+      <button type="button" onClick={handleBuySword}>
+        Acheter une épée (60)
+      </button>
+      <button type="button" onClick={handleSellPotion}>
+        Vendre une potion (15)
+      </button>
+    </section>
+  );
+}
+```
+
+*Version D, avec `useReducer` :*
+
+```jsx
+import { useReducer } from "react";
+
+const initialShop = { gold: 100, potions: 0, swords: 0, message: "Bienvenue !" };
+
+// L'achat, écrit une seule fois : `item` est le nom du champ à augmenter.
+function buy(state, item, price, message) {
+  if (state.gold < price) return { ...state, message: "Pas assez d'or." };
+  return { ...state, gold: state.gold - price, [item]: state[item] + 1, message };
+}
+
+function shopReducer(state, action) {
+  switch (action.type) {
+    case "buyPotion":
+      return buy(state, "potions", 30, "Une potion de plus.");
+    case "buySword":
+      return buy(state, "swords", 60, "Une épée de plus.");
+    case "sellPotion":
+      if (state.potions === 0) return { ...state, message: "Rien à vendre." };
+      return { ...state, gold: state.gold + 15, potions: state.potions - 1, message: "Potion vendue." };
+    default:
+      throw new Error("Action inconnue : " + action.type);
+  }
+}
+
+export default function Shop() {
+  const [state, dispatch] = useReducer(shopReducer, initialShop);
+
+  return (
+    <section>
+      <p>
+        Or : {state.gold} · Potions : {state.potions} · Épées : {state.swords}
+      </p>
+      <p>{state.message}</p>
+      <button type="button" onClick={() => dispatch({ type: "buyPotion" })}>
+        Acheter une potion (30)
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "buySword" })}>
+        Acheter une épée (60)
+      </button>
+      <button type="button" onClick={() => dispatch({ type: "sellPotion" })}>
+        Vendre une potion (15)
+      </button>
+    </section>
+  );
+}
+```
+
+(`[item]: ...` est une **clé calculée** : `item` contient le nom du champ à écrire. Tu l'as croisée dans la [Quête 4](../04-etat/quete-4.md).)
+
+Note chaque version de **1 à 5** pour chaque critère (5 = le mieux), puis justifie en une phrase. Compare A avec B, et C avec D. Comparer A avec D n'aurait pas de sens.
+
+Pour le quatrième critère, imagine une vraie demande. Écran 1 : ajouter un champ « Devise ». Écran 2 : ajouter une taxe de 5 pièces d'or sur chaque achat. Compte les endroits à modifier.
+
+| Critère (5 = le mieux) | Fiche A | Fiche B | Boutique C | Boutique D |
+|------------------------|---|---|---|---|
+| Le code est court pour ce qu'il fait | | | | |
+| Chaque règle est écrite une seule fois | | | | |
+| On risque peu d'oublier une mise à jour qui va avec une autre | | | | |
+| La nouvelle demande touche peu d'endroits | | | | |
+| Un camarade comprend vite ce que fait un clic ou une saisie | | | | |
+| **Total** | | | | |
+
+Puis réponds : quelle version gardes-tu pour chaque écran ? Le total est-il d'accord avec toi ? Si non, quel critère compte plus que les autres, ici ?
+
+### Partie B : `useState`, `useReducer`, ou aucun des deux ?
+
+Tranche chaque cas et justifie en une phrase. « Aucun des deux » est une réponse possible : certaines valeurs se calculent pendant le rendu.
+
+| Situation | Ton choix | Pourquoi ? |
+|-----------|-----------|------------|
+| Le volume de la musique, réglé par un curseur | | |
+| Un morpion : la grille, le joueur dont c'est le tour, « Rejouer » | | |
+| La largeur de la barre de vie, en pourcentage | | |
+| Afficher ou masquer les règles du jeu | | |
+| Gagner de l'expérience : à 100 points, le niveau monte, le compteur repart et la vie est remplie | | |
+| Le monstre choisi dans une liste, avant le combat | | |
+| « Héros en danger » quand il a moins du quart de sa vie | | |
+| Un éditeur de carte avec « Annuler » et « Rétablir » : la carte, ses versions passées, ses versions annulées | | |
+| Trois champs indépendants : nom du joueur, couleur préférée, langue | | |
+| Un chronomètre : le temps écoulé, et s'il tourne ou non | | |
+
+### Partie C : le code d'un camarade
+
+Un camarade a fini son jeu. Pour chaque choix, décide : **garder**, ou **changer** (en quoi ?). Justifie.
+
+| Ce qu'il a écrit | Garder ou changer ? | Pourquoi ? |
+|------------------|---------------------|------------|
+| Un `soundReducer` avec une seule action, `"toggleSound"`, qui renvoie `!state` | | |
+| `useReducer` pour le combat, et `useState` pour le nom tapé par le joueur, dans le même composant | | |
+| Deux `useState` : `isWon` et `isLost` | | |
+| Dans l'état du combat, un champ `showRules`, inversé par une action `"toggleRules"` | | |
+| `dispatch({ type: "setMonsterHealth", value: monster.health - 8 })` dans le gestionnaire « Attaquer » | | |
+| Dans l'état du combat, un champ `isHeroHurt`, mis à jour par chaque action | | |
+
+### Débat
+
+1. Écran 1 : à partir de quelle évolution de la fiche passerais-tu à un réducteur ? Décris une **règle**, pas un nombre de champs.
+2. « Je mets `useReducer` partout, comme ça mon code est cohérent. » Que gagne ce camarade ? Que paient ceux qui lisent son code ?
+3. Reprends les trois questions de la section 6 pour le chronomètre de la Partie B. Combien de « oui » ? Deux élèves peuvent-ils répondre différemment et avoir raison tous les deux ?
+
+**Il n'y a pas de réponse unique** pour les notes de la Partie A ni pour le chronomètre. Pour les autres cas, une réponse est nettement meilleure que les autres : sauras-tu la défendre ?
