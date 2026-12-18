@@ -445,7 +445,7 @@ export default function Bug4() {
 }
 ```
 
-*(Clique sur « Se défendre ». L'écran bouge-t-il ? La console dit-elle quelque chose ? Le bouton a un problème, mais ce n'est pas la faute à chercher : trouve d'abord **la ligne qui le cache**. Corrige-la seule, recharge et reclique : la page devient blanche. Que dit maintenant la console ? Tu sais alors quoi corriger dans le bouton.)*
+*(Clique sur « Se défendre ». L'écran bouge-t-il ? La console dit-elle quelque chose ? Le bouton a un problème, mais ce n'est pas la faute à chercher : trouve d'abord **la ligne qui le cache**. Corrige-la seule, recharge et reclique : tout disparaît, il ne reste que le fond sombre. Que dit maintenant la console ? Tu sais alors quoi corriger dans le bouton.)*
 
 ### Bug 5
 
@@ -898,6 +898,8 @@ Jusqu'ici, tout le monde a le même combat. Maintenant, il devient **le tien** :
 | 7 | Écrire le README de ton dépôt | 10 min |
 | 8 | Répondre aux questions de relecture | 5-10 min |
 
+> ⏱️ L'étape 4 est comptée avec Git **déjà installé**. Tape `git --version` dans un terminal : si la commande est inconnue, ou si tu n'as pas de compte GitHub, fais l'[étape 4](#étape-4--git-et-github) la veille. Certains téléchargements sont longs, surtout sur Mac.
+
 Tu travailles dans `mon-rpg`, sur le réducteur que tu as écrit en Phase 1.
 
 ### Étape 1 : Ton univers
@@ -920,7 +922,7 @@ Ajoute **une** règle au réducteur. Elle peut demander un nouveau champ dans l'
 
 | Idée | Dans l'état | Action | À l'écran | Le piège |
 |------|-------------|--------|-----------|----------|
-| **Dernier souffle** (facile) : presque à terre, le héros frappe plus fort | rien | aucune nouvelle | une annonce | « presque à terre » se **calcule** à partir de `hero.health` : ne le range pas dans l'état |
+| **Dernier souffle** (facile) : presque à terre, le héros frappe plus fort | rien | aucune nouvelle | une annonce | « presque à terre » se **calcule** à partir de `hero.health` : ne le range pas dans l'état. La règle et l'annonce posent la même question : écris-la une seule fois, dans une petite fonction exportée, comme `isHeavyTurn` |
 | **Armure** (facile) : elle absorbe quelques dégâts et s'use à chaque coup | `armor`, un nombre | aucune nouvelle | l'armure restante | l'armure ne descend pas sous 0, et les dégâts non plus |
 | **Viser** (moyen) : on perd un tour, le prochain coup est bien plus fort | `focused`, vrai ou faux | `"focus"`, avec `monsterRoll` | un bouton et une annonce | doubler ne suffit pas : viser puis frapper vaudrait deux coups ordinaires |
 | **Bombe** (moyen) : gros dégâts, une seule fois par combat | `bombs`, un nombre | `"bomb"`, avec `bombRoll` et `monsterRoll` | un bouton avec le stock | elle peut achever le monstre : il ne doit pas riposter |
@@ -952,19 +954,20 @@ Bonne nouvelle pour le point 6 : si ta garde est en haut du réducteur, et si to
 import { combatReducer, initialState } from "./combatReducer.js";
 
 const action = { type: "focus", monsterRoll: 7 }; // ton action à toi
-const before = JSON.stringify(initialState);
-const won = { ...initialState, phase: "won" };
-const lost = { ...initialState, phase: "lost" };
-const after = combatReducer(initialState, action);
+const start = initialState; // l'état avant ton action
+const before = JSON.stringify(start);
+const won = { ...start, phase: "won" };
+const lost = { ...start, phase: "lost" };
+const after = combatReducer(start, action);
 
 console.log(after); // ton champ, le tour, le journal : tout est-il juste ?
-console.log(JSON.stringify(initialState) === before); // l'état reçu est intact
+console.log(JSON.stringify(start) === before); // l'état reçu est intact
 console.log(combatReducer(won, action) === won); // rien après une victoire
 console.log(combatReducer(lost, action) === lost); // rien après une défaite
 console.log(combatReducer(after, { type: "restart" }) === initialState); // tout revient
 ```
 
-Lance `node src/essai.js` : l'état s'affiche, suivi de quatre `true`. Ta règle n'a pas d'action à elle ? Utilise `{ type: "attack", heroRoll: 8, monsterRoll: 7 }`. Si elle ne joue que dans certains cas (« presque à terre »), passe à `combatReducer` un état qui s'y trouve, comme `weakHero` en Phase 1.
+Lance `node src/essai.js` : l'état s'affiche, suivi de quatre `true`. Ta règle n'a pas d'action à elle ? Utilise `{ type: "attack", heroRoll: 8, monsterRoll: 7 }`. Si elle ne joue que dans certains cas (« presque à terre »), change seulement la ligne de `start`. Par exemple, pour un héros à 5 points de vie : `{ ...initialState, hero: { ...initialState.hero, health: 5 } }`.
 
 **Puis dans le navigateur :** joue cinq combats avec ta règle, et cinq sans. Elle doit donner envie de s'en servir, sans faire gagner à tous les coups. Sinon, change les nombres : la vie du monstre, les dés, la force de ta règle.
 
@@ -1018,8 +1021,8 @@ Deux outils à ne pas confondre. **Git** est un programme, sur ton ordinateur. I
    - **Mac** : la commande ci-dessus propose d'installer les outils de développement. Accepte, puis attends la fin.
    - **Linux** : `sudo apt install git` sur Ubuntu ou Debian, `sudo dnf install git` sur Fedora.
 2. **Crée ton compte** sur https://github.com si tu n'en as pas, et confirme ton adresse e-mail. Ton pseudo fera partie de l'adresse du jeu : choisis-en un que tu montrerais à un recruteur.
-3. **Choisis l'adresse e-mail qui signera ton code.** Chaque version enregistrée porte un nom et une adresse, et **tout le monde peut les lire** dans un dépôt public. Pour garder la tienne privée, GitHub t'en offre une autre, dite **noreply**. Sur GitHub, clique sur ta photo, puis **Settings**, puis **Emails**. Coche **Keep my email addresses private**. L'adresse à utiliser ressemble à `12345678+ton-pseudo@users.noreply.github.com`.
-4. **Présente-toi à Git**, une seule fois par ordinateur. Remplace le nom et l'adresse par les tiens :
+3. **Choisis l'adresse e-mail qui signera ton code.** Chaque version enregistrée porte un nom et une adresse, et **tout le monde peut les lire** dans un dépôt public. Pour garder la tienne privée, GitHub t'en offre une autre, dite **noreply**. Sur GitHub, clique sur ta photo, puis **Settings**, puis **Emails**. Coche **Keep my email addresses private**. Ton adresse noreply s'affiche sur cette même page. Elle ressemble à `12345678+ton-pseudo@users.noreply.github.com`, avec **ton** numéro : copie-la, ne la devine pas.
+4. **Présente-toi à Git**, une seule fois par ordinateur. Remplace le nom par le tien, et l'adresse par celle que tu viens de copier :
 
    ```bash
    git config --global user.name "Ton nom ou ton pseudo"
@@ -1029,13 +1032,21 @@ Deux outils à ne pas confondre. **Git** est un programme, sur ton ordinateur. I
    La première commande règle le nom qui signe tes versions, la seconde l'adresse. `--global` veut dire « pour tous mes projets ».
 5. **Prépare la connexion.** GitHub n'accepte plus le mot de passe de ton compte dans le terminal. Un petit programme s'en charge, en passant par ton navigateur :
    - **Windows** : rien à faire. Il est installé avec Git. Une fenêtre de connexion s'ouvrira à ton premier envoi.
-   - **Mac et Linux** : installe **GitHub CLI**, la commande officielle de GitHub. Sur Mac avec Homebrew, c'est `brew install gh`. Sinon, suis https://github.com/cli/cli#installation. Puis connecte-toi :
+   - **Mac** : il te faut **GitHub CLI** (`gh`), la commande officielle de GitHub. Elle s'installe avec **Homebrew**, un programme qui installe des outils depuis le terminal. Si `brew --version` ne répond pas, copie la commande affichée sur https://brew.sh dans ton terminal. À la fin, Homebrew affiche « Next steps » : tape aussi les commandes indiquées là. Ensuite :
 
      ```bash
-     gh auth login
+     brew install gh
      ```
 
-     Choisis **GitHub.com**, puis **HTTPS**. À la question sur l'authentification de Git (« Authenticate Git with your GitHub credentials? »), réponds **oui**. Choisis enfin la connexion par navigateur, et recopie le code affiché.
+   - **Linux** : installe aussi **GitHub CLI**, en suivant https://github.com/cli/cli#installation.
+
+   Sur Mac et Linux, connecte-toi ensuite :
+
+   ```bash
+   gh auth login
+   ```
+
+   Choisis **GitHub.com**, puis **HTTPS**. À la question sur l'authentification de Git (« Authenticate Git with your GitHub credentials? »), réponds **oui**. Choisis enfin la connexion par navigateur, et recopie le code affiché.
 
 **Comment tester :** `git config --global user.name` et `git config --global user.email` affichent ce que tu as écrit. Sur Mac et Linux, `gh auth status` affiche ton pseudo.
 
@@ -1055,7 +1066,14 @@ Deux outils à ne pas confondre. **Git** est un programme, sur ton ordinateur. I
 git status
 ```
 
-Cette commande demande à Git où il en est. Tu dois lire `fatal: not a git repository` : c'est normal, ton projet n'est pas encore un dépôt. Si tu lis autre chose avant d'avoir commencé, ton dossier est déjà **dans** un dépôt, sans doute celui du cours. Déplace `mon-rpg` ailleurs.
+Cette commande demande à Git où il en est. Selon la langue de Git, tu dois lire :
+
+- `fatal: not a git repository`, ou
+- `fatal: ni ceci ni aucun de ses répertoires parents n'est un dépôt git`.
+
+C'est normal : ton projet n'est pas encore un dépôt. Continue.
+
+Si la réponse commence plutôt par `On branch` ou `Sur la branche`, ton dossier est déjà **dans** un dépôt, sans doute celui du cours. Arrête-toi, déplace `mon-rpg` ailleurs, puis recommence.
 
 Tape maintenant ces commandes une par une :
 
@@ -1101,10 +1119,12 @@ Envoie la branche `main` vers `origin`. `-u` retient ce choix : ensuite, `git pu
 
 | Message | Ce qu'il faut faire |
 |---------|---------------------|
-| Le terminal demande `Username` et `Password`, ou répond `Authentication failed` | Le mot de passe du compte ne marche pas ici. Annule avec Ctrl+C et refais le point 5 de l'étape 4 |
+| Le terminal demande `Username` et `Password`, ou répond `Authentication failed` (`Échec d'authentification`) | Le mot de passe du compte ne marche pas ici. Annule avec Ctrl+C. **Mac et Linux** : refais le point 5 de l'étape 4. **Windows** : efface l'ancienne connexion (voir sous ce tableau), puis renvoie |
 | `Repository not found` | L'adresse est fausse. Vérifie-la avec `git remote -v`, puis corrige avec `git remote set-url origin` suivi de la bonne adresse |
-| `rejected` et `fetch first` | Le dépôt GitHub n'était pas vide. Le plus simple : supprime-le en bas de ses **Settings**, recrée-le sans README et renvoie |
+| `[rejected]` ou `[rejeté]`, avec `fetch first` | Le dépôt GitHub n'était pas vide. Le plus simple : supprime-le en bas de ses **Settings**, recrée-le sans README et renvoie |
 | `GH007` et une phrase sur une adresse e-mail privée | Ton commit porte ta vraie adresse. Refais le point 4 de l'étape 4 avec l'adresse noreply, tape `git commit --amend --reset-author --no-edit` (refait le dernier commit avec ta nouvelle signature), puis renvoie |
+
+**Effacer l'ancienne connexion sous Windows :** dans le menu Démarrer, cherche **Gestionnaire d'identification** (*Credential Manager*). Ouvre **Informations d'identification Windows**, puis supprime l'entrée qui contient `github.com`. Au prochain `git push`, la fenêtre de connexion s'ouvre à nouveau.
 
 ### Étape 6 : Publier le jeu
 
@@ -1132,19 +1152,19 @@ GitHub te propose alors des modèles de workflow. Ignore-les : le cours te donne
 
 **Regarde le travail se faire.** Sur GitHub, ouvre l'onglet **Actions**, puis clique sur la ligne du haut. Le rond jaune veut dire « en cours », la coche verte « réussi », la croix rouge « raté ». Compte quelques minutes.
 
-**Comment tester :** ouvre `https://TON-PSEUDO.github.io/mon-rpg/`. L'adresse est aussi écrite dans **Settings**, puis **Pages**. Joue un combat, console ouverte, puis essaie sur ton téléphone. GitHub peut mettre jusqu'à 10 minutes à afficher une nouvelle version.
+**Comment tester :** ouvre `https://TON-PSEUDO.github.io/mon-rpg/`, ou le nom de ton dépôt à la place de `mon-rpg`. L'adresse est aussi écrite dans **Settings**, puis **Pages**. Joue un combat, console ouverte, puis essaie sur ton téléphone. GitHub peut mettre jusqu'à 10 minutes à afficher une nouvelle version.
 
 > 💡 **Tu as envoyé `deploy.yml` avant d'activer Pages ?** Le workflow échoue à l'étape « Préparer Pages » : croix rouge, et un message qui commence par `Get Pages site failed`. Rien n'est cassé. Active Pages comme ci-dessus, retourne dans **Actions**, ouvre la ligne en échec, puis clique sur **Re-run jobs** et **Re-run all jobs**.
 
 #### Ça ne marche pas ?
 
-Ouvre la page du jeu, puis les outils du navigateur (F12). Va sur l'onglet **Réseau** (**Network**) et recharge : il liste les fichiers demandés. Un code `200` veut dire « trouvé », `404` « introuvable ».
+Ouvre la page du jeu, puis les outils du navigateur (F12). Va sur l'onglet **Réseau** (**Network**) et recharge : il liste les fichiers demandés. Un code `200` veut dire « trouvé », `304` « inchangé, déjà dans le navigateur » : les deux vont bien. `404` veut dire « introuvable ».
 
-Jusqu'ici, on disait « page blanche » pour toute page vide. Regarde maintenant sa **couleur** : avec le thème du cours, elle te met déjà sur la piste.
+La page est vide ? Regarde d'abord sa **couleur**. Avec le thème sombre du cours, elle te met déjà sur la piste. Si tu as choisi un fond clair, fie-toi aux onglets **Console** et **Réseau**.
 
 | Ce que tu vois | Comment le reconnaître | Que faire |
 |----------------|------------------------|-----------|
-| **Page vide, fond sombre** : une erreur JavaScript | **Console** : une erreur rouge, comme `Uncaught Error: Action inconnue : atack`. **Réseau** : tout est en `200`. Le fond sombre prouve que le CSS est arrivé | C'est ton code. Cherche la même erreur avec `npm run dev`, corrige, puis envoie |
+| **Page vide, fond sombre** : une erreur JavaScript | **Console** : une erreur rouge, comme `Uncaught Error: Action inconnue : atack`. **Réseau** : tout est en `200` ou `304`. Le fond sombre prouve que le CSS est arrivé | C'est ton code. Cherche la même erreur avec `npm run dev`, corrige, puis envoie |
 | **Page toute blanche** : des fichiers introuvables | **Réseau** : le `.js` et le `.css` en `404`, avec une adresse **sans** `/mon-rpg/`, comme `ton-pseudo.github.io/assets/...` | Il manque `base: "./"` dans `vite.config.js`, ou tu ne l'as pas envoyé. Corrige, puis envoie |
 | **Page toute blanche**, et `main.jsx` en `404` | **Réseau** : le fichier introuvable est `/src/main.jsx`. GitHub publie ton code brut au lieu du build | Dans **Settings**, **Pages**, la source est restée sur une branche. Choisis **GitHub Actions**, puis relance le workflow |
 | **La page 404 de GitHub** | Un grand « 404 » et « There isn't a GitHub Pages site here. » ou « File not found » : ton jeu n'est même pas chargé | Vérifie l'adresse (pseudo, nom du dépôt, majuscules), puis la coche verte dans **Actions**. Elle est verte ? Attends 10 minutes |
@@ -1156,7 +1176,7 @@ Pour un workflow en échec, selon l'étape :
 - **« Construire le jeu »** : tape `npm run build` chez toi, l'erreur est souvent la même. Si tout marche chez toi, cherche une **majuscule**. Sur Windows et Mac, `./fighterCard.jsx` trouve en général `FighterCard.jsx`. Sur les machines Linux de GitHub, non.
 - **« Préparer Pages » ou « Publier »** : Pages n'est pas activé. Lis l'encadré 💡 plus haut.
 
-Deux cas plus rares. **Aucune ligne dans Actions** : vérifie que le fichier est bien dans `.github/workflows/`, et que ta branche s'appelle `main`. **L'envoi est refusé et le message parle de `workflow` scope** : ta connexion n'a pas le droit d'envoyer ce type de fichier. Avec GitHub CLI, tape `gh auth refresh -h github.com -s workflow` (redemande une connexion avec ce droit), puis renvoie.
+Deux cas plus rares. **Aucune ligne dans Actions** : vérifie que le fichier est bien dans `.github/workflows/`, et que ta branche s'appelle `main`. **L'envoi est refusé et le message parle de `workflow` scope** : ta connexion n'a pas le droit d'envoyer ce type de fichier. **Mac et Linux** : tape `gh auth refresh -h github.com -s workflow` (redemande une connexion avec ce droit), puis renvoie. **Windows** : efface l'ancienne connexion, comme à l'étape 5, puis renvoie.
 
 ### Étape 7 : Le README de ton dépôt
 

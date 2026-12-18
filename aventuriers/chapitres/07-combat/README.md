@@ -598,13 +598,13 @@ Fais-les sur ta version, ou sur `combat-reducteur`. **Prédis avant de lancer.**
 
 2. **Frapper un monstre à terre.** Dans `App.jsx`, retire `disabled={isOver}` du bouton « Attaquer » seulement. Gagne un combat, puis clique encore sur « Attaquer ». Que se passe-t-il ? Ensuite, mets en commentaire la garde en haut du réducteur, recharge la page et recommence. (Réponse : avec la garde, rien ne bouge. Sans elle, chaque clic ajoute au journal une nouvelle ligne de victoire : Gratte-Pierre s'écroule encore et encore. Remets la garde et le `disabled`.)
 
-3. **La faute de frappe.** Dans `handleAttack`, écris `"atack"` au lieu de `"attack"`. Clique sur « Attaquer », console ouverte. (Réponse : la page devient **blanche**, et la console affiche `Action inconnue : atack`. C'est brutal, mais le message nomme le coupable. Corrige et recharge la page.)
+3. **La faute de frappe.** Dans `handleAttack`, écris `"atack"` au lieu de `"attack"`. Clique sur « Attaquer », console ouverte. (Réponse : le jeu disparaît. Il reste une page **vide**, au fond sombre du thème, et la console affiche `Action inconnue : atack`. C'est brutal, mais le message nomme le coupable. Corrige et recharge la page.)
 
 ### Mettre ton jeu en ligne
 
 Pour l'instant, ton jeu ne tourne que sur ton ordinateur. Personne d'autre ne peut y jouer. Le **mettre en ligne** (on dit aussi **déployer**), c'est copier sa version de production sur un serveur, un ordinateur accessible par une adresse web.
 
-Tu le feras dès ce chapitre, sans attendre que le jeu soit complet. Tu utiliseras **GitHub Pages**, un service de GitHub qui publie un site à partir d'un dépôt. Tu auras ainsi deux liens à montrer : le jeu, et son code. Tu n'as rien à installer maintenant. La Phase 4 de la [Quête 7](./quete-7.md) te guide **pas à pas** : créer le dépôt, envoyer le code, activer Pages, et quoi faire quand la page reste blanche.
+Tu le feras dès ce chapitre, sans attendre que le jeu soit complet. Tu utiliseras **GitHub Pages**, un service de GitHub qui publie un site à partir d'un dépôt. Tu auras ainsi deux liens à montrer : le jeu, et son code. Tu n'as rien à installer maintenant. La Phase 4 de la [Quête 7](./quete-7.md) te guide **pas à pas** : créer le dépôt, envoyer le code, activer Pages, et quoi faire quand la page reste vide.
 
 ---
 
