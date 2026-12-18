@@ -9,7 +9,7 @@ Bienvenue dans React-vania Chronicle Adventures ! Ce n'est pas un manuel techniq
 
 **Langue :** Français | **Dernière mise à jour :** Décembre 2026
 
-> 🚧 **État du cours :** les chapitres 1 à 7 sont disponibles ; le reste est à venir (voir la [feuille de route](./ROADMAP.md)).
+> 🚧 **État du cours :** les chapitres 1 à 8 sont disponibles ; le reste est à venir (voir la [feuille de route](./ROADMAP.md)).
 
 ---
 
@@ -22,7 +22,7 @@ Bienvenue dans React-vania Chronicle Adventures ! Ce n'est pas un manuel techniq
 | **Métaphore immersive** | ✅ RPG | ❌ Non | ❌ Non | ❌ Non |
 | **Chapitre technique** | ✅ Ch 4.5 | Oui | Non | Non |
 | **Dépôt public** | ✅ Solutions commentées | Non | Paywall | Oui |
-| **Temps d'apprentissage** (Ch 1 à 7) | 42-52h | 50h+ | 20h | 50h+ |
+| **Temps d'apprentissage** (Ch 1 à 8) | 50-61h | 50h+ | 20h | 50h+ |
 
 **TL;DR :** Meilleur apprentissage pour le prix. Formation réelle, pas juste du code.
 
@@ -52,7 +52,8 @@ PARTIE 3 : PROJETS (Chapitres 5-9)
 │   └─ useEffect, nettoyage, localStorage, horloge
 ├── Ch 7 : Le réducteur, les règles du combat
 │   └─ useReducer, actions, réducteur pur, mise en ligne
-├── Ch 8 : Les hooks personnalisés (à venir)
+├── Ch 8 : Les hooks personnalisés, les techniques de l'aventurier
+│   └─ Hooks à toi, sauvegarde, riposte qui se fait attendre, plusieurs monstres
 └── Ch 9 : Le jeu complet, pour ton portfolio (à venir)
 ```
 
@@ -102,7 +103,7 @@ git checkout main
 
 ## 📂 Structure du dépôt
 
-> 🚧 Ce plan montre la structure **cible**. Aujourd'hui existent : `README.md`, `GETTING_STARTED.md`, `STRUCTURE.md`, `CONTRIBUTE.md`, `ROADMAP.md`, `CHANGELOG.md`, `LICENSE` et `chapitres/` (chapitres 1 à 7). Les autres dossiers sont à venir. Les dossiers `solutions/` vivent sur des branches (voir plus bas).
+> 🚧 Ce plan montre la structure **cible**. Aujourd'hui existent : `README.md`, `GETTING_STARTED.md`, `STRUCTURE.md`, `CONTRIBUTE.md`, `ROADMAP.md`, `CHANGELOG.md`, `LICENSE` et `chapitres/` (chapitres 1 à 8). Les autres dossiers sont à venir. Les dossiers `solutions/` vivent sur des branches (voir plus bas).
 
 ```
 aventuriers/
@@ -181,14 +182,24 @@ aventuriers/
 │   │   │   └── carnet-memoire/     ← Le Carnet avec useEffect, localStorage et horloge
 │   │   └── test-rapide.md
 │   │
-│   └── 07-combat/
+│   ├── 07-combat/
+│   │   ├── README.md
+│   │   ├── quete-7.md
+│   │   ├── projets-exemples/
+│   │   │   ├── combat-eparpille/   ← Le combat avec useState éparpillés
+│   │   │   └── combat-reducteur/   ← Le combat avec un réducteur (useReducer)
+│   │   ├── mise-en-ligne/
+│   │   │   └── deploy.yml          ← Le workflow de mise en ligne sur GitHub Pages
+│   │   └── test-rapide.md
+│   │
+│   └── 08-hooks/
 │       ├── README.md
-│       ├── quete-7.md
+│       ├── quete-8.md
 │       ├── projets-exemples/
-│       │   ├── combat-eparpille/   ← Le combat avec useState éparpillés
-│       │   └── combat-reducteur/   ← Le combat avec un réducteur (useReducer)
-│       ├── mise-en-ligne/
-│       │   └── deploy.yml          ← Le workflow de mise en ligne sur GitHub Pages
+│       │   ├── combat-encombre/    ← Le combat qui grossit, avant les hooks
+│       │   └── combat-hooks/       ← Le combat avec useCombat et ses hooks
+│       ├── simulation/
+│       │   └── combats.js          ← Le script Node qui joue des milliers de combats
 │       └── test-rapide.md
 │
 ├── 📁 ateliers-comparatifs/        ← Exercices de comparaison
@@ -282,6 +293,7 @@ main/                           ← Code principal (ce que tu lis)
 ├── solutions-ch5-phase2        ← Ch 5 : idem
 ├── solutions-ch6-phase2        ← Ch 6 : idem
 ├── solutions-ch7-phase2        ← Ch 7 : idem
+├── solutions-ch8-phase2        ← Ch 8 : idem
 └── solutions-ch45-mini-exos    ← Ch 4.5 : réponses aux mini-exos + solutions du test rapide
 ```
 
@@ -337,11 +349,11 @@ Semaine 4 : Chapitre 4 (État) + Chapitre 4.5 (Forge)
 Semaine 5 : Chapitre 5 (Contexte)
 Semaine 6 : Chapitre 6 (Effets)
 Semaine 7 : Chapitre 7 (Combat)
-Semaine 8 : Chapitre 8 (Hooks personnalisés)                (à venir)
+Semaine 8 : Chapitre 8 (Hooks personnalisés)
 Semaine 9 : Chapitre 9 (Le jeu complet)                     (à venir)
 ```
 
-**Tempo :** 1 chapitre/semaine, 4-8h/semaine (10-12h la semaine du Ch 4 et du Ch 4.5)
+**Tempo :** 1 chapitre/semaine, 4-9h/semaine (10-12h la semaine du Ch 4 et du Ch 4.5)
 
 ### **Pour un dev avec notions de JS**
 
@@ -352,15 +364,16 @@ Jour 4-5 : Ch 4 + 4.5 (État + technique)
 Jour 6 : Ch 5 (Contexte)
 Jour 7 : Ch 6 (Effets)
 Jour 8-9 : Ch 7 (Combat)
-Jour 10+ : Ch 8 et 9, le jeu complet (à venir)
+Jour 10-11 : Ch 8 (Hooks personnalisés)
+Jour 12+ : Ch 9, le jeu complet (à venir)
 ```
 
-**Tempo :** 2 semaines, 34-40h total
+**Tempo :** 2 semaines et demie, 42-49h total
 
 ### **Pour progresser au-delà**
 
 ```
-Chapitres 8 et 9 : hooks personnalisés, puis le jeu complet (à venir)
+Chapitre 9 : le jeu complet (à venir)
 Bonus : TypeScript, Testing, Patterns avancés
 Dépôt communauté : voir les variantes de projets
 ```
@@ -455,8 +468,8 @@ Ton nom sera dans les crédits ! 🙌
 ## 📊 Progression du projet
 
 ```
-✅ Chapitres 1, 2, 3, 4, 4.5, 5, 6, 7 : écrits (README, quête ou mini-exos, test rapide, exemples)
-🔜 Chapitre 8 (hooks personnalisés), chapitre 9 (le jeu complet) : à venir
+✅ Chapitres 1, 2, 3, 4, 4.5, 5, 6, 7, 8 : écrits (README, quête ou mini-exos, test rapide, exemples)
+🔜 Chapitre 9 (le jeu complet) : à venir
 🔜 Bonus, ressources : à venir
 ```
 

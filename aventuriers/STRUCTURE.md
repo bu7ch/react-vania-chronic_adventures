@@ -45,7 +45,8 @@ react-vania/aventuriers/                 ← Racine du projet
 │   ├── 05-contexte/
 │   ├── 06-effets/
 │   ├── 07-combat/
-│   └── [08-*, etc.]                   (à venir)
+│   ├── 08-hooks/
+│   └── [09-*, etc.]                   (à venir)
 │
 ├── 📁 projets-complets/                 ← Projets du début à la fin
 │   ├── 01-hero-gallery/
@@ -233,6 +234,7 @@ chapitres/
 ├── 05-contexte/
 ├── 06-effets/
 ├── 07-combat/
+├── 08-hooks/
 └── ...
 ```
 
@@ -788,7 +790,7 @@ solutions/                      (kebab-case)
 ```
 main                            (code stable)
 solutions-ch1-phase2            (phases 2 et 4 du Ch 1 + test rapide)
-solutions-ch2-phase2            (phases 2 et 4 du Ch 2 + test rapide ; idem Ch 3 à Ch 7)
+solutions-ch2-phase2            (phases 2 et 4 du Ch 2 + test rapide ; idem Ch 3 à Ch 8)
 solutions-ch45-mini-exos        (mini-exos et test rapide du Ch 4.5)
 
 feat/new-chapter-5              (nouvelles features)

@@ -648,4 +648,4 @@ Une confusion à lever : **`useReducer` n'est pas un « meilleur `useState` ».*
 
 Ton combat a des règles claires, rangées à un seul endroit, et bientôt une adresse à partager. Garde bien ce projet : c'est **lui** que tu feras grandir. Au Chapitre 8, tu apprendras à écrire tes propres hooks, pour sauvegarder la partie, faire attendre la riposte du monstre et affronter plusieurs adversaires.
 
-👉 Chapitre 8 : les hooks personnalisés *(à venir)*
+👉 [Chapitre 8 : Les hooks personnalisés, les techniques de l'aventurier](../08-hooks/README.md)

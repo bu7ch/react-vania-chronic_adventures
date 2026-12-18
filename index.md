@@ -24,3 +24,4 @@ Ce n'est pas un manuel technique ennuyeux : c'est une **quête initiatique** où
 - Chapitre 5 : [Le contexte, la voix du royaume](./aventuriers/chapitres/05-contexte/README.md)
 - Chapitre 6 : [Les effets, la mémoire du royaume](./aventuriers/chapitres/06-effets/README.md)
 - Chapitre 7 : [Le réducteur, les règles du combat](./aventuriers/chapitres/07-combat/README.md)
+- Chapitre 8 : [Les hooks personnalisés, les techniques de l'aventurier](./aventuriers/chapitres/08-hooks/README.md)

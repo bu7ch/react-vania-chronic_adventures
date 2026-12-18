@@ -745,7 +745,8 @@ Tu as :
 5. **Chapitre 5** : Le contexte, la voix du royaume (2 h de lecture + quête 4-5 h)
 6. **Chapitre 6** : Les effets, la mémoire du royaume (2 h de lecture + quête 4-5 h)
 7. **Chapitre 7** : Le réducteur, les règles du combat (2 h de lecture + quête 5-6 h)
-8. **Chapitres 8 et 9** : les hooks personnalisés, puis le jeu complet *(à venir)*
+8. **Chapitre 8** : Les hooks personnalisés, les techniques de l'aventurier (2 h de lecture + quête 6-7 h)
+9. **Chapitre 9** : le jeu complet *(à venir)*
 
 **Rythme :** 1 chapitre par semaine environ.
 
