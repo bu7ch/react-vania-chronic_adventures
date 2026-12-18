@@ -642,7 +642,7 @@ Une confusion à lever : **un hook n'est pas un endroit où l'on range un état 
 ## Ton plan d'attaque
 
 1. **Lis les sections 1 à 6** en testant chaque exemple dans ton projet d'essai (1 h 30).
-2. **Lis le début de la section 7**, puis **fais la Phase 1 de la [Quête 8](./quete-8.md)** sans ouvrir `combat-hooks/`. La quête entière dure 6-7 h, en 4 phases. La première est longue : prévois deux séances.
+2. **Lis le début de la section 7**, puis **fais la Phase 1 de la [Quête 8](./quete-8.md)** sans ouvrir `combat-hooks/`. La quête entière dure 6-7 h, en 4 phases. La première et la dernière sont longues : prévois deux séances pour chacune.
 3. **Reviens à la section 7**, compare tes hooks avec la démo et fais les trois expériences (30 min).
 4. **Termine la quête** : des hooks fautifs à réparer, des choix à justifier, puis plusieurs adversaires et un hook à toi.
 5. **Passe le [test rapide](./test-rapide.md)** (20 min).

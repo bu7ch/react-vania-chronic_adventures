@@ -15,7 +15,7 @@ Faire grandir **ton** jeu. Dans `mon-rpg`, tu vas couper le tour en deux temps, 
 | 3. Évaluer | Choisir entre hook, composant, contexte et simple fonction | 45-60 min |
 | 4. Défi | Plusieurs adversaires, un hook à toi, la nouvelle version en ligne | 120-135 min |
 
-> ⏱️ Fais **une phase par séance**. La Phase 1 en demande deux : elle est coupée exprès en « séance a » et « séance b ».
+> ⏱️ Fais **une phase par séance**. La Phase 1 et la Phase 4 en demandent deux : elles sont coupées exprès en « séance a » et « séance b ».
 
 > 🎯 **Règle d'or :** tape le code toi-même. `combat-encombre/` est ouvert : c'est ton modèle pour les étapes 1 à 7, mais essaie **avant** de regarder. `projets-exemples/combat-hooks/` reste **fermé jusqu'à la fin de la Phase 1**. Bloqué plus de 15 minutes ? Chaque étape finit par « Si tu bloques ».
 
@@ -40,7 +40,13 @@ Tu ne pars pas d'un projet vide. Tu modifies un jeu **vivant**, avec tes personn
 | 9 | Extraire `useMonsterTurn` | 10 min |
 | 10 | Assembler `useCombat` | 15 min |
 
-> 🧭 **Tu n'as pas fini le Chapitre 7 ?** Crée `mon-rpg` comme à l'[étape 1 de la Quête 7](../07-combat/quete-7.md#étape-1--créer-mon-rpg), mais copie dans `src/` les six fichiers de [`combat-reducteur/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-reducteur), avec le même `index.css`. Tape ensuite `git init -b main` à la racine de `mon-rpg` (installe Git et présente-toi à lui avec l'[étape 4](../07-combat/quete-7.md#étape-4--git-et-github), points 1 à 4). Tu n'as pas encore de règle à toi : à la place de l'étape 3, supprime `src/avant.js` et `src/essai.js`, puis fais un commit. Tu choisiras ta règle et tu mettras le jeu en ligne plus tard, avec la Phase 4 de la Quête 7. Ses conseils de code datent du tour d'un seul bloc : pour écrire ta règle, suis plutôt l'**étape 3 d'ici**. Son `case` finit par `waitForMonster`, pas par la riposte. Son geste, dans `useCombat.js`, envoie **seulement** son action : `useMonsterTurn` envoie déjà la riposte, et c'est là que va un dé lu par elle. Saute la comparaison avant / après : tu n'as pas d'ancienne version de ta règle.
+> 🧭 **Tu n'as pas fini le Chapitre 7 ?** Voici ton chemin :
+>
+> 1. Crée `mon-rpg` comme à l'[étape 1 de la Quête 7](../07-combat/quete-7.md#étape-1--créer-mon-rpg), avec le même `index.css`. Mais copie dans `src/` les six fichiers de [`combat-reducteur/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-reducteur).
+> 2. Installe Git et présente-toi à lui : [étape 4](../07-combat/quete-7.md#étape-4--git-et-github), points 1 à 4. Puis tape `git init -b main` à la racine de `mon-rpg`.
+> 3. Fais les étapes 1 et 2 d'ici, comme tout le monde.
+> 4. À la place de l'étape 3, supprime `src/avant.js` et `src/essai.js`, puis fais un commit.
+> 5. Continue à l'étape 4. Quand le texte parle de « ta règle », passe : tu l'inventeras au début de la Phase 4.
 
 ### Séance a : les règles
 
@@ -171,7 +177,7 @@ Ta règle a un champ que la riposte lit, comme `poison` ou `armor` ? Ajoute-le �
   }
 ```
 
-Fais pareil pour `handleDefend` et `handlePotion`. React donne les deux actions au réducteur l'une après l'autre : la seconde part du résultat de la première. Il n'affiche que la fin, donc la phase `"riposte"` ne se voit pas encore. Et si le coup achève le monstre, ou si la potion est refusée ? La riposte part quand même, mais ta garde la refuse.
+Fais pareil pour `handleDefend` et `handlePotion`. (Tu as des raccourcis clavier, le bonus du Chapitre 7 ? Ils doivent appeler ces gestionnaires, et non `dispatch` directement : la riposte manquerait.) React donne les deux actions au réducteur l'une après l'autre : la seconde part du résultat de la première. Il n'affiche que la fin, donc la phase `"riposte"` ne se voit pas encore. Et si le coup achève le monstre, ou si la potion est refusée ? La riposte part quand même, mais ta garde la refuse.
 
 **Comment tester, dans le navigateur :** joue un combat entier. Il se déroule comme avant, sauf le journal : **deux lignes par tour**, avec le même numéro. Essaie aussi ta règle personnelle : elle marche encore, même si sa phrase peut manquer au journal. Joue **plusieurs tours** pendant qu'elle agit. Puis fais un commit.
 
@@ -535,6 +541,8 @@ Il reste dans `App` un réducteur, un réglage, trois appels et des gestionnaire
 
 **D'abord, renomme.** Dans `App.jsx`, `handleAttack` devient `attack`, `handleDefend` devient `defend`, `handlePotion` devient `drink`, `handleRestart` devient `restart`. N'oublie pas les `onClick`.
 
+**Tu as fait le bonus « Le clavier » du Chapitre 7 ?** Son effet appelle ces fonctions : change aussi leurs noms dedans, et dans ses dépendances. Il reste dans `App.jsx` pour l'instant, car une touche n'est pas une règle du combat. Le linter dit peut-être que ces fonctions changent à chaque rendu, et te conseille un hook que tu ne connais pas : c'est sans danger, et le message disparaît quand elles seront dans `useCombat.js`. Tu en feras un hook en Phase 4, à l'étape 7.
+
 Pour le geste de **ta** règle, n'enlève pas simplement `handle` : `handlePoison` deviendrait `poison`, et ce nom est déjà pris par le champ que tu sors de `state`. Choisis **un verbe qu'aucun champ de l'état n'utilise**, et qui ne commence pas par `use` (ce n'est pas un hook) :
 
 | Ta règle | Son champ | Son geste |
@@ -574,7 +582,7 @@ const { state, speed, setSpeed, attack, defend, drink, restart } = useCombat(); 
 ### Critère de fin
 
 - Ton jeu a toujours ton univers et ta règle, et une partie survit au rechargement, même pendant une attente.
-- `App.jsx` ne contient plus ni `useReducer`, ni `useState`, ni `useEffect`, ni `localStorage`, ni dé.
+- `App.jsx` ne contient plus ni `useReducer`, ni `useState`, ni `useEffect`, ni `localStorage`, ni dé. Une seule exception : l'effet de tes raccourcis clavier, si tu avais fait ce bonus.
 - `localStorage` n'apparaît que dans `save.js`, `setTimeout` que dans `useMonsterTurn.js`.
 - `readSave`, `loadCombat` et `loadSpeed` n'ont pas de `use` dans leur nom, et tu sais dire pourquoi.
 - Aucun bouton n'utilise `disabled`. La console est vide, et `npm run lint` ne signale rien.
@@ -950,6 +958,8 @@ Tu sais écrire un hook. Il reste à savoir quand **ne pas** en écrire. Garde s
 
 Chaque écran est écrit deux fois. Les deux versions d'un même écran font exactement la même chose. Pour les voir tourner, sers-toi de ton **projet d'essai**, pas de `mon-rpg` : remplace tout le contenu de `src/App.jsx` par une version, recharge, essaie-la, puis passe à la suivante.
 
+**D'abord, le style.** Les jauges de l'écran 1 sont dessinées par le CSS du cours. Dans ton projet d'essai, remplace `src/index.css` par [celui du Chapitre 2](../02-react-vania/code-demo/index.css). Sinon, tu ne verras que les textes : les barres n'ont ni hauteur, ni couleur.
+
 **Écran 1 : les jauges.** L'endurance et la magie, sous forme de barres.
 
 *Version A :*
@@ -1179,21 +1189,26 @@ Tranche chaque cas et justifie en une phrase. « Rien » est une réponse possib
 
 ### Partie C : le code d'un camarade
 
-Un camarade a terminé sa Phase 1. Pour chaque choix, décide : **garder**, ou **changer** (en quoi ?). Justifie.
+Un camarade a terminé sa Phase 1. Pour chaque choix, décide : **garder**, ou **changer** (en quoi ?). Justifie. Les deux premiers sont obligatoires :
+
+| Ce qu'il a écrit | Garder ou changer ? | Pourquoi ? |
+|------------------|---------------------|------------|
+| `useGame()` : le combat, la musique, la couleur du thème et le titre de l'onglet, dans un seul hook de 150 lignes | | |
+| `useMonsterTurn`, appelé à un seul endroit de son jeu | | |
+
+**Si tu as le temps**, continue avec ces quatre-là :
 
 | Ce qu'il a écrit | Garder ou changer ? | Pourquoi ? |
 |------------------|---------------------|------------|
 | `useDamage(turn, roll)`, qui renvoie `isHeavyTurn(turn) ? roll * 2 : roll` | | |
-| `useMonsterTurn`, appelé à un seul endroit de son jeu | | |
 | `useCombat()` appelé dans `App`, puis une seconde fois dans le journal, « pour lire `log` sans props » | | |
-| `useGame()` : le combat, la musique, la couleur du thème et le titre de l'onglet, dans un seul hook de 150 lignes | | |
 | Un contexte pour donner `hero` à `FighterCard`, enfant direct d'`App` | | |
 | `useSave(key, value)`, appelé par trois composants, chacun avec sa clé | | |
 
 ### Débat
 
 1. « Je mets toute ma logique dans des hooks, et mes composants ne font que dix lignes. » Que gagne ce camarade ? Que paient ceux qui lisent son code ?
-2. Ton `useCombat` n'est appelé qu'une fois, et `App.jsx` marchait sans lui. Défends-le en deux phrases. Puis défends l'avis contraire, en deux phrases aussi.
+2. *(Si tu as le temps.)* Ton `useCombat` n'est appelé qu'une fois, et `App.jsx` marchait sans lui. Défends-le en deux phrases. Puis défends l'avis contraire, en deux phrases aussi.
 3. Reprends le dernier cas de la Partie B. Qu'est-ce qui te ferait changer d'avis ? Décris une **raison**, pas un nombre de lignes.
 
 **Il n'y a pas de réponse unique** pour les notes de la Partie A, ni pour le dernier cas de la Partie B. Pour les autres cas, une réponse est nettement meilleure que les autres. Sauras-tu la défendre ?
@@ -1206,19 +1221,29 @@ Ton jeu a un combat. Il lui faut une **aventure** : plusieurs adversaires, de pl
 
 | Étape | Ce que tu fais | Durée |
 |-------|----------------|-------|
+| **Séance a** | **L'aventure** | **75-80 min** |
 | 1 | Mettre de côté deux vieilles parties | 5 min |
 | 2 | Ranger les adversaires dans un tableau | 10 min |
 | 3 | Passer au suivant | 20 min |
 | 4 | Montrer l'aventure | 15 min |
 | 5 | Mesurer et régler | 15-20 min |
 | 6 | Ouvrir une vieille partie | 10 min |
+| **Séance b** | **Ton hook, et la mise en ligne** | **45-55 min** |
 | 7 | Écrire un hook à toi | 30-35 min |
 | 8 | Mettre à jour le README et publier | 10 min |
 | 9 | Répondre aux questions de relecture | 5-10 min |
 
 Tu travailles dans `mon-rpg`. Comme en Phase 1, le jeu marche à la fin de chaque étape. Les étapes 2 à 8 finissent chacune par un commit. La première ne change aucun fichier : il n'y a rien à enregistrer. N'envoie rien avant l'étape 8.
 
-> 🧭 **Tu es parti de `combat-reducteur` ?** Choisis d'abord ton univers et ta règle (Phase 4 de la [Quête 7](../07-combat/quete-7.md#étape-1--ton-univers), étapes 1 et 2), avec les trois questions de l'[étape 3 d'ici](#étape-3--adapter-ta-règle). Relis aussi la fin de l'encadré 🧭 qui ouvre la Phase 1 : le geste de ta règle n'envoie que **son** action, car `useMonsterTurn` envoie déjà la riposte, et tu sautes la comparaison avant / après. Garde la mise en ligne pour l'étape 8. Compte une heure de plus.
+> 🧭 **Tu es parti de `combat-reducteur` ?** Commence par ce qui te manque. Compte une heure de plus.
+>
+> 1. Choisis ton univers et ta règle, avec les [étapes 1 et 2 de la Phase 4 de la Quête 7](../07-combat/quete-7.md#étape-1--ton-univers).
+> 2. Leurs conseils de code datent du tour d'un seul bloc. Pour écrire ta règle, suis les trois questions de l'[étape 3 d'ici](#étape-3--adapter-ta-règle) : son `case` finit par `waitForMonster`, pas par la riposte.
+> 3. Son geste, dans `useCombat.js`, envoie **seulement** son action : `useMonsterTurn` envoie déjà la riposte. Un dé lu par la riposte va donc dans `useMonsterTurn.js`.
+> 4. Saute la comparaison avant / après : tu n'as pas d'ancienne version de ta règle.
+> 5. Fais un commit, puis commence l'étape 1. La mise en ligne attendra l'étape 8.
+
+### Séance a : l'aventure
 
 ### Étape 1 : Mettre de côté deux vieilles parties
 
@@ -1320,10 +1345,16 @@ import { opponents } from "./opponents.js";
 
 const next = { type: "next" };
 
-// Une victoire contre le premier, avec un héros blessé.
+// Une victoire contre le premier, au tour 6, avec un héros blessé.
 // Ajoute ici les champs de ta règle, avec une valeur DIFFÉRENTE de celle du départ :
 // `poison: 2`, `armor: 1`, `bombs: 0`...
-const won = { ...initialState, phase: "won", guarding: true, hero: { ...initialState.hero, health: 7 } };
+const won = {
+  ...initialState,
+  phase: "won",
+  turn: 6,
+  guarding: true,
+  hero: { ...initialState.hero, health: 7 },
+};
 const after = combatReducer(won, next);
 
 console.log(after); // lis chaque champ : est-ce ce que tu as décidé ?
@@ -1344,7 +1375,7 @@ opponents.forEach((opponent, stage) => {
 });
 ```
 
-**Pourquoi une valeur différente ?** Tu as décidé de rendre la bombe à chaque combat, et tu as oublié la ligne. Avec `bombs: 1`, la valeur de départ, tu lirais 1 et tout semblerait juste. Avec `bombs: 0`, tu lis 0 : l'oubli se voit.
+**Pourquoi une valeur différente ?** Tu as décidé de rendre la bombe à chaque combat, et tu as oublié la ligne. Avec `bombs: 1`, la valeur de départ, tu lirais 1 et tout semblerait juste. Avec `bombs: 0`, tu lis 0 : l'oubli se voit. C'est aussi pour cela que cette victoire arrive au tour 6, et pas au tour 1.
 
 **Prédis** l'état affiché, champ par champ, puis lance `node src/essai.js`. Tu dois lire ensuite cinq `true`, et une vie qui baisse quand la force monte (une armure peut cacher une petite différence). Dans le navigateur, rien n'a encore changé : personne n'envoie `"next"`. Supprime `src/essai.js`, puis fais un commit.
 
@@ -1382,7 +1413,7 @@ Remets les vraies vies, clique sur « Rejouer », et fais un commit.
 Ton aventure est-elle jouable ? Ne devine pas : fais jouer l'ordinateur. Ton réducteur n'a besoin ni de React, ni du navigateur. C'est le moment d'en profiter.
 
 1. À la racine de `mon-rpg`, **à côté** de `src`, crée un dossier `simulation`. Copie dedans [`simulation/combats.js`](./simulation/combats.js).
-2. Lis-le. Il joue 10 000 aventures entières, avec deux joueurs : un pressé, qui attaque toujours, et un prudent, qui boit et se protège à temps. Les endroits à adapter sont marqués ✏️ : tes dés, et le geste de ta règle.
+2. Lis-le. Il joue 10 000 aventures entières, avec deux joueurs : un pressé, qui attaque toujours, et un prudent, qui boit et se protège à temps. Les endroits à adapter sont marqués ✏️ : tes dés, et le geste de ta règle. (Tu avais écrit « Mille combats » en bonus au Chapitre 7 ? Ce script le remplace, supprime l'ancien. Sa boucle `while (state.phase === "fight")` s'arrête maintenant après un seul coup, puisque la phase devient `"riposte"`.)
 3. Lance-le, à la racine de `mon-rpg` :
 
    ```bash
@@ -1406,7 +1437,7 @@ Change **un** nombre à la fois, relance, et note le résultat. Arrête-toi quan
 
 **2. Avec ta règle.** Ajoute son geste au prudent, et relance. S'il dépasse 80 %, affaiblis ta règle (moins de dégâts, un stock plus rare) ou renforce les adversaires, jusqu'à revenir entre 60 et 80 %. S'il réussit moins qu'avant, ta règle est trop faible, ou ta stratégie la joue au mauvais moment : viser un adversaire presque à terre, par exemple, gaspille un tour.
 
-**Ta règle n'a pas de geste** (Armure, Dernier souffle) ? Le script la joue déjà, dès la première mesure. Pour la première, éteins-la : `armor: 0` dans `initialState`, ou un bonus de 0. Pour la seconde, rallume-la.
+**Ta règle n'a pas de geste** (Armure, Dernier souffle) ? Le script la joue déjà, sans rien ajouter. Pour la mesure 1, éteins-la : `armor: 0` dans `initialState`, ou un bonus de 0. Pour la mesure 2, rallume-la.
 
 Voici un exemple, avec la règle « Viser », les trois adversaires de l'étape 2, 20 points de vie et une potion après chaque victoire :
 
@@ -1454,6 +1485,10 @@ Les deux se défendent. Écris ton choix et sa raison dans un commentaire.
 
 > 📌 Plus tard, tu changeras peut-être l'**ordre** des adversaires. Le rang existe toujours, mais désigne quelqu'un d'autre, et aucun test ne le voit. Dans ce cas, change de clé, comme en Phase 1.
 
+**Fin de la séance a.** Ton héros traverse une aventure entière, mesurée, et même une vieille partie ne casse plus la page. Tout est dans tes commits : tu peux t'arrêter là.
+
+### Séance b : ton hook, et la mise en ligne
+
 ### Étape 7 : Écrire un hook à toi
 
 Jusqu'ici, tous tes hooks étaient prévus par le cours. Celui-ci vient de toi. Il est **obligatoire**, et il doit servir à quelque chose que le joueur **voit**.
@@ -1474,6 +1509,8 @@ Pars d'une de ces idées, ou de la tienne :
 | **Ton idée** | À toi | Cherche ce qui change, et ce qui manque à `App` |
 
 #### Les pièges des raccourcis
+
+Tu avais fait ce bonus au Chapitre 7 ? Ton effet attend dans `App.jsx` : extrais-le, comme `useSave` en Phase 1. Puis provoque les pièges ci-dessous, car il les a sans doute.
 
 Appelle-le dans `App` : `useShortcuts({ a: attack, d: defend })`. L'écouteur `keydown` se branche sur `window`, comme au [Chapitre 6](../06-effets/README.md), et `event.key` donne la touche. La première version marche tout de suite, et cache quatre surprises. **Provoque chacune avant de la corriger :**
 
@@ -1541,12 +1578,15 @@ C'est ton premier envoi depuis la Phase 1. Tous tes commits partiront ensemble.
    git push
    ```
 
-**Tu n'as pas encore de dépôt sur GitHub ?** À la place du point 3, suis la Phase 4 de la Quête 7, avec ces différences :
+**Tu n'as pas encore de dépôt sur GitHub ?** Saute le point 1 : ton README s'écrit à la fin. Fais le point 2. Puis, à la place du point 3, suis la Phase 4 de la Quête 7, avec ces différences :
 
 1. Fais l'[étape 3](../07-combat/quete-7.md#étape-3--préparer-le-jeu), puis le point 5 de l'[étape 4](../07-combat/quete-7.md#étape-4--git-et-github), qui prépare la connexion.
-2. Crée le dépôt vide, au début de l'[étape 5](../07-combat/quete-7.md#étape-5--le-premier-envoi). Ensuite, `git status` répond `On branch main` (`Sur la branche main`), et la Quête 7 te dit alors de t'arrêter et de déplacer le dossier. **Pas ici : cette réponse est attendue.** Tu as créé ton dépôt Git en Phase 1. Pour en être sûr, tape `git log --oneline` : la liste montre **tes** commits. Si ce sont ceux du cours, là, arrête-toi et déplace `mon-rpg`.
-3. **Saute `git init -b main`**, et reprends à `git add .`. Suis la fin de l'étape 5 : `git commit`, `git remote add origin`, puis `git push -u origin main`. Le commit répond `nothing to commit` (`rien à valider`) ? Continue, tout était déjà enregistré. Tous tes commits partent ensemble.
-4. Finis par l'[étape 6](../07-combat/quete-7.md#étape-6--publier-le-jeu), qui publie le jeu, et par l'[étape 7](../07-combat/quete-7.md#étape-7--le-readme-de-ton-dépôt) : ton README est encore celui de Vite. Puis reviens ici.
+2. Crée le dépôt vide, au début de l'[étape 5](../07-combat/quete-7.md#étape-5--le-premier-envoi), puis tape `git status`.
+   - **Il répond `On branch main`** (`Sur la branche main`) : la Quête 7 te dit de t'arrêter et de déplacer le dossier. **Pas ici, cette réponse est attendue** : tu as créé ton dépôt Git en Phase 1. Pour en être sûr, tape `git log --oneline` : la liste montre **tes** commits. Si ce sont ceux du cours, là, arrête-toi et déplace `mon-rpg`. Sinon, **saute `git init -b main`** et reprends à `git add .`.
+   - **Il répond `fatal`** : tu avais copié le dossier au lieu d'utiliser Git. Fais d'abord les points 1 à 4 de l'étape 4, puis suis l'étape 5 comme elle est écrite, `git init` compris.
+3. Suis la fin de l'étape 5 : `git commit`, `git remote add origin`, puis `git push -u origin main`. Si tu as sauté `git init`, le second `git status` ne montre que les fichiers **changés** depuis ton dernier commit, et non toute la liste de la Quête 7. Le commit répond `nothing to commit` (`rien à valider`) ? Continue, tout était déjà enregistré.
+4. Publie le jeu avec l'[étape 6](../07-combat/quete-7.md#étape-6--publier-le-jeu).
+5. Écris ton README avec l'[étape 7](../07-combat/quete-7.md#étape-7--le-readme-de-ton-dépôt), qui vide celui de Vite. Ajoutes-y ce que demande le point 1 ci-dessus, puis envoie.
 
 **Comment tester :** attends la coche verte dans l'onglet **Actions**, puis ouvre ton adresse publique, console ouverte. Bats le premier adversaire, recharge, passe au suivant. Essaie ton hook. Puis fais-le sur ton téléphone, en navigation privée, comme un inconnu.
 
@@ -1577,11 +1617,11 @@ Tu as fini la Quête 8 quand :
 
 - ✅ Phase 1 : le tour se joue en deux temps, ta règle suit, la partie survit au rechargement, même pendant une attente, et la logique vit dans `save.js`, `useMonsterTurn.js` et `useCombat.js`
 - ✅ Phase 2 : les 8 hooks fautifs prédits, expliqués et corrigés, les 6 questions répondues par écrit
-- ✅ Phase 3 : les grilles remplies et justifiées
+- ✅ Phase 3 : les grilles remplies et justifiées, et les questions 1 et 3 du débat discutées ou écrites (ce qui est marqué « si tu as le temps » est facultatif)
 - ✅ Phase 4 :
   - au moins trois adversaires à toi se suivent, la fin de l'aventure se voit, et « Rejouer » ramène au premier
   - une partie sans étape, ou avec une étape inconnue, ne casse pas la page
-  - tu as mesuré ton équilibre : le pressé va rarement au bout, le prudent assez souvent
+  - tu as mesuré ton équilibre, ta règle comprise : le pressé va au bout moins d'une fois sur dix, le prudent entre 60 et 80 % du temps
   - ton hook sert à quelque chose de visible, et sa justification est dans le README de ton dépôt
   - la console est vide, `npm run lint` ne signale rien, la nouvelle version est en ligne, et les 4 questions de relecture sont répondues
 
