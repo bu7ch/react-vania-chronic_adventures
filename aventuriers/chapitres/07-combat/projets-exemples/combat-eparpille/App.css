@@ -1,0 +1,52 @@
+/* Rien à comprendre ici : les deux cartes côte à côte, la rangée de boutons, le bouton « Rejouer ».
+   🎨 À ajouter À CÔTÉ de src/index.css du Chapitre 2, qui habille déjà les cartes et les boutons. */
+
+/* La caméra de l'en-tête porte le numéro du chapitre */
+:root {
+  --cam: "CAM 07";
+}
+
+/* Deux combattants côte à côte, l'un sous l'autre quand l'écran est étroit */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.gallery .card {
+  margin: 0;
+}
+
+/* L'étiquette K.O. descend sur la ligne de vie : en haut, elle toucherait un nom long */
+.gallery .card.ko::after {
+  top: 3.75rem;
+}
+
+/* La ligne d'annonce garde la même hauteur avec ou sans cadre rouge :
+   les boutons ne bougent pas sous la souris d'un tour à l'autre */
+.announce {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: 2.4rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.actions button {
+  flex: 1 1 auto;
+}
+
+/* Rejouer : la seule action possible après le combat, en jaune */
+.restart {
+  margin-top: 1.25rem;
+  border-color: var(--signal);
+  color: var(--signal);
+}

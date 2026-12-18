@@ -30,6 +30,7 @@ has index.html "assets/css/site.css"
 has index.html '<link rel="canonical" href="https://bu7ch.github.io/react-vania-chronic_adventures/" />'
 [ -s "$OUT/assets/css/site.css" ] || fail "assets/css/site.css absent ou vide"
 has aventuriers/chapitres/06-effets/index.html "EN DIRECT · CAM 06 · REACT-VANIA"
+has aventuriers/chapitres/07-combat/index.html "EN DIRECT · CAM 07 · REACT-VANIA"
 has aventuriers/chapitres/02-react-vania/quete-2.html "EN DIRECT · CAM 02 · REACT-VANIA"
 has aventuriers/chapitres/04-5-forge-reactomancien/index.html "EN DIRECT · CAM 04.5 · REACT-VANIA"
 has aventuriers/chapitres/04-5-forge-reactomancien/ateliers-comparatifs/react-vs-vanilla.html "EN DIRECT · CAM 04.5 · REACT-VANIA"

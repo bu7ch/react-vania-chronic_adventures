@@ -11,7 +11,7 @@
 
 ## 1. Le constat : des props qui ne font que passer
 
-Le dossier [`projets-exemples/carnet-depart/`](./projets-exemples/carnet-depart/) contient un Carnet de quêtes qui fonctionne : ajouter, terminer, rouvrir, supprimer, filtrer. Son état vit dans `App`, comme tu l'as appris au Chapitre 4. Voici son arbre de composants :
+Le dossier [`projets-exemples/carnet-depart/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/05-contexte/projets-exemples/carnet-depart) contient un Carnet de quêtes qui fonctionne : ajouter, terminer, rouvrir, supprimer, filtrer. Son état vit dans `App`, comme tu l'as appris au Chapitre 4. Voici son arbre de composants :
 
 ```
 App                 ← possède l'état (quests) et les fonctions toggleQuest, removeQuest
@@ -479,7 +479,7 @@ C'est le seul hook « maison » de ce chapitre. Écrire tes propres hooks est un
 
 ## 7. Assembler : le Carnet sans prop drilling
 
-Le dossier [`projets-exemples/carnet-contexte/`](./projets-exemples/carnet-contexte/) est le Carnet de départ, refait avec tout ce chapitre. Même comportement, même apparence, mais plus aucun composant ne transmet une prop qu'il n'utilise pas :
+Le dossier [`projets-exemples/carnet-contexte/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/05-contexte/projets-exemples/carnet-contexte) est le Carnet de départ, refait avec tout ce chapitre. Même comportement, même apparence, mais plus aucun composant ne transmet une prop qu'il n'utilise pas :
 
 ```
 App              ← installe QuestsProvider (l'état et les fonctions vivent dedans)
@@ -550,7 +550,7 @@ Une confusion à lever : **le contexte n'est pas un état, ni une variable globa
 ## Ton plan d'attaque
 
 1. **Lis ce chapitre** en testant chaque exemple dans ton projet (1 h 15).
-2. **Fais tourner la démo** [`carnet-contexte`](./projets-exemples/carnet-contexte/) et fais les trois expériences de la section 7 (30 min).
+2. **Fais tourner la démo** [`carnet-contexte`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/05-contexte/projets-exemples/carnet-contexte) et fais les trois expériences de la section 7 (30 min).
 3. **Fais la Quête 5** dans [`quete-5.md`](./quete-5.md) (4-5 h, 4 phases).
 4. **Passe le [test rapide](./test-rapide.md)** (20 min).
 

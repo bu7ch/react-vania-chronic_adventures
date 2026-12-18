@@ -11,7 +11,7 @@
 
 ## 1. Le constat : le Carnet oublie
 
-Le dossier [`projets-exemples/carnet-oublieux/`](./projets-exemples/carnet-oublieux/) contient le Carnet de quêtes du Chapitre 5, sans aucun changement. Fais-le tourner, ajoute une quête, termine-en une autre. Puis **recharge la page** (F5). Tout est revenu comme au premier jour : trois quêtes, les mêmes que toujours.
+Le dossier [`projets-exemples/carnet-oublieux/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/06-effets/projets-exemples/carnet-oublieux) contient le Carnet de quêtes du Chapitre 5, sans aucun changement. Fais-le tourner, ajoute une quête, termine-en une autre. Puis **recharge la page** (F5). Tout est revenu comme au premier jour : trois quêtes, les mêmes que toujours.
 
 La raison tient en deux lignes :
 
@@ -477,7 +477,7 @@ Un repère simple : un `setState` appelé directement dans le corps d'un effet e
 
 ## 7. Assembler : le Carnet qui se souvient
 
-Le dossier [`projets-exemples/carnet-memoire/`](./projets-exemples/carnet-memoire/) est le Carnet oublieux, avec une mémoire et une horloge. [`QuestsProvider.jsx`](./projets-exemples/carnet-memoire/QuestsProvider.jsx) lit le registre au démarrage et l'écrit dans un effet ; [`TavernClock.jsx`](./projets-exemples/carnet-memoire/TavernClock.jsx), nouveau, est l'horloge ; [`App.jsx`](./projets-exemples/carnet-memoire/App.jsx) l'affiche avec un bouton pour la masquer, et [`App.css`](./projets-exemples/carnet-memoire/App.css) lui ajoute quelques lignes de style (rien à comprendre ici). Les autres fichiers sont identiques à ceux du Chapitre 5.
+Le dossier [`projets-exemples/carnet-memoire/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/06-effets/projets-exemples/carnet-memoire) est le Carnet oublieux, avec une mémoire et une horloge. [`QuestsProvider.jsx`](./projets-exemples/carnet-memoire/QuestsProvider.jsx) lit le registre au démarrage et l'écrit dans un effet ; [`TavernClock.jsx`](./projets-exemples/carnet-memoire/TavernClock.jsx), nouveau, est l'horloge ; [`App.jsx`](./projets-exemples/carnet-memoire/App.jsx) l'affiche avec un bouton pour la masquer, et [`App.css`](./projets-exemples/carnet-memoire/App.css) lui ajoute quelques lignes de style (rien à comprendre ici). Les autres fichiers sont identiques à ceux du Chapitre 5.
 
 ### Lire le registre : pas un effet
 
@@ -609,12 +609,12 @@ Une confusion à lever : **un effet n'est pas un « quand X change, fais Y ».**
 ## Ton plan d'attaque
 
 1. **Lis ce chapitre** en testant chaque exemple dans ton projet (1 h 15).
-2. **Fais tourner la démo** [`carnet-memoire`](./projets-exemples/carnet-memoire/) et fais les trois expériences de la section 7 (30 min).
+2. **Fais tourner la démo** [`carnet-memoire`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/06-effets/projets-exemples/carnet-memoire) et fais les trois expériences de la section 7 (30 min).
 3. **Fais la Quête 6** dans [`quete-6.md`](./quete-6.md) (4-5 h, 4 phases).
 4. **Passe le [test rapide](./test-rapide.md)** (20 min).
 
 ## Prochaines étapes
 
-Ton Carnet se souvient de tout, et tu sais où ranger ce qui n'est pas un simple calcul. Avec l'état, le contexte et les effets, tu as en main les outils de base de React. Avant d'en ajouter d'autres, le cours fait une pause pour soigner l'apparence : une **passe sur l'interface**, pour que tes projets aient l'allure de vraies applications. Ensuite viendra le Chapitre 7.
+Ton Carnet se souvient de tout, et tu sais où ranger ce qui n'est pas un simple calcul. Avec l'état, le contexte et les effets, tu as en main les outils de base de React. Il est temps de les mettre au service d'un vrai projet. Au Chapitre 7, tu commences **ton jeu** : un combat dont les règles sont réunies dans une seule fonction, le **réducteur**, avec un nouveau hook, `useReducer`. Tu le mettras en ligne, et tu pourras le montrer dans ton portfolio.
 
-👉 La passe sur l'interface, puis le Chapitre 7 *(à venir)*
+👉 [Chapitre 7 : Le réducteur, les règles du combat](../07-combat/README.md)

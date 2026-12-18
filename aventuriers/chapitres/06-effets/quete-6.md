@@ -8,13 +8,13 @@ Donner une mémoire au Carnet de quêtes : il doit survivre au rechargement de l
 **Difficulté :** Facile → Moyen → Moyen → Difficile
 **Prérequis :** avoir lu le [Chapitre 6](./README.md) et terminé la [Quête 5](../05-contexte/quete-5.md).
 
-> 🎯 **Règle d'or :** tape le code toi-même. Tu as lu le chemin dans le README : en Phase 1, refais-le **sans regarder** [`projets-exemples/carnet-memoire/`](./projets-exemples/carnet-memoire/) ni les extraits de la section 7. Compare seulement une fois la Phase 1 finie.
+> 🎯 **Règle d'or :** tape le code toi-même. Tu as lu le chemin dans le README : en Phase 1, refais-le **sans regarder** [`projets-exemples/carnet-memoire/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/06-effets/projets-exemples/carnet-memoire) ni les extraits de la section 7. Compare seulement une fois la Phase 1 finie.
 
 ---
 
 ## Phase 1 : CREATE (Créer) — 60-75 min
 
-Ton point de départ est le Carnet oublieux, [`projets-exemples/carnet-oublieux/`](./projets-exemples/carnet-oublieux/) : le Carnet d'arrivée du Chapitre 5. Tu vas le rendre persistant, étape par étape, puis lui ajouter une horloge.
+Ton point de départ est le Carnet oublieux, [`projets-exemples/carnet-oublieux/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/06-effets/projets-exemples/carnet-oublieux) : le Carnet d'arrivée du Chapitre 5. Tu vas le rendre persistant, étape par étape, puis lui ajouter une horloge.
 
 ### Étape 1 : Installer le Carnet oublieux et constater l'oubli
 
@@ -73,7 +73,7 @@ Puis ajoute une quête et recharge la page. La quête est perdue, et le texte de
 - L'horloge bat une fois par seconde, et s'arrête quand on la masque.
 - La console n'affiche aucun avertissement, et `npm run lint` ne signale rien.
 
-Une fois fini, et seulement alors, compare avec [`projets-exemples/carnet-memoire/`](./projets-exemples/carnet-memoire/). Les noms et les commentaires peuvent différer : ce qui compte, c'est **où** sont la lecture et l'écriture, et le nettoyage de l'horloge.
+Une fois fini, et seulement alors, compare avec [`projets-exemples/carnet-memoire/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/06-effets/projets-exemples/carnet-memoire). Les noms et les commentaires peuvent différer : ce qui compte, c'est **où** sont la lecture et l'écriture, et le nettoyage de l'horloge.
 
 ---
 
@@ -502,7 +502,7 @@ Quand ça marche, réponds par écrit :
 3. Lance deux défis, l'horloge affichée. Combien de minuteurs tournent ? Comment l'as-tu vérifié ? Et après un abandon ?
 4. **Regarde ton Carnet comme un joueur.** Le temps qui défile attire-t-il l'œil ? Le message d'échec se remarque-t-il ? Les boutons de la carte bougent-ils quand le compte à rebours apparaît ou disparaît ? Note trois choses qui te gênent à l'écran, et une idée pour chacune.
 
-**Ces questions annoncent la suite du cours.** Les 1 et 2 montrent qu'un état vit dans un composant précis et disparaît avec lui : choisir où il vit, c'est choisir combien de temps il dure. La 3 vérifie que tu sais compter ce que tes effets laissent en marche. La 4 prépare la **passe sur l'interface** qui suit ce chapitre : ton Carnet marche, il est temps qu'il ait fière allure. Garde tes réponses.
+**Ces questions annoncent la suite du cours.** Les 1 et 2 montrent qu'un état vit dans un composant précis et disparaît avec lui : choisir où il vit, c'est choisir combien de temps il dure. La 3 vérifie que tu sais compter ce que tes effets laissent en marche. La 4 t'apprend à regarder ton Carnet comme un joueur : une application qui marche doit aussi être agréable à lire. Garde tes réponses.
 
 ### Bonus (optionnel)
 
