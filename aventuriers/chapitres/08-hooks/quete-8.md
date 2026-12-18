@@ -27,20 +27,20 @@ Tu ne pars pas d'un projet vide. Tu modifies un jeu **vivant**, avec tes personn
 
 | Étape | Ce que tu fais | Durée |
 |-------|----------------|-------|
-| **Séance a** | **Les règles** | **60-65 min** |
+| **Séance a** | **Les règles** | **55-60 min** |
 | 1 | Mettre ton jeu à l'abri | 5 min |
-| 2 | Couper le tour en deux | 35 min |
+| 2 | Couper le tour en deux | 30 min |
 | 3 | Adapter ta règle | 20-25 min |
-| **Séance b** | **L'écran, la mémoire, les hooks** | **75-85 min** |
+| **Séance b** | **L'écran, la mémoire, les hooks** | **80-90 min** |
 | 4 | Réparer l'écran | 15 min |
-| 5 | Sauvegarder et relire la partie | 15 min |
-| 6 | Faire attendre le monstre | 10 min |
-| 7 | Régler le rythme | 10 min |
-| 8 | Extraire `save.js` | 5-10 min |
-| 9 | Extraire `useMonsterTurn` | 5 min |
-| 10 | Assembler `useCombat` | 15-20 min |
+| 5 | Sauvegarder et relire la partie | 10-15 min |
+| 6 | Faire attendre le monstre | 15 min |
+| 7 | Régler le rythme | 10-15 min |
+| 8 | Extraire `save.js` | 5 min |
+| 9 | Extraire `useMonsterTurn` | 10 min |
+| 10 | Assembler `useCombat` | 15 min |
 
-> 🧭 **Tu n'as pas fini le Chapitre 7 ?** Crée `mon-rpg` comme à l'[étape 1 de la Quête 7](../07-combat/quete-7.md#étape-1--créer-mon-rpg), mais copie dans `src/` les six fichiers de [`combat-reducteur/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-reducteur), avec le même `index.css`. Tape ensuite `git init -b main` à la racine de `mon-rpg` (installe Git et présente-toi à lui avec l'[étape 4](../07-combat/quete-7.md#étape-4--git-et-github), points 1 à 4). Tu n'as pas encore de règle à toi : saute l'étape 3. Tu choisiras ta règle et tu mettras le jeu en ligne plus tard, avec la Phase 4 de la Quête 7.
+> 🧭 **Tu n'as pas fini le Chapitre 7 ?** Crée `mon-rpg` comme à l'[étape 1 de la Quête 7](../07-combat/quete-7.md#étape-1--créer-mon-rpg), mais copie dans `src/` les six fichiers de [`combat-reducteur/`](https://github.com/bu7ch/react-vania-chronic_adventures/tree/main/aventuriers/chapitres/07-combat/projets-exemples/combat-reducteur), avec le même `index.css`. Tape ensuite `git init -b main` à la racine de `mon-rpg` (installe Git et présente-toi à lui avec l'[étape 4](../07-combat/quete-7.md#étape-4--git-et-github), points 1 à 4). Tu n'as pas encore de règle à toi : à la place de l'étape 3, supprime `src/avant.js` et `src/essai.js`, puis fais un commit. Tu choisiras ta règle et tu mettras le jeu en ligne plus tard, avec la Phase 4 de la Quête 7. Ses conseils de code datent du tour d'un seul bloc : pour écrire ta règle, suis plutôt l'**étape 3 d'ici**. Son `case` finit par `waitForMonster`, pas par la riposte.
 
 ### Séance a : les règles
 
@@ -79,7 +79,7 @@ Cette commande remet tous les fichiers **que Git connaît** dans l'état du dern
 
 Aujourd'hui, une action contient ton coup **et** la riposte. Il en faut deux. Relis « Un tour en deux temps », en section 1 du chapitre, referme-le, puis ouvre **ton** `combatReducer.js`.
 
-**Ce que tu gardes :** tes noms, tes phrases, tes nombres, `isHeavyTurn`, le calcul des dégâts du monstre, l'ajout d'une ligne au journal, et le début de chaque `case`. **Ne touche pas encore à ta règle personnelle** : c'est l'étape 3.
+**Ce que tu gardes :** tes noms, tes phrases, tes nombres, `isHeavyTurn`, le calcul des dégâts du monstre, l'ajout d'une ligne au journal, et le début de chaque `case`. **Ne déplace pas encore ta règle personnelle** : c'est l'étape 3.
 
 **Ce qui change :**
 
@@ -89,6 +89,7 @@ Aujourd'hui, une action contient ton coup **et** la riposte. Il en faut deux. Re
    - Si le héros tombe, rien ne change : `phase` devient `"lost"`.
    - Sinon, le tour avance **et `phase` redevient `"fight"`**.
    - Dans les deux cas, `guarding` repasse à `false`.
+   - Ta règle a ajouté un `return` à elle dans cette fonction ? Il suit la même loi : **chaque `return` après lequel le combat continue** contient `phase: "fight"` et `guarding: false`. C'est la seule retouche à faire à ta règle maintenant.
 4. **Les trois choix du cours** finissent maintenant par `waitForMonster`, au lieu de la riposte. Ils ne calculent plus aucun dégât du monstre, et ne lisent plus `action.monsterRoll`.
    - `"attack"` : la victoire ne bouge pas. Un monstre à terre ne fait attendre personne.
    - `"defend"` : passe `guarding` à `true`, et c'est tout.
@@ -158,6 +159,8 @@ true
 
 Tu avais changé la force de la potion ? Seule la vie de la cinquième ligne diffère alors.
 
+Ta règle a un champ que la riposte lit, comme `poison` ou `armor` ? Ajoute-le à `start`, **actif** cette fois (`poison: 3`), et relance. Des nombres changent, c'est normal. Mais la deuxième ligne doit toujours commencer par `fight | tour 2`. Si elle commence par `riposte`, un de tes `return` a oublié `phase: "fight"`.
+
 **Maintenant, l'écran.** Plus personne n'envoie la riposte : le jeu resterait bloqué après ton premier coup. En attendant le minuteur de l'étape 6, chaque gestionnaire l'envoie lui-même. Dans `App.jsx`, réécris ainsi ceux du cours :
 
 ```jsx
@@ -170,11 +173,12 @@ Tu avais changé la force de la potion ? Seule la vie de la cinquième ligne dif
 
 Fais pareil pour `handleDefend` et `handlePotion`. React donne les deux actions au réducteur l'une après l'autre : la seconde part du résultat de la première. Il n'affiche que la fin, donc la phase `"riposte"` ne se voit pas encore. Et si le coup achève le monstre, ou si la potion est refusée ? La riposte part quand même, mais ta garde la refuse.
 
-**Comment tester, dans le navigateur :** joue un combat entier. Il se déroule comme avant, sauf le journal : **deux lignes par tour**, avec le même numéro. Essaie aussi ta règle personnelle : elle marche encore, même si sa phrase peut manquer au journal. Puis fais un commit.
+**Comment tester, dans le navigateur :** joue un combat entier. Il se déroule comme avant, sauf le journal : **deux lignes par tour**, avec le même numéro. Essaie aussi ta règle personnelle : elle marche encore, même si sa phrase peut manquer au journal. Joue **plusieurs tours** pendant qu'elle agit. Puis fais un commit.
 
 **Si tu bloques :**
 
 - *Après le premier coup, l'écran annonce la fin du combat :* ta fonction de riposte n'a pas remis `phase` à `"fight"`.
+- *Le jeu se bloque seulement quand ta règle agit :* même panne, dans un `return` que ta règle a ajouté. Relis-les tous.
 - *Le monstre ne frappe jamais :* la garde refuse l'action `"riposte"`, ou le gestionnaire ne l'envoie pas.
 - *Autre chose :* compare avec `combat-encombre/combatReducer.js`, une fonction à la fois.
 
@@ -188,7 +192,17 @@ Ta règle personnelle a été écrite pour un tour d'un seul bloc. Pose-lui **tr
 | **2. Change-t-elle le coup du monstre, ou la fin du tour ?** Elle réduit les dégâts, elle agit « à chaque tour »... | Cette part va au second temps : dans `case "riposte"` ou dans ta fonction de riposte. Tout le reste (un coup du héros, un stock qui baisse) demeure dans le premier |
 | **3. La riposte doit-elle se souvenir d'un choix ?** | Il faut un champ dans l'état, comme `guarding`. Demande-toi aussi **quand** il s'efface |
 
-Une même règle peut dire « oui » plusieurs fois. Voici le mode d'emploi des cinq idées du Chapitre 7. Lis seulement la tienne, ou la plus proche. Les nombres et les noms sont des exemples : **garde les tiens**.
+Une même règle peut dire « oui » plusieurs fois.
+
+**Et ses dés ? Un dé part avec l'action du temps qui le lit.** Le dé d'une bombe est lu quand le héros la lance : il part avec l'action `"bomb"`. Imagine maintenant une esquive : on choisit « Esquiver », et c'est quand le monstre frappe qu'un dé dit si le coup te manque. Ce dé est lu au second temps, donc il part avec la riposte, à côté de `monsterRoll` :
+
+```js
+dispatch({ type: "riposte", monsterRoll: rollMonster(), dodgeRoll: rollDodge() });
+```
+
+La riposte est la même pour tous les choix : **tous** les gestionnaires envoient alors ce dé. Le réducteur l'ignore quand l'esquive n'a pas été choisie. Et si l'esquive réussit, ton nouveau `return` remet lui aussi `phase` à `"fight"`, avance le tour, et efface le choix.
+
+Voici le mode d'emploi des cinq idées du Chapitre 7. Lis seulement la tienne, ou la plus proche. Les nombres et les noms sont des exemples : **garde les tiens**.
 
 #### Dernier souffle
 
@@ -283,7 +297,7 @@ Puis appelle-la **avant** le coup du monstre :
 
 #### Vérifier : avant contre après
 
-Ta règle a un bouton ? Dans `App.jsx`, corrige d'abord son gestionnaire comme les trois autres : l'action **sans** `monsterRoll`, puis l'action `"riposte"`.
+Ta règle a un bouton ? Dans `App.jsx`, corrige d'abord son gestionnaire comme les trois autres : l'action **sans** `monsterRoll`, puis l'action `"riposte"`. Vérifie que chaque dé est dans la bonne des deux.
 
 Ensuite, fais jouer le même combat, avec les mêmes dés, par l'ancien réducteur et par le nouveau. Crée ce fichier :
 
@@ -293,8 +307,9 @@ Ensuite, fais jouer le même combat, avec les mêmes dés, par l'ancien réducte
 import { combatReducer as oldReducer, initialState as oldStart } from "./avant.js";
 import { combatReducer, initialState } from "./combatReducer.js";
 
-// Un combat décidé d'avance. Ajoute l'action de ta règle où tu veux, avec ses dés
-// ET `monsterRoll`, par exemple : { type: "focus", monsterRoll: 7 },
+// Un combat décidé d'avance. Ajoute l'action de ta règle où tu veux, avec TOUS les dés du tour,
+// comme au Chapitre 7. Par exemple : { type: "focus", monsterRoll: 7 },
+// ou : { type: "dodge", dodgeRoll: 5, monsterRoll: 7 },
 const turns = [
   { type: "attack", heroRoll: 8, monsterRoll: 7 },
   { type: "defend", monsterRoll: 9 },
@@ -319,7 +334,7 @@ let now = initialState;
 turns.forEach((action) => {
   old = oldReducer(old, action);
   now = combatReducer(now, action);
-  now = combatReducer(now, { type: "riposte", monsterRoll: action.monsterRoll });
+  now = combatReducer(now, { ...action, type: "riposte" }); // la riposte reçoit les mêmes dés
   console.log(view(old) === view(now) ? "pareil" : "DIFFÉRENT", "|", action.type, "|", view(now));
 });
 
@@ -330,7 +345,12 @@ Lance `node src/compare.js`.
 
 **Comment tester :** chaque ligne commence par `pareil`, et le journal, dessous, raconte le combat en deux temps. Vérifie que **ta règle y a vraiment joué** : sinon, change la liste. Essaie aussi une liste où elle donne la victoire, si elle le peut. Enfin, joue un combat dans le navigateur avec ta règle.
 
-Une ligne dit `DIFFÉRENT` ? Ne regarde que **la première** : les suivantes en découlent. Un seul écart peut être voulu : au Chapitre 7, ton poison agissait peut-être **après** le coup du monstre. Maintenant, il agit avant. Les écarts commencent alors au tour où il achève le monstre : c'est la nouvelle règle.
+Une ligne dit `DIFFÉRENT` ? Ne regarde que **la première** : les suivantes en découlent souvent. Puis demande-toi si cet écart est **voulu**. C'est possible quand ta règle a changé de moment. Deux exemples, avec le poison du mode d'emploi :
+
+- *Au Chapitre 7, il agissait après le coup du monstre.* L'écart apparaît au tour où il achève le monstre : ton héros ne reçoit plus ce dernier coup.
+- *Au Chapitre 7, il n'agissait pas le tour où on le pose.* L'écart apparaît dès ce tour : la première dose arrive un tour plus tôt. Le nombre de doses, lui, ne doit pas changer.
+
+Si tu sais expliquer l'écart en une phrase, garde la nouvelle règle. Si tu ne sais pas, c'est une faute.
 
 **Si tu bloques :** reprends les trois questions, et écris les réponses avec des mots avant de toucher au code. Si un nombre est faux, cherche quel temps le calcule, et s'il est calculé deux fois.
 
@@ -344,10 +364,11 @@ Tout ce qui suit se passe d'abord dans `App.jsx`, **sans aucun hook à toi**. Il
 
 La riposte va bientôt durer une seconde. Ton écran croit encore que « pas `"fight"` » veut dire « combat fini ». On corrige cela **avant** de faire attendre le monstre.
 
-1. **Les valeurs dérivées.** `isOver` devient vrai seulement pour `"won"` ou `"lost"`. Ajoute `canPlay`, vrai pendant `"fight"`. Dans `canDrink`, et dans la valeur de ton propre bouton si tu en as un, remplace `!isOver` par `canPlay`.
+1. **Les valeurs dérivées.** `isOver` devient vrai seulement pour `"won"` ou `"lost"`. Ajoute `canPlay`, vrai pendant `"fight"`. Dans `canDrink`, et dans la valeur de ton propre bouton si tu en as un, remplace `!isOver` par `canPlay`, et `isOver` par `!canPlay`.
 2. **Le titre du tour** doit rester pendant l'attente : affiche-le quand le combat n'est pas fini.
 3. **L'annonce de l'attente :** pendant `"riposte"`, affiche une phrase comme « Gratte-Pierre prépare sa riposte... », avec le nom de **ton** monstre lu dans l'état, et la classe `announce`.
 4. **Les boutons d'action**, le tien compris : remplace chaque `disabled={...}` par `aria-disabled={...}`. « Attaquer » et « Se défendre » sont indisponibles quand `canPlay` est faux, la potion quand `canDrink` est faux.
+   Ton bouton avait sa propre condition ? Seul `isOver` change. Par exemple, `disabled={isOver || poison > 0}` devient `aria-disabled={!canPlay || poison > 0}`.
    **Attention :** un bouton en `aria-disabled` reçoit encore les clics. Pour ta règle, relis ton `case` : le choix impossible renvoie-t-il bien `state` ? Le bouton ne te protège plus.
 5. **« Rejouer »** devient toujours visible, sous les actions. Quand la partie sera sauvegardée, recharger ne suffira plus pour recommencer. Remplace le bloc `{isOver && ( ... )}` par :
 
@@ -431,7 +452,7 @@ Aucune de ces lignes ne doit casser la page. Fais un commit.
 La partie relue peut dire `"riposte"` alors que personne n'a cliqué. C'est donc la **phase** qui doit faire frapper le monstre, pas le clic.
 
 1. Au-dessus du composant, déclare `const RIPOSTE_DELAY = 1000;`, en millisecondes.
-2. Dans `App`, ajoute un effet. Si la phase n'est pas `"riposte"`, il ne fait rien. Sinon, il programme avec `setTimeout` l'envoi de l'action `"riposte"`. Le dé du monstre est lancé **dans** le minuteur, au moment où il frappe.
+2. Dans `App`, ajoute un effet. Si la phase n'est pas `"riposte"`, il ne fait rien. Sinon, il programme avec `setTimeout` l'envoi de l'action `"riposte"`. Le dé du monstre est lancé **dans** le minuteur, au moment où il frappe. Si ta règle a un dé lu par la riposte, il part avec lui : recopie l'action `"riposte"` de ta ligne provisoire, avec tous ses dés.
 3. Écris son nettoyage, et ses dépendances : `[phase, dispatch]`.
 4. **Retire la ligne provisoire** de tous les gestionnaires, celui de ta règle compris. Chacun retrouve un seul `dispatch`.
 
@@ -493,7 +514,7 @@ Arrête-toi un instant et relis `App.jsx`, de `function App()` à `return (`. Tu
 ### Étape 9 : Extraire `useMonsterTurn`
 
 1. Crée `src/useMonsterTurn.js`, avec une fonction exportée : `useMonsterTurn(phase, delay, dispatch)`.
-2. Déplace dedans l'effet du minuteur, sans changer son contenu, et `rollMonster` avec lui. Chaque fichier importe ce dont il se sert, et plus rien d'autre.
+2. Déplace dedans l'effet du minuteur, sans changer son contenu, et `rollMonster` avec lui, ainsi que tout autre dé lancé dans ce minuteur. Les paramètres du hook ne changent pas. Chaque fichier importe ce dont il se sert, et plus rien d'autre.
 3. Dans `App`, un seul appel remplace l'effet. Appelle-le toujours, jamais dans un `if`.
 
 **Comment tester :** refais les cinq essais de l'étape 6. Puis retire `dispatch` des dépendances et lance `npm run lint` : il le réclame, alors qu'il ne disait rien dans `App.jsx` (essaie, si tu ne l'avais pas fait). Remets-le. Commit.
@@ -504,13 +525,24 @@ Arrête-toi un instant et relis `App.jsx`, de `function App()` à `return (`. Tu
 
 Il reste dans `App` un réducteur, un réglage, trois appels et des gestionnaires. Aucun ne parle d'affichage.
 
-**D'abord, renomme.** Dans `App.jsx`, `handleAttack` devient `attack`, `handleDefend` devient `defend`, `handlePotion` devient `drink`, `handleRestart` devient `restart`. Le gestionnaire de ta règle perd aussi son `handle`. N'oublie pas les `onClick`. Essaie chaque bouton : le jeu marche.
+**D'abord, renomme.** Dans `App.jsx`, `handleAttack` devient `attack`, `handleDefend` devient `defend`, `handlePotion` devient `drink`, `handleRestart` devient `restart`. N'oublie pas les `onClick`.
+
+Pour le geste de **ta** règle, n'enlève pas simplement `handle` : `handlePoison` deviendrait `poison`, et ce nom est déjà pris par le champ que tu sors de `state`. Choisis **un verbe qu'aucun champ de l'état n'utilise**, et qui ne commence pas par `use` (ce n'est pas un hook) :
+
+| Ta règle | Son champ | Son geste |
+|----------|-----------|-----------|
+| Viser | `focused` | `aim` |
+| Bombe | `bombs` | `throwBomb` |
+| Poison | `poison` | `poisonMonster` |
+| Une esquive inventée | `dodging` | `dodge` |
+
+Dernier souffle et Armure n'ont pas de bouton, donc pas de geste. Les types d'actions, comme `"poison"`, ne changent pas. Essaie maintenant chaque bouton : le jeu marche.
 
 **Ensuite, déplace.** Crée `src/useCombat.js`, avec une fonction exportée `useCombat()`. Pour chaque ligne d'`App.jsx`, demande-toi : « est-ce que cela parle du combat, ou de ce qu'on en montre ? »
 
 | Part dans `useCombat.js` | Reste dans `App.jsx` |
 |--------------------------|----------------------|
-| `rollHero`, et les autres dés du héros | `isHeavyTurn`, et ce que tes annonces utilisent |
+| `rollHero`, et les autres dés lancés par tes gestes | `isHeavyTurn`, et ce que tes annonces utilisent |
 | Les deux clés et `DELAYS` | Les cartes, le journal, `App.css` |
 | `loadCombat` et `loadSpeed` | `phase`, `turn`, `hero`... sortis de `state` par destructuring |
 | `useReducer`, `useState`, les deux `useSave`, `useMonsterTurn` | `isOver`, `canPlay`, `canDrink`, et la valeur de ton bouton |
@@ -526,6 +558,7 @@ const { state, speed, setSpeed, attack, defend, drink, restart } = useCombat(); 
 
 **Si tu bloques :**
 
+- *Un panneau d'erreur couvre la page, avec « Identifier `poison` has already been declared » (« ce nom est déjà pris ») :* ton geste porte le nom d'un champ de l'état. Change le nom du geste, pas celui du champ.
 - *Un bouton ne fait plus rien, sans aucune erreur :* sa fonction manque dans l'objet renvoyé. `App` a reçu `undefined`, et `onClick={undefined}` ne dit rien à personne, sauf au linter : dans `useCombat.js`, il signale une fonction déclarée, mais jamais utilisée.
 - *`... is not defined` dans la console :* une ligne a déménagé sans son import, ou sans sa constante.
 - *« Je ne sais pas par où commencer » :* écris d'abord la ligne `return { ... }`. Tout ce qu'elle nomme doit exister au-dessus d'elle. Remonte ainsi, de nom en nom.
@@ -751,7 +784,7 @@ export default function Bug5() {
 }
 ```
 
-*(Prends l'arc : le lieu ne bouge pas, tout semble juste. Recharge. Où es-tu ? Ouvre le registre et compte les tiroirs. Supprime la clé `bug-08:choix`, recharge, entre dans la grotte, recharge encore : quelle est ton arme ?)*
+*(Prends l'arc : le lieu ne bouge pas, tout semble juste. Recharge. Où es-tu ? Ouvre le registre et compte les tiroirs. Supprime la clé `bug-08:choix`, recharge, entre dans la grotte, recharge encore : quelle est ton arme ? Supprime encore l'ancienne clé avant de vérifier ta correction : si tu la gardes pour l'un des deux, il relirait la valeur de l'autre.)*
 
 ### Bug 6
 
@@ -798,7 +831,7 @@ export default function Bug6() {
 }
 ```
 
-*(Ramasse deux gemmes et regarde le registre : `bug-08:gemmes` vaut 2. Recharge, et regarde-le à nouveau. Écris dans l'ordre ce que fait le composant à son premier affichage : quelle valeur a `count`, qui écrit, qui lit ? Le remède n'ajoute rien, il enlève un effet.)*
+*(Ramasse deux gemmes et regarde le registre : `bug-08:gemmes` vaut 2. Recharge, et regarde-le à nouveau. Écris dans l'ordre ce que fait le composant à son premier affichage : quelle valeur a `count`, qui écrit, qui lit ? Le remède déplace la lecture, et un effet disparaît.)*
 
 ### Bug 7
 
@@ -989,35 +1022,58 @@ export default function Bars() {
 }
 ```
 
-**Écran 2 : la salle piégée.** Deux comptes à rebours : la porte qui se ferme, la torche qui faiblit.
+**Écran 2 : la tour du corbeau.** Sans connexion, le titre change et le bouton se bloque.
 
 *Version C :*
 
 ```jsx
 import { useEffect, useState } from "react";
 
-export default function TrapRoom() {
-  const [torch, setTorch] = useState(20);
-  const [door, setDoor] = useState(8);
-  const torchIsLit = torch > 0;
-  const doorIsOpen = door > 0;
+function Banner() {
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   useEffect(() => {
-    if (!torchIsLit) return;
-    const timerId = setInterval(() => setTorch((current) => current - 1), 1000);
-    return () => clearInterval(timerId);
-  }, [torchIsLit]);
+    function handleChange() {
+      setIsOnline(navigator.onLine);
+    }
+    window.addEventListener("online", handleChange);
+    window.addEventListener("offline", handleChange);
+    return () => {
+      window.removeEventListener("online", handleChange);
+      window.removeEventListener("offline", handleChange);
+    };
+  }, []);
+
+  return <h2>{isOnline ? "Les routes sont ouvertes" : "La tour est coupée du monde"}</h2>;
+}
+
+function RavenButton() {
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   useEffect(() => {
-    if (!doorIsOpen) return;
-    const timerId = setInterval(() => setDoor((current) => current - 1), 1000);
-    return () => clearInterval(timerId);
-  }, [doorIsOpen]);
+    function handleChange() {
+      setIsOnline(navigator.onLine);
+    }
+    window.addEventListener("online", handleChange);
+    window.addEventListener("offline", handleChange);
+    return () => {
+      window.removeEventListener("online", handleChange);
+      window.removeEventListener("offline", handleChange);
+    };
+  }, []);
 
   return (
+    <button type="button" disabled={!isOnline}>
+      Envoyer un corbeau
+    </button>
+  );
+}
+
+export default function Tower() {
+  return (
     <section>
-      <h2>{doorIsOpen ? `La porte se ferme dans ${door} s` : "La porte est fermée"}</h2>
-      <p>{"🔥".repeat(Math.ceil(torch / 5)) || "Il fait noir."}</p>
+      <Banner />
+      <RavenButton />
     </section>
   );
 }
@@ -1028,39 +1084,57 @@ export default function TrapRoom() {
 ```jsx
 import { useEffect, useState } from "react";
 
-function useCountdown(start) {
-  const [seconds, setSeconds] = useState(start);
-  const isRunning = seconds > 0;
+function useOnline() {
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   useEffect(() => {
-    if (!isRunning) return;
-    const timerId = setInterval(() => setSeconds((current) => current - 1), 1000);
-    return () => clearInterval(timerId);
-  }, [isRunning]);
+    function handleChange() {
+      setIsOnline(navigator.onLine);
+    }
+    window.addEventListener("online", handleChange);
+    window.addEventListener("offline", handleChange);
+    return () => {
+      window.removeEventListener("online", handleChange);
+      window.removeEventListener("offline", handleChange);
+    };
+  }, []);
 
-  return seconds;
+  return isOnline;
 }
 
-export default function TrapRoom() {
-  const torch = useCountdown(20);
-  const door = useCountdown(8);
+function Banner() {
+  const isOnline = useOnline();
+
+  return <h2>{isOnline ? "Les routes sont ouvertes" : "La tour est coupée du monde"}</h2>;
+}
+
+function RavenButton() {
+  const isOnline = useOnline();
 
   return (
+    <button type="button" disabled={!isOnline}>
+      Envoyer un corbeau
+    </button>
+  );
+}
+
+export default function Tower() {
+  return (
     <section>
-      <h2>{door > 0 ? `La porte se ferme dans ${door} s` : "La porte est fermée"}</h2>
-      <p>{"🔥".repeat(Math.ceil(torch / 5)) || "Il fait noir."}</p>
+      <Banner />
+      <RavenButton />
     </section>
   );
 }
 ```
 
-(`"🔥".repeat(3)` répète le texte trois fois. Avec 0, il donne un texte vide, qui compte comme faux.)
+(`navigator.onLine` dit si le navigateur se croit connecté. Il prévient des changements avec les événements `"online"` et `"offline"`, qu'on écoute sur `window`, comme `keydown` au Chapitre 6. Pour essayer sans débrancher ta box : F12, onglet **Réseau** (**Network**), ouvre le menu qui règle la vitesse et choisis **Hors connexion** (**Offline**). Le bouton n'envoie rien : seul son état nous intéresse. Remets la connexion à la fin.)
 
 Note chaque version de **1 à 5** pour chaque critère (5 = le mieux), puis justifie en une phrase. Compare A avec B, et C avec D.
 
-Pour le troisième critère, imagine une vraie demande. Écran 1 : ajouter une troisième jauge, la faim. Écran 2 : ajouter un troisième compte à rebours, le poison. Compte ce qu'il faut écrire.
+Pour le troisième critère, imagine une vraie demande. Écran 1 : ajouter une troisième jauge, la faim. Écran 2 : un troisième composant, la carte du royaume, doit aussi réagir à la connexion. Compte ce qu'il faut écrire.
 
-| Critère (5 = le mieux) | Jauges A | Jauges B | Salle C | Salle D |
+| Critère (5 = le mieux) | Jauges A | Jauges B | Tour C | Tour D |
 |------------------------|---|---|---|---|
 | Le code est court pour ce qu'il fait | | | | |
 | Rien n'est écrit deux fois, ni calcul, ni effet, ni JSX | | | | |
@@ -1074,7 +1148,8 @@ Puis réponds :
 
 1. Quelle version gardes-tu pour chaque écran ? Le total est-il d'accord avec toi ?
 2. Dans la version A, `useBar` s'appelle comme un hook. En est-ce un ? Regarde à l'intérieur. Le linter dit-il quelque chose ? Après son extraction, qu'est-ce qui est **encore** écrit deux fois ?
-3. Pour la salle piégée, un camarade propose un composant `<Countdown start={8} />`, comme pour les jauges. Qu'est-ce qui le gêne ici ? Que faudrait-il changer à l'écran pour qu'il ait raison ?
+3. Version D : `useOnline` est appelé deux fois, il y a donc deux états. Dans le Bug 2, les deux bourses se contredisaient. Ces deux états-là le peuvent-ils aussi ? Cherche d'où vient leur valeur.
+4. Un camarade propose un composant `<Connection />`, qui affiche l'état de la connexion, comme `Bar` pour les jauges. Pourquoi ne suffit-il pas au bouton ? Que faudrait-il changer à l'écran pour qu'il ait raison ?
 
 ### Partie B : hook, composant, contexte, simple fonction, ou rien ?
 
@@ -1087,10 +1162,10 @@ Tranche chaque cas et justifie en une phrase. « Rien » est une réponse possib
 | Savoir si la fenêtre est assez large pour deux colonnes, en écoutant `resize`, dans trois composants qui affichent des choses différentes | | |
 | La langue du jeu, choisie une fois et lue par vingt composants | | |
 | Un champ de recherche : un seul `useState`, dans un seul composant | | |
-| « Nouveau record » quand le score dépasse le meilleur score | | |
+| « Nouveau record » quand le score dépasse le meilleur score, affiché à un seul endroit | | |
 | L'or du héros, lu par l'en-tête et modifié par la boutique, deux enfants directs d'`App` | | |
 | Trois brouillons de texte, chacun relu au départ et sauvegardé à chaque frappe | | |
-| Mélanger les cartes d'un paquet | | |
+| Mélanger les cartes d'un paquet, au début de la partie et quand la pioche est vide, dans deux fichiers | | |
 | Un bouton avec une icône, un texte et une couleur, utilisé partout | | |
 | Un effet de trois lignes, avec son nettoyage, utilisé une seule fois dans un composant de vingt lignes | | |
 
