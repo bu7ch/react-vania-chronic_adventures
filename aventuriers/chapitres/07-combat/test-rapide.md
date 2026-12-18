@@ -5,7 +5,7 @@ Fais ce test pour vérifier que tu as **vraiment** compris le Chapitre 7.
 Temps : 20 min
 Difficultés : Facile → Moyen → Difficile
 
-Essaie de **prédire** chaque résultat avant de le tester dans ton projet. Les imports sont omis : chaque extrait utilise `useReducer` et `useState`, importés de `react`. La fonction `rollDice` vient de ton fichier `dice.js`.
+Essaie de **prédire** chaque résultat avant de le tester dans ton **projet d'essai**, pas dans `mon-rpg`. Les imports sont omis : chaque extrait utilise `useReducer` et `useState`, importés de `react`. La fonction `rollDice` vient de ton fichier `dice.js`.
 
 ---
 

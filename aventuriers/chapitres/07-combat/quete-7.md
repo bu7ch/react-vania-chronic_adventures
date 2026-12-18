@@ -15,6 +15,8 @@ Commencer **ton** jeu. Tu vas créer le projet `mon-rpg` et réunir les règles 
 | 3. Évaluer | Choisir entre `useState` et `useReducer` | 45-60 min |
 | 4. Défi | Ton univers, ta règle, ton jeu en ligne | 120-135 min |
 
+> ⏱️ Fais **une phase par séance**, pas tout d'un coup. Et avant la séance de la Phase 4, prépare Git et ton compte GitHub : c'est l'[étape 4](#étape-4--git-et-github) de cette phase.
+
 > 🎯 **Règle d'or :** tape le code toi-même. Fais la Phase 1 **sans ouvrir** `projets-exemples/combat-reducteur/` et sans relire d'avance les extraits de la section 5. Tu compareras à la fin. Bloqué plus de 15 minutes ? Chaque étape finit par « Si tu bloques » : relis **seulement** le passage indiqué, même s'il est dans la section 5, puis referme-le et écris de mémoire. `combat-reducteur/`, lui, reste fermé jusqu'au bout.
 
 ---
@@ -1069,7 +1071,7 @@ git status
 Cette commande demande à Git où il en est. Selon la langue de Git, tu dois lire :
 
 - `fatal: not a git repository`, ou
-- `fatal: ni ceci ni aucun de ses répertoires parents n'est un dépôt git`.
+- `fatal`, suivi de `ni ceci ni aucun de ses répertoires parents n'est un dépôt git`.
 
 C'est normal : ton projet n'est pas encore un dépôt. Continue.
 
@@ -1152,7 +1154,7 @@ GitHub te propose alors des modèles de workflow. Ignore-les : le cours te donne
 
 **Regarde le travail se faire.** Sur GitHub, ouvre l'onglet **Actions**, puis clique sur la ligne du haut. Le rond jaune veut dire « en cours », la coche verte « réussi », la croix rouge « raté ». Compte quelques minutes.
 
-**Comment tester :** ouvre `https://TON-PSEUDO.github.io/mon-rpg/`, ou le nom de ton dépôt à la place de `mon-rpg`. L'adresse est aussi écrite dans **Settings**, puis **Pages**. Joue un combat, console ouverte, puis essaie sur ton téléphone. GitHub peut mettre jusqu'à 10 minutes à afficher une nouvelle version.
+**Comment tester :** ouvre `https://TON-PSEUDO.github.io/mon-rpg/`. Si ton dépôt porte un autre nom, mets ce nom à la place de `mon-rpg`. L'adresse est aussi écrite dans **Settings**, puis **Pages**. Joue un combat, console ouverte, puis essaie sur ton téléphone. GitHub peut mettre jusqu'à 10 minutes à afficher une nouvelle version.
 
 > 💡 **Tu as envoyé `deploy.yml` avant d'activer Pages ?** Le workflow échoue à l'étape « Préparer Pages » : croix rouge, et un message qui commence par `Get Pages site failed`. Rien n'est cassé. Active Pages comme ci-dessus, retourne dans **Actions**, ouvre la ligne en échec, puis clique sur **Re-run jobs** et **Re-run all jobs**.
 

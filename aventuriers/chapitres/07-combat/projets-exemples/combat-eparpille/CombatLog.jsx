@@ -1,7 +1,7 @@
 // Le journal garde les lignes dans l'ordre du combat. Ici, on veut la dernière en haut,
 // pour la lire sans faire défiler la page.
 function CombatLog({ entries }) {
-  // reverse() modifie le tableau sur place : on retourne une COPIE, jamais la prop.
+  // reverse() modifie le tableau sur place : on inverse une COPIE, jamais la prop.
   const newestFirst = [...entries].reverse();
 
   return (
