@@ -8,10 +8,13 @@ import "./App.css";
 const rollHero = () => rollDice(6, 10);
 const rollMonster = () => rollDice(5, 9);
 
+// Change un nom ici : les cartes, les annonces et le journal suivent.
+const HERO_NAME = "Odalie";
+const MONSTER_NAME = "Gratte-Pierre";
 const HERO_MAX = 40;
 const MONSTER_MAX = 45;
 const POTION_HEAL = 20;
-const initialLog = [{ id: 1, text: "Gratte-Pierre barre l'entrée de la carrière." }];
+const initialLog = [{ id: 1, text: "L'entrée de la carrière est barrée." }];
 
 function App() {
   // 🧠 Six valeurs, six états. Pourtant, elles racontent UN seul combat et changent ensemble.
@@ -34,7 +37,7 @@ function App() {
 
     // Un monstre à terre ne riposte pas : on s'arrête là.
     if (newMonsterHealth === 0) {
-      const text = `Tour ${turn} : Odalie frappe (${heroRoll}). Gratte-Pierre s'écroule, victoire !`;
+      const text = `Tour ${turn} : ${HERO_NAME} frappe (${heroRoll}). ${MONSTER_NAME} s'écroule, victoire !`;
       setPhase("won");
       setLog([...log, { id: log.length + 1, text }]);
       return;
@@ -42,11 +45,11 @@ function App() {
 
     const damage = turn % 3 === 0 ? monsterRoll * 2 : monsterRoll;
     const newHeroHealth = Math.max(0, heroHealth - damage);
-    const text = `Tour ${turn} : Odalie frappe (${heroRoll}). Gratte-Pierre riposte (${damage}).`;
+    const text = `Tour ${turn} : ${HERO_NAME} frappe (${heroRoll}). ${MONSTER_NAME} riposte (${damage}).`;
     setHeroHealth(newHeroHealth);
     if (newHeroHealth === 0) {
       setPhase("lost");
-      setLog([...log, { id: log.length + 1, text: `${text} Odalie tombe, défaite.` }]);
+      setLog([...log, { id: log.length + 1, text: `${text} ${HERO_NAME} tombe, défaite.` }]);
     } else {
       setTurn(turn + 1);
       setLog([...log, { id: log.length + 1, text }]);
@@ -61,11 +64,11 @@ function App() {
     // Math.ceil arrondit à l'entier du dessus : un coup de 9 devient 5.
     const damage = Math.ceil((turn % 3 === 0 ? monsterRoll * 2 : monsterRoll) / 2);
     const newHeroHealth = Math.max(0, heroHealth - damage);
-    const text = `Tour ${turn} : Odalie se protège. Gratte-Pierre riposte (${damage}).`;
+    const text = `Tour ${turn} : ${HERO_NAME} se protège. ${MONSTER_NAME} riposte (${damage}).`;
     setHeroHealth(newHeroHealth);
     if (newHeroHealth === 0) {
       setPhase("lost");
-      setLog([...log, { id: log.length + 1, text: `${text} Odalie tombe, défaite.` }]);
+      setLog([...log, { id: log.length + 1, text: `${text} ${HERO_NAME} tombe, défaite.` }]);
     } else {
       setTurn(turn + 1);
       setLog([...log, { id: log.length + 1, text }]);
@@ -80,11 +83,11 @@ function App() {
 
     const damage = turn % 3 === 0 ? monsterRoll * 2 : monsterRoll;
     const newHeroHealth = Math.max(0, healedHealth - damage);
-    const text = `Tour ${turn} : Odalie boit une potion. Gratte-Pierre riposte (${damage}).`;
+    const text = `Tour ${turn} : ${HERO_NAME} boit une potion. ${MONSTER_NAME} riposte (${damage}).`;
     setHeroHealth(newHeroHealth);
     if (newHeroHealth === 0) {
       setPhase("lost");
-      setLog([...log, { id: log.length + 1, text: `${text} Odalie tombe, défaite.` }]);
+      setLog([...log, { id: log.length + 1, text: `${text} ${HERO_NAME} tombe, défaite.` }]);
     } else {
       setTurn(turn + 1);
       setLog([...log, { id: log.length + 1, text }]);
@@ -109,12 +112,12 @@ function App() {
     <>
       <header>
         <h1>Le combat de la carrière</h1>
-        <p className="subtitle">Un tour sur trois, Gratte-Pierre frappe deux fois plus fort.</p>
+        <p className="subtitle">Un tour sur trois, {MONSTER_NAME} frappe deux fois plus fort.</p>
       </header>
 
       <div className="gallery">
-        <FighterCard emoji="🔔" name="Odalie" health={heroHealth} maxHealth={HERO_MAX} />
-        <FighterCard emoji="🪨" name="Gratte-Pierre" health={monsterHealth} maxHealth={MONSTER_MAX} />
+        <FighterCard emoji="🔔" name={HERO_NAME} health={heroHealth} maxHealth={HERO_MAX} />
+        <FighterCard emoji="🪨" name={MONSTER_NAME} health={monsterHealth} maxHealth={MONSTER_MAX} />
       </div>
 
       <section className="card">
@@ -125,9 +128,9 @@ function App() {
         {phase === "fight" && turn % 3 === 0 && (
           <p className="announce warning">Coup puissant : dégâts doublés</p>
         )}
-        {phase === "fight" && turn % 3 !== 0 && <p className="announce">Que fait Odalie ?</p>}
+        {phase === "fight" && turn % 3 !== 0 && <p className="announce">Que fait {HERO_NAME} ?</p>}
         {phase === "won" && <p className="announce">La carrière est libre.</p>}
-        {phase === "lost" && <p className="announce warning">Odalie est à terre</p>}
+        {phase === "lost" && <p className="announce warning">{HERO_NAME} est à terre</p>}
 
         <div className="actions">
           <button type="button" onClick={handleAttack} disabled={isOver}>
@@ -142,7 +145,7 @@ function App() {
         </div>
         {/* Sous la rangée : à la place d'Attaquer, un double clic relancerait le combat. */}
         {isOver && (
-          <button type="button" onClick={handleRestart}>
+          <button type="button" className="restart" onClick={handleRestart}>
             Rejouer
           </button>
         )}

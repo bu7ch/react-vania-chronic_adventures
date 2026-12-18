@@ -40,7 +40,7 @@ function App() {
     <>
       <header>
         <h1>Le combat de la carrière</h1>
-        <p className="subtitle">Un tour sur trois, Gratte-Pierre frappe deux fois plus fort.</p>
+        <p className="subtitle">Un tour sur trois, {monster.name} frappe deux fois plus fort.</p>
       </header>
 
       <div className="gallery">
@@ -61,9 +61,9 @@ function App() {
         {phase === "fight" && isHeavyTurn(turn) && (
           <p className="announce warning">Coup puissant : dégâts doublés</p>
         )}
-        {phase === "fight" && !isHeavyTurn(turn) && <p className="announce">Que fait Odalie ?</p>}
+        {phase === "fight" && !isHeavyTurn(turn) && <p className="announce">Que fait {hero.name} ?</p>}
         {phase === "won" && <p className="announce">La carrière est libre.</p>}
-        {phase === "lost" && <p className="announce warning">Odalie est à terre</p>}
+        {phase === "lost" && <p className="announce warning">{hero.name} est à terre</p>}
 
         <div className="actions">
           <button type="button" onClick={handleAttack} disabled={isOver}>
@@ -78,7 +78,7 @@ function App() {
         </div>
         {/* Sous la rangée : à la place d'Attaquer, un double clic relancerait le combat. */}
         {isOver && (
-          <button type="button" onClick={handleRestart}>
+          <button type="button" className="restart" onClick={handleRestart}>
             Rejouer
           </button>
         )}

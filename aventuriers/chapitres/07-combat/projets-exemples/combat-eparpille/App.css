@@ -45,7 +45,7 @@
 }
 
 /* Rejouer : la seule action possible après le combat, en jaune */
-.actions + button {
+.restart {
   margin-top: 1.25rem;
   border-color: var(--signal);
   color: var(--signal);
