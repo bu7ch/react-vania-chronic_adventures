@@ -263,6 +263,22 @@ Zero radius everywhere. Panels are rectangles with a 1px seam and four L-shaped 
 ### Motion
 - One easing, `cubic-bezier(0.16, 1, 0.3, 1)`. Durations: 0.15s press, 0.2s button colour, 0.25s bracket colour, 0.3s card opacity, 0.5s health width, 0.8s `cells-in`. All transitions and animations are disabled under `prefers-reduced-motion`.
 
+## Course Site (`_layouts/default.html`, `assets/css/site.css`)
+
+The Jekyll course site no longer uses `jekyll-theme-primer`: it has its own layout and one stylesheet, in the same world at full immersion. Same tokens, fonts and rules as the demos; the page is the camera feed, not a document with a themed demo inside.
+
+**Differences from the demos:**
+- **Reading column.** Fixed at `--column: 40rem` instead of 1100px; banner, code blocks, tables and footer share it. Prose (paragraphs, lists, blockquotes, headings) stops at `--measure: 33rem`, about 72 characters per line.
+- **CAM banner.** Every page opens on `● EN DIRECT · CAM NN · REACT-VANIA` (red dot, `aria-hidden`). `NN` is the chapter number (`CAM 04.5` for the forge chapter, `CAM 00` for the index and any other page), with a "Sommaire" link back to the index.
+- **Brackets.** Code blocks carry them on their non-scrolling wrapper (`div.highlighter-rouge`), so they stay put while the code scrolls. Blockquotes and `details` are panels with yellow brackets (tracked content). `--edge` works as in the demos.
+- **Code colouring (code only).** Keywords Signal Yellow; strings and numbers `#9fdcc4`; attributes `#b4c3ff`; comments Label Grey (italic); names white; punctuation Muted. The mint and the periwinkle are syntax colours only, never states, so they do not break the Three Signals Rule. Every hue holds at least 4.5:1 on Panel.
+- **No JavaScript**, fonts through `<link>` in the head rather than `@import`.
+
+**Known limits:**
+- Tables use `display: block` so they scroll sideways on narrow screens; some older screen-reader combinations may lose the table semantics.
+- Scrollable code blocks and tables have no `tabindex` (kramdown cannot add one); they rely on the browser making scrollers keyboard-focusable.
+- The hover `#` heading links from anchor-js were dropped to keep the site free of JavaScript; kramdown heading ids still work for deep links.
+
 ## Do's and Don'ts
 
 ### Do:

@@ -1,0 +1,602 @@
+/* Thème du site : « La Machine a ton numéro »
+   Le même écran de surveillance de nuit que les démos (aventuriers/DESIGN.md),
+   réglé pour la lecture de longs chapitres. Pas de lueur, pas de dégradé lumineux,
+   pas de coins arrondis, pas d'ombres. Jaune = actif/suivi, rouge = danger, blanc = stable. */
+
+:root {
+  color-scheme: dark;
+
+  --void: #07080a;
+  --panel: #0e1013;
+  --panel-raised: #15181d;
+  --line: #262a31;
+  --line-strong: #3a3f47;
+  --signal: #ffd600;
+  --signal-ink: #07080a;
+  --threat: #ff3b3b;
+  --threat-text: #ff8a8a;
+  --text: #e8eaee;
+  --muted: #c9ced6;
+  --label: #9aa0aa;
+
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, monospace;
+
+  --bracket: 16px; /* longueur des crochets d'angle */
+  --bracket-inset: 6px;
+  --scanlines: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  --scanlines-panel: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px);
+  /* largeur commune au bandeau, au contenu (code, tableaux) et au pied de page. En rem
+     et non en ch, car leurs polices diffèrent. */
+  --column: 40rem;
+  /* largeur de lecture du texte : environ 72 caractères par ligne (mesuré au chapitre 6) */
+  --measure: 33rem;
+  --gutter: clamp(1rem, 4vw, 1.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: var(--font-body);
+  font-size: 1.075rem;
+  line-height: 1.6;
+  accent-color: var(--signal);
+  scrollbar-color: var(--line-strong) var(--void);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* ---------- Le sol : un écran de nuit, lignes de balayage très discrètes ---------- */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--void);
+  background-image: var(--scanlines);
+  color: var(--text);
+  caret-color: var(--signal);
+  overflow-wrap: break-word;
+}
+
+/* Une seule colonne centrée pour le bandeau, le contenu et le pied de page :
+   --column, plus la gouttière de chaque côté */
+.site-cam,
+.page,
+.site-footer {
+  width: min(calc(var(--column) + 2 * var(--gutter)), 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.page {
+  padding-block: clamp(1.5rem, 5vw, 2.75rem) 3rem;
+}
+
+/* Le texte s'arrête à --measure ; le code et les tableaux gardent toute la colonne */
+.page > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6) {
+  max-width: var(--measure);
+}
+
+/* ---------- Bandeau : un flux caméra en direct ---------- */
+
+.site-cam {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cam-line {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--label);
+  /* la ligne ne se coupe jamais au trait d'union de REACT-VANIA */
+  white-space: nowrap;
+}
+
+/* Sur écran étroit, la taille suit la largeur : la ligne garde ~15 % de marge à 320px,
+   même si une police de secours plus large se charge */
+@media (max-width: 400px) {
+  .cam-line {
+    font-size: min(0.8rem, 3.5vw);
+    letter-spacing: 0.03em;
+  }
+}
+
+.cam-dot {
+  color: var(--threat);
+  /* trois clignotements à l'ouverture, puis le point reste plein */
+  animation: cam-rec 2s steps(1, end) 3;
+}
+
+@keyframes cam-rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.site-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.site-home:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* Sur l'accueil, le sommaire est la page suivie : jaune */
+.site-home[aria-current="page"] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* ---------- Titres ---------- */
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  /* la police condensée a des espaces très fines : on les élargit pour que l'emoji ne colle pas au mot */
+  word-spacing: 0.15em;
+  color: var(--text);
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6.5vw, 3.6rem);
+  font-weight: 800;
+  /* assez d'air pour les accents des majuscules (É, À) sur plusieurs lignes */
+  line-height: 1.04;
+  letter-spacing: 0;
+  word-spacing: 0.2em;
+  margin: 0 0 1.25rem;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4.5vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 2.75rem 0 0.9rem;
+}
+
+h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 2rem 0 0.6rem;
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+  margin: 1.75rem 0 0.5rem;
+}
+
+h5,
+h6 {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+/* Un titre qui suit directement un autre n'a pas besoin de tout cet air */
+:is(h1, h2, h3, h4) + :is(h2, h3, h4, h5, h6) {
+  margin-top: 0.75rem;
+}
+
+.page > :first-child {
+  margin-top: 0;
+}
+
+/* ---------- Texte courant ---------- */
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1rem;
+}
+
+strong,
+b {
+  font-weight: 700;
+  color: var(--text);
+}
+
+em,
+i {
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Dans un lien, la mise en valeur suit la couleur du lien (jaune au survol et au focus) */
+a :is(strong, b, em, i) {
+  color: inherit;
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+ul,
+ol {
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-block: 0.3rem;
+}
+
+li > ul,
+li > ol {
+  margin: 0.3rem 0 0;
+}
+
+/* Les puces sont des repères suivis : jaunes */
+li::marker {
+  color: var(--signal);
+}
+
+hr {
+  height: 0;
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Liens : soulignés en blanc, jaunes quand on les suit ---------- */
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--label);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
+}
+
+a:hover {
+  color: var(--signal);
+  text-decoration-color: var(--signal);
+}
+
+a:focus-visible {
+  color: var(--signal);
+  text-decoration-color: var(--signal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* ---------- Crochets d'angle (réutilisables) ----------
+   Une boîte en position: relative reçoit quatre crochets dessinés par ::before ;
+   leur couleur suit --edge (blanc = stable, jaune = suivi, rouge = danger).
+   Le contenu Markdown ne peut pas porter de classe : pour encadrer pre, blockquote…,
+   ajouter leur sélecteur aux deux règles ci-dessous, puis régler --edge sur la boîte.
+   Une boîte qui défile (overflow) ne doit pas porter les crochets : ils défileraient
+   avec le contenu. On les met sur son enveloppe fixe (div.highlighter-rouge pour le code). */
+
+.bracketed,
+.page div.highlighter-rouge,
+.page blockquote,
+.page details {
+  --edge: var(--text);
+  position: relative;
+}
+
+.bracketed::before,
+.page div.highlighter-rouge::before,
+.page blockquote::before,
+.page details::before {
+  content: "";
+  position: absolute;
+  inset: var(--bracket-inset);
+  pointer-events: none;
+  --b: linear-gradient(var(--edge), var(--edge));
+  background:
+    var(--b) top left / var(--bracket) 2px no-repeat,
+    var(--b) top left / 2px var(--bracket) no-repeat,
+    var(--b) top right / var(--bracket) 2px no-repeat,
+    var(--b) top right / 2px var(--bracket) no-repeat,
+    var(--b) bottom left / var(--bracket) 2px no-repeat,
+    var(--b) bottom left / 2px var(--bracket) no-repeat,
+    var(--b) bottom right / var(--bracket) 2px no-repeat,
+    var(--b) bottom right / 2px var(--bracket) no-repeat;
+}
+
+/* ---------- Code : un écran de la Machine ----------
+   Kramdown/Rouge produit div.highlighter-rouge > div.highlight > pre.highlight > code.
+   L'enveloppe porte le panneau et les crochets blancs (elle ne défile pas) ;
+   le pre défile horizontalement, sans retour à la ligne, sans faire déborder la page. */
+
+/* Code en ligne (kramdown lui donne aussi la classe highlighter-rouge : viser code, pas la classe) */
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--line);
+  background: var(--panel-raised);
+  /* hérite : blanc dans le texte, jaune dans un lien suivi */
+  color: inherit;
+  font-size: 0.88em;
+  /* un identifiant long peut se couper plutôt que d'élargir la page */
+  overflow-wrap: anywhere;
+}
+
+/* Dans un tableau, les identifiants restent entiers : c'est le tableau qui défile */
+.page :is(th, td),
+.page :is(th, td) code {
+  overflow-wrap: normal;
+}
+
+/* Un identifiant garde sa casse, même dans un titre ou un en-tête de tableau en majuscules */
+:is(h1, h2, h3, th) code {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+pre {
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--scanlines-panel);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+.page div.highlighter-rouge {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--scanlines-panel);
+}
+
+.page div.highlighter-rouge .highlight {
+  margin: 0;
+}
+
+/* le pre interne laisse le panneau à l'enveloppe ; padding assez large pour
+   que la première et la dernière ligne passent hors des crochets */
+.page div.highlighter-rouge pre {
+  margin: 0;
+  padding: 1.35rem 1.5rem;
+  border: 0;
+  background: none;
+}
+
+/* Coloration Rouge : chaque teinte ≥ 4.5:1 sur --panel (voir le rapport de la tâche 3).
+   Jaune = mots-clés (ce que la Machine suit), gris = commentaires et ponctuation,
+   blanc = noms, une teinte phosphore pour les valeurs littérales, un bleu pâle pour les attributs. */
+.highlight {
+  color: var(--text);
+}
+
+.highlight :is(.k, .kd, .kc, .kn, .kp, .kr, .kt, .ow) {
+  color: var(--signal);
+}
+
+.highlight :is(.c, .c1, .cm, .cs, .cp, .cpf, .ch, .cd) {
+  color: var(--label);
+  font-style: italic;
+}
+
+.highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .dl, .sh, .sx, .sr, .ss, .se,
+  .m, .mi, .mf, .mh, .mo, .mb, .il, .gi) {
+  color: #9fdcc4;
+}
+
+/* les accolades d'interpolation ${ } et { } du JSX restent de la ponctuation */
+.highlight .si {
+  color: var(--muted);
+}
+
+.highlight :is(.nf, .fm, .nc, .nt, .nb, .bp) {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.highlight :is(.na, .nd, .nl) {
+  color: #b4c3ff;
+}
+
+.highlight :is(.nx, .n, .nv, .vi, .vg, .vc, .nn, .ni, .no) {
+  color: var(--text);
+}
+
+.highlight :is(.o, .p) {
+  color: var(--muted);
+}
+
+.highlight :is(.err, .gd, .gr, .gt) {
+  color: var(--threat-text);
+}
+
+.highlight :is(.gh, .gu) {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.highlight .gs {
+  font-weight: 700;
+}
+
+.highlight .ge {
+  font-style: italic;
+}
+
+/* ---------- Citations : un panneau suivi, crochets jaunes ---------- */
+
+.page blockquote {
+  --edge: var(--signal);
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--scanlines-panel);
+  color: var(--text);
+}
+
+.page blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Tableaux : relevés en colonnes ----------
+   Sans JavaScript, pas d'enveloppe possible : le tableau lui-même devient le bloc
+   qui défile (display: block), sa grille interne garde la largeur du contenu. */
+
+.page table {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.page :is(th, td) {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.page th {
+  background: var(--panel);
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.page td {
+  color: var(--text);
+}
+
+/* ---------- Détails repliables : un panneau suivi, crochets jaunes ---------- */
+
+.page details {
+  --edge: var(--signal);
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: var(--scanlines-panel);
+}
+
+.page details[open] {
+  padding-bottom: 1.25rem;
+}
+
+.page summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page summary::marker {
+  color: var(--signal);
+}
+
+.page summary:hover {
+  color: var(--signal);
+}
+
+.page summary:focus-visible {
+  color: var(--signal);
+}
+
+.page details > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Pied de page : la fin du flux ---------- */
+
+.site-footer {
+  padding-block: 1rem 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--label);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

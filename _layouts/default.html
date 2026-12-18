@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{%- assign parts = page.path | split: '/' -%}
+{%- assign cam = '00' -%}
+{%- if parts[1] == 'chapitres' and parts.size > 3 -%}
+  {%- assign chap = parts[2] -%}
+  {%- assign chap_start = chap | slice: 0, 4 -%}
+  {%- if chap_start == '04-5' -%}
+    {%- assign cam = '04.5' -%}
+  {%- else -%}
+    {%- assign num = chap | slice: 0, 2 -%}
+    {%- assign num_check = num | plus: 0 -%}
+    {%- if num_check > 0 and chap contains '-' -%}
+      {%- assign cam = num -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+<html lang="{{ site.lang | default: 'fr' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Semi+Condensed:wght@700;800&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  </head>
+  <body>
+    <header class="site-cam">
+      <p class="cam-line"><span class="cam-dot" aria-hidden="true">●</span> EN DIRECT · CAM {{ cam }} · REACT-VANIA</p>
+      <a class="site-home" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Sommaire</a>
+    </header>
+    <main class="page">
+{{ content }}
+    </main>
+    <footer class="site-footer">
+      <p>{{ site.title }} · <a href="https://github.com/{{ site.repository }}">Dépôt GitHub</a></p>
+    </footer>
+  </body>
+</html>

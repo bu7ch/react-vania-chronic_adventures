@@ -1,7 +1,8 @@
 title: React-vania Chronicle Adventures
 description: Un voyage immersif dans l'univers React, du débutant au créateur de jeux.
-theme: jekyll-theme-primer
 lang: fr
+# Origine du site : liens canoniques, og:url et JSON-LD absolus. Le baseurl vient de la CI.
+url: "https://bu7ch.github.io"
 repository: bu7ch/react-vania-chronic_adventures
 
 markdown: kramdown
