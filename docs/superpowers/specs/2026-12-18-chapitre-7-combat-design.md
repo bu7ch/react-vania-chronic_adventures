@@ -95,3 +95,13 @@ Délais et animations de riposte, sauvegarde, plusieurs monstres, hooks personna
 ## Laissé au rédacteur
 
 Les textes et la métaphore filée, les noms du héros et du monstre, les chiffres dans le cadre de l'équilibrage, les extraits de la Phase 2, les questions du test, les grilles, le CSS des démos dans le thème, les tests jetables.
+
+## Précisions issues de la relecture (choix du rédacteur)
+
+- **Forme des projets d'exemple** : des fichiers `src/` à copier, comme aux chapitres précédents, pas des projets Vite complets. L'élève crée son projet avec `npm create vite@latest`.
+- **Dépôt de l'élève** : un dépôt à lui, public, séparé de celui du cours. Son jeu Vite est à la racine, donc le workflow aussi (`.github/workflows/`). Ni fork, ni sous-dossier.
+- **Adresse sous `/<dépôt>/`** : `base: "./"` dans `vite.config.js`. Pas besoin d'y écrire le nom du dépôt, et cela suffit sans routeur.
+- **Vérification de la mise en ligne** : au minimum, construire le projet et le servir sous un sous-dossier en local, avec et sans `base`, pour constater la page blanche puis sa correction. Un essai réel demande de créer un dépôt public temporaire sur le compte GitHub de l'auteur : seulement avec son accord, demandé le moment venu. Sans accord, le rapport dit clairement que le workflow n'a pas tourné sur GitHub.
+- **Action inconnue** : le réducteur lance une erreur et la page devient blanche. Le chapitre le dit franchement (mieux vaut un bug bruyant) et le tableau de dépannage apprend à distinguer les deux pages blanches : erreur de l'application dans l'onglet Console, fichiers en 404 dans l'onglet Réseau.
+- **Suite au chapitre 8** : l'élève continue **son** jeu. Sa règle peut ajouter des champs à l'état et des types d'action, sans renommer ceux du cours. Qui n'a pas fini partira de `combat-reducteur`.
+- **Durée de la quête : 5-6 h**, soit 75-90, 60-75, 45-60 et 120-135 min.
