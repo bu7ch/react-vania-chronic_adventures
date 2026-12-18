@@ -880,3 +880,327 @@ Un camarade a fini son jeu. Pour chaque choix, décide : **garder**, ou **change
 3. Reprends les trois questions de la section 6 pour le chronomètre de la Partie B. Combien de « oui » ? Deux élèves peuvent-ils répondre différemment et avoir raison tous les deux ?
 
 **Il n'y a pas de réponse unique** pour les notes de la Partie A ni pour le chronomètre. Pour les autres cas, une réponse est nettement meilleure que les autres. Sauras-tu la défendre ?
+
+---
+
+## Phase 4 : CREATE libre (Défi) — 120-135 min
+
+Jusqu'ici, tout le monde a le même combat. Maintenant, il devient **le tien** : ton univers, une règle que tu inventes, et une adresse à envoyer à qui tu veux.
+
+| Étape | Ce que tu fais | Durée |
+|-------|----------------|-------|
+| 1 | Choisir ton univers | 15 min |
+| 2 | Ajouter une règle à toi | 40-45 min |
+| 3 | Préparer le jeu pour la mise en ligne | 10 min |
+| 4 | Installer Git et te connecter à GitHub | 15-20 min |
+| 5 | Envoyer ton code | 10 min |
+| 6 | Publier le jeu | 15 min |
+| 7 | Écrire le README de ton dépôt | 10 min |
+| 8 | Répondre aux questions de relecture | 5-10 min |
+
+Tu travailles dans `mon-rpg`, sur le réducteur que tu as écrit en Phase 1.
+
+### Étape 1 : Ton univers
+
+Choisis un lieu, un héros, un adversaire. Un phare, une cuisine, une station spatiale : tout marche.
+
+> 📌 **Invente tes personnages.** Ton code sera public. Un héros de film ou de jeu connu appartient à quelqu'un d'autre. Et un univers à toi parle mieux de toi à un recruteur.
+
+1. Dans `combatReducer.js`, change `initialState` : les noms, les émojis, la première ligne du journal. Change aussi les phrases des règles (« frappe », « boit une potion », « s'écroule »...).
+2. Dans `App.jsx`, change les textes : le titre, le sous-titre, l'annonce de victoire, celle de défaite, et les boutons si tu veux.
+3. Dans `App.css`, change l'apparence. Dans le bloc `:root`, `--cam` est un texte de la petite ligne tout en haut de la page (« CAM 07 »). Ajoutes-y `--signal: #9be564;` et toute la couleur jaune du thème change. Choisis la tienne, assez claire pour rester lisible sur le fond noir.
+
+**Ce que tu ne renommes pas :** `phase`, `turn`, `hero`, `monster`, `potions`, `log`, les types `"attack"`, `"defend"`, `"potion"`, `"restart"`, et `combatReducer`, `initialState`, `isHeavyTurn`. Le Chapitre 8 continue ce projet et compte sur ces noms. Un bouton peut afficher « Tisane » : le champ s'appelle toujours `potions`.
+
+**Comment tester :** dans l'éditeur, cherche « Odalie », « Gratte-Pierre » et « carrière » dans tout le dossier `src` (Ctrl+Maj+F, ou Cmd+Maj+F sur Mac). Il ne doit rien rester. Le nom de ton héros n'est écrit qu'**une** fois, dans `initialState`.
+
+### Étape 2 : Ta règle
+
+Ajoute **une** règle au réducteur. Elle peut demander un nouveau champ dans l'état, un nouveau type d'action, les deux, ou aucun des deux. Invente la tienne, ou pars d'une de ces idées :
+
+| Idée | Dans l'état | Action | À l'écran | Le piège |
+|------|-------------|--------|-----------|----------|
+| **Dernier souffle** (facile) : presque à terre, le héros frappe plus fort | rien | aucune nouvelle | une annonce | « presque à terre » se **calcule** à partir de `hero.health` : ne le range pas dans l'état |
+| **Armure** (facile) : elle absorbe quelques dégâts et s'use à chaque coup | `armor`, un nombre | aucune nouvelle | l'armure restante | l'armure ne descend pas sous 0, et les dégâts non plus |
+| **Viser** (moyen) : on perd un tour, le prochain coup est bien plus fort | `focused`, vrai ou faux | `"focus"`, avec `monsterRoll` | un bouton et une annonce | doubler ne suffit pas : viser puis frapper vaudrait deux coups ordinaires |
+| **Bombe** (moyen) : gros dégâts, une seule fois par combat | `bombs`, un nombre | `"bomb"`, avec `bombRoll` et `monsterRoll` | un bouton avec le stock | elle peut achever le monstre : il ne doit pas riposter |
+| **Poison** (difficile) : le monstre perd un peu de vie à chaque tour | `poison`, les tours restants | `"poison"`, avec `monsterRoll` | un bouton et les tours restants | il agit aussi quand tu te défends, et peut donner la victoire |
+
+**Avant de coder**, écris ta règle en une phrase. Puis réponds sur une feuille :
+
+- Quel champ ajoutes-tu, et quelle est sa valeur de départ ? Peux-tu le calculer au lieu de le stocker ?
+- Quelle action envoies-tu ? Quels dés faut-il lancer ?
+- Le monstre riposte-t-il ? Le tour avance-t-il ?
+- Quand ce choix est-il impossible ?
+
+**Ce que ta règle doit respecter :**
+
+1. Elle est écrite dans `combatReducer.js`, et nulle part ailleurs. Le gestionnaire lance les dés et fait un `dispatch`.
+2. Le réducteur reste **pur** : ni dé, ni `console.log`, ni modification de l'état reçu.
+3. Son effet se **voit** : dans une annonce, un bouton ou une valeur affichée, et dans le journal quand elle change un coup.
+4. Si elle ajoute un choix, le monstre riposte avec la même petite fonction que pour les autres actions. Ne recopie pas la riposte.
+5. Un choix impossible renvoie `state` tel quel, et son bouton est désactivé.
+6. Une fois le combat terminé, elle ne fait plus rien. « Rejouer » remet aussi ton nouveau champ à sa valeur de départ.
+7. Les règles du cours marchent toujours. Aucun avertissement dans la console, et `npm run lint` ne signale rien.
+
+Bonne nouvelle pour le point 6 : si ta garde est en haut du réducteur, et si ton champ est déclaré dans `initialState`, tu n'as rien à ajouter. Vérifie-le quand même.
+
+**Comment tester, sans navigateur :** recrée `src/essai.js`, et remplace l'action de la ligne 4 par la tienne.
+
+```js
+// src/essai.js
+import { combatReducer, initialState } from "./combatReducer.js";
+
+const action = { type: "focus", monsterRoll: 7 }; // ton action à toi
+const before = JSON.stringify(initialState);
+const won = { ...initialState, phase: "won" };
+const lost = { ...initialState, phase: "lost" };
+const after = combatReducer(initialState, action);
+
+console.log(after); // ton champ, le tour, le journal : tout est-il juste ?
+console.log(JSON.stringify(initialState) === before); // l'état reçu est intact
+console.log(combatReducer(won, action) === won); // rien après une victoire
+console.log(combatReducer(lost, action) === lost); // rien après une défaite
+console.log(combatReducer(after, { type: "restart" }) === initialState); // tout revient
+```
+
+Lance `node src/essai.js` : l'état s'affiche, suivi de quatre `true`. Ta règle n'a pas d'action à elle ? Utilise `{ type: "attack", heroRoll: 8, monsterRoll: 7 }`. Si elle ne joue que dans certains cas (« presque à terre »), passe à `combatReducer` un état qui s'y trouve, comme `weakHero` en Phase 1.
+
+**Puis dans le navigateur :** joue cinq combats avec ta règle, et cinq sans. Elle doit donner envie de s'en servir, sans faire gagner à tous les coups. Sinon, change les nombres : la vie du monstre, les dés, la force de ta règle.
+
+**Si tu bloques :** relis ton `case "potion"`. Il a déjà tout : un cas refusé, un champ qui change, puis la riposte. Au bout de 45 minutes, prends une idée marquée « facile ». Une petite règle qui marche vaut mieux qu'une grande à moitié finie.
+
+Pour finir, supprime `src/essai.js`.
+
+### Étape 3 : Préparer le jeu
+
+Jusqu'ici, `npm run dev` faisait tourner ton jeu pour toi seul. Pour le publier, Vite en fabrique une version compacte, dans un dossier `dist` : c'est le **build**, ou version de production.
+
+1. Dans `index.html`, à la racine du projet, donne un vrai titre à l'onglet, entre `<title>` et `</title>`. Remplace aussi `lang="en"` par `lang="fr"` : la page est en français. Tu peux supprimer le dossier `src/assets` et le fichier `public/icons.svg` : ils viennent du gabarit, et ton jeu ne s'en sert pas.
+2. Dans `vite.config.js`, ajoute la ligne `base` :
+
+   ```js
+   // vite.config.js
+   import react from '@vitejs/plugin-react'
+   import { defineConfig } from 'vite'
+
+   // https://vite.dev/config/
+   export default defineConfig({
+     base: "./",
+     plugins: [react()],
+   })
+   ```
+
+   **Pourquoi ?** Ton jeu ne sera pas à la racine d'un site, mais dans un sous-dossier : `https://ton-pseudo.github.io/mon-rpg/`. Par défaut, la page demande ses fichiers à la racine, `/assets/...`, où il n'y a rien. Avec `base: "./"`, elle les cherche **à partir de l'endroit où elle se trouve**.
+3. Vérifie, puis construis :
+
+   ```bash
+   npm run lint
+   npm run build
+   ```
+
+**Comment tester :** ouvre `dist/index.html` dans ton éditeur. Les chemins des fichiers commencent par `./assets/`, avec le point. Sans le point, la ligne `base` manque, ou tu n'as pas relancé le build. Ensuite, `npm run preview` affiche une adresse : ouvre-la et joue un combat dans la version construite.
+
+(`npm run preview` sert le jeu à la racine. Il marcherait donc même sans `base` : c'est bien le point devant `/assets/` qu'il faut vérifier.)
+
+### Étape 4 : Git et GitHub
+
+Deux outils à ne pas confondre. **Git** est un programme, sur ton ordinateur. Il enregistre des versions de ton projet. **GitHub** est un site qui héberge ces projets. Un projet suivi par Git s'appelle un **dépôt**.
+
+1. **Vérifie que Git est là** :
+
+   ```bash
+   git --version
+   ```
+
+   Un numéro de version s'affiche ? Passe au point 2. Sinon, installe-le :
+   - **Windows** : télécharge-le sur https://git-scm.com/downloads et garde les choix proposés. Ouvre ensuite un **nouveau** terminal.
+   - **Mac** : la commande ci-dessus propose d'installer les outils de développement. Accepte, puis attends la fin.
+   - **Linux** : `sudo apt install git` sur Ubuntu ou Debian, `sudo dnf install git` sur Fedora.
+2. **Crée ton compte** sur https://github.com si tu n'en as pas, et confirme ton adresse e-mail. Ton pseudo fera partie de l'adresse du jeu : choisis-en un que tu montrerais à un recruteur.
+3. **Choisis l'adresse e-mail qui signera ton code.** Chaque version enregistrée porte un nom et une adresse, et **tout le monde peut les lire** dans un dépôt public. Pour garder la tienne privée, GitHub t'en offre une autre, dite **noreply**. Sur GitHub, clique sur ta photo, puis **Settings**, puis **Emails**. Coche **Keep my email addresses private**. L'adresse à utiliser ressemble à `12345678+ton-pseudo@users.noreply.github.com`.
+4. **Présente-toi à Git**, une seule fois par ordinateur. Remplace le nom et l'adresse par les tiens :
+
+   ```bash
+   git config --global user.name "Ton nom ou ton pseudo"
+   git config --global user.email "12345678+ton-pseudo@users.noreply.github.com"
+   ```
+
+   La première commande règle le nom qui signe tes versions, la seconde l'adresse. `--global` veut dire « pour tous mes projets ».
+5. **Prépare la connexion.** GitHub n'accepte plus le mot de passe de ton compte dans le terminal. Un petit programme s'en charge, en passant par ton navigateur :
+   - **Windows** : rien à faire. Il est installé avec Git. Une fenêtre de connexion s'ouvrira à ton premier envoi.
+   - **Mac et Linux** : installe **GitHub CLI**, la commande officielle de GitHub. Sur Mac avec Homebrew, c'est `brew install gh`. Sinon, suis https://github.com/cli/cli#installation. Puis connecte-toi :
+
+     ```bash
+     gh auth login
+     ```
+
+     Choisis **GitHub.com**, puis **HTTPS**. À la question sur l'authentification de Git (« Authenticate Git with your GitHub credentials? »), réponds **oui**. Choisis enfin la connexion par navigateur, et recopie le code affiché.
+
+**Comment tester :** `git config --global user.name` et `git config --global user.email` affichent ce que tu as écrit. Sur Mac et Linux, `gh auth status` affiche ton pseudo.
+
+### Étape 5 : Le premier envoi
+
+**D'abord, crée un dépôt vide sur GitHub.**
+
+1. Va sur https://github.com/new.
+2. Nom du dépôt (**Repository name**) : `mon-rpg`, ou le nom de ton jeu, sans espace ni accent.
+3. Choisis **Public**. Avec un compte gratuit, GitHub Pages en a besoin, et un recruteur doit pouvoir lire ton code.
+4. N'ajoute **ni README, ni `.gitignore`, ni licence**. Le dépôt doit rester vide pour recevoir ton projet.
+5. Valide avec **Create repository**.
+
+**Ensuite, dans le terminal, place-toi dans `mon-rpg`** et tape :
+
+```bash
+git status
+```
+
+Cette commande demande à Git où il en est. Tu dois lire `fatal: not a git repository` : c'est normal, ton projet n'est pas encore un dépôt. Si tu lis autre chose avant d'avoir commencé, ton dossier est déjà **dans** un dépôt, sans doute celui du cours. Déplace `mon-rpg` ailleurs.
+
+Tape maintenant ces commandes une par une :
+
+```bash
+git init -b main
+```
+
+Crée le dépôt dans ce dossier, avec une **branche** (une ligne de versions) nommée `main`.
+
+```bash
+git add .
+```
+
+Choisit les fichiers à enregistrer. Le point veut dire « tout ce dossier ». Sous Windows, des messages sur `LF` et `CRLF` peuvent apparaître : ils sont sans danger.
+
+```bash
+git status
+```
+
+Montre ce qui va être enregistré. **Lis cette liste.** Tu dois y voir `package.json`, `package-lock.json` et les fichiers de `src/`, mais **ni `node_modules`, ni `dist`**. C'est le travail du fichier `.gitignore`, créé par Vite : il nomme ce que Git doit ignorer. `node_modules` pèse très lourd, et `npm install` sait le refabriquer. Vérifie aussi qu'aucun fichier ne contient un mot de passe ou une donnée personnelle : tout sera public.
+
+```bash
+git commit -m "Première version de mon jeu"
+```
+
+Enregistre une version, appelée **commit**, avec un message qui la décrit. Elle est encore sur ton ordinateur.
+
+```bash
+git remote add origin https://github.com/TON-PSEUDO/mon-rpg.git
+```
+
+Donne à Git l'adresse du dépôt GitHub, et l'appelle `origin`. Remplace `TON-PSEUDO`, et `mon-rpg` si tu as choisi un autre nom.
+
+```bash
+git push -u origin main
+```
+
+Envoie la branche `main` vers `origin`. `-u` retient ce choix : ensuite, `git push` suffira. Sous Windows, connecte-toi dans la fenêtre qui s'ouvre.
+
+**Comment tester :** recharge la page de ton dépôt sur GitHub. Tes fichiers y sont, sans `node_modules`.
+
+**Si l'envoi est refusé :**
+
+| Message | Ce qu'il faut faire |
+|---------|---------------------|
+| Le terminal demande `Username` et `Password`, ou répond `Authentication failed` | Le mot de passe du compte ne marche pas ici. Annule avec Ctrl+C et refais le point 5 de l'étape 4 |
+| `Repository not found` | L'adresse est fausse. Vérifie-la avec `git remote -v`, puis corrige avec `git remote set-url origin` suivi de la bonne adresse |
+| `rejected` et `fetch first` | Le dépôt GitHub n'était pas vide. Le plus simple : supprime-le en bas de ses **Settings**, recrée-le sans README et renvoie |
+| `GH007` et une phrase sur une adresse e-mail privée | Ton commit porte ta vraie adresse. Refais le point 4 de l'étape 4 avec l'adresse noreply, tape `git commit --amend --reset-author --no-edit` (refait le dernier commit avec ta nouvelle signature), puis renvoie |
+
+### Étape 6 : Publier le jeu
+
+Ton code est en ligne, mais pas encore ton jeu. Un navigateur ne sait pas lire du JSX : il faut d'abord un build. Tu vas confier ce travail à **GitHub Actions**, un service de GitHub qui exécute des commandes sur ses propres machines. Le fichier qui les décrit s'appelle un **workflow**.
+
+**D'abord, active Pages.** Sur la page de ton dépôt :
+
+1. Ouvre l'onglet **Settings** du dépôt (pas les réglages de ton compte).
+2. Dans la colonne de gauche, clique sur **Pages**.
+3. Sous **Build and deployment**, ouvre le menu **Source** et choisis **GitHub Actions**.
+
+GitHub te propose alors des modèles de workflow. Ignore-les : le cours te donne le tien.
+
+**Ensuite, ajoute le workflow.**
+
+1. Dans ton éditeur, à la racine de `mon-rpg`, crée le fichier `.github/workflows/deploy.yml`. Attention au point devant `github`, et au `s` de `workflows`.
+2. Copie dedans tout le contenu de [`mise-en-ligne/deploy.yml`](./mise-en-ligne/deploy.yml). Lis les commentaires : ils disent ce que fait chaque partie. Tu n'as rien à modifier.
+3. Envoie-le, avec les trois commandes que tu utiliseras désormais à **chaque** changement :
+
+   ```bash
+   git add .
+   git commit -m "Publie le jeu avec GitHub Actions"
+   git push
+   ```
+
+**Regarde le travail se faire.** Sur GitHub, ouvre l'onglet **Actions**, puis clique sur la ligne du haut. Le rond jaune veut dire « en cours », la coche verte « réussi », la croix rouge « raté ». Compte quelques minutes.
+
+**Comment tester :** ouvre `https://TON-PSEUDO.github.io/mon-rpg/`. L'adresse est aussi écrite dans **Settings**, puis **Pages**. Joue un combat, console ouverte, puis essaie sur ton téléphone. GitHub peut mettre jusqu'à 10 minutes à afficher une nouvelle version.
+
+> 💡 **Tu as envoyé `deploy.yml` avant d'activer Pages ?** Le workflow échoue à l'étape « Préparer Pages » : croix rouge, et un message qui commence par `Get Pages site failed`. Rien n'est cassé. Active Pages comme ci-dessus, retourne dans **Actions**, ouvre la ligne en échec, puis clique sur **Re-run jobs** et **Re-run all jobs**.
+
+#### Ça ne marche pas ?
+
+Ouvre la page du jeu, puis les outils du navigateur (F12). Va sur l'onglet **Réseau** (**Network**) et recharge : il liste les fichiers demandés. Un code `200` veut dire « trouvé », `404` « introuvable ».
+
+Jusqu'ici, on disait « page blanche » pour toute page vide. Regarde maintenant sa **couleur** : avec le thème du cours, elle te met déjà sur la piste.
+
+| Ce que tu vois | Comment le reconnaître | Que faire |
+|----------------|------------------------|-----------|
+| **Page vide, fond sombre** : une erreur JavaScript | **Console** : une erreur rouge, comme `Uncaught Error: Action inconnue : atack`. **Réseau** : tout est en `200`. Le fond sombre prouve que le CSS est arrivé | C'est ton code. Cherche la même erreur avec `npm run dev`, corrige, puis envoie |
+| **Page toute blanche** : des fichiers introuvables | **Réseau** : le `.js` et le `.css` en `404`, avec une adresse **sans** `/mon-rpg/`, comme `ton-pseudo.github.io/assets/...` | Il manque `base: "./"` dans `vite.config.js`, ou tu ne l'as pas envoyé. Corrige, puis envoie |
+| **Page toute blanche**, et `main.jsx` en `404` | **Réseau** : le fichier introuvable est `/src/main.jsx`. GitHub publie ton code brut au lieu du build | Dans **Settings**, **Pages**, la source est restée sur une branche. Choisis **GitHub Actions**, puis relance le workflow |
+| **La page 404 de GitHub** | Un grand « 404 » et « There isn't a GitHub Pages site here. » ou « File not found » : ton jeu n'est même pas chargé | Vérifie l'adresse (pseudo, nom du dépôt, majuscules), puis la coche verte dans **Actions**. Elle est verte ? Attends 10 minutes |
+| **Croix rouge dans Actions** | Clique sur la ligne, puis sur `deploy` : l'étape en échec porte la croix, et son texte dit pourquoi | Regarde son nom dans la liste ci-dessous |
+
+Pour un workflow en échec, selon l'étape :
+
+- **« Installer Node » ou « Installer les dépendances »** : `package-lock.json` manque, ou ne correspond plus à `package.json`. Tape `npm install`, puis envoie les deux fichiers.
+- **« Construire le jeu »** : tape `npm run build` chez toi, l'erreur est souvent la même. Si tout marche chez toi, cherche une **majuscule**. Sur Windows et Mac, `./fighterCard.jsx` trouve en général `FighterCard.jsx`. Sur les machines Linux de GitHub, non.
+- **« Préparer Pages » ou « Publier »** : Pages n'est pas activé. Lis l'encadré 💡 plus haut.
+
+Deux cas plus rares. **Aucune ligne dans Actions** : vérifie que le fichier est bien dans `.github/workflows/`, et que ta branche s'appelle `main`. **L'envoi est refusé et le message parle de `workflow` scope** : ta connexion n'a pas le droit d'envoyer ce type de fichier. Avec GitHub CLI, tape `gh auth refresh -h github.com -s workflow` (redemande une connexion avec ce droit), puis renvoie.
+
+### Étape 7 : Le README de ton dépôt
+
+GitHub affiche le fichier `README.md` sous la liste de tes fichiers. C'est la première chose qu'un visiteur lit. Pour l'instant, c'est celui de Vite : il ne dit rien de ton jeu.
+
+Vide-le et écris le tien, en 10 à 20 lignes. Réponds à ces questions, avec tes mots :
+
+1. **Le jeu :** qui affronte qui, et où ? Que fait le joueur à chaque tour ?
+2. **Le lien :** où y joue-t-on ? Place-le tout en haut.
+3. **Ta règle :** laquelle as-tu ajoutée ? Quel choix donne-t-elle au joueur ? Dans quel fichier la trouve-t-on ?
+4. **Ce que tu as appris :** quel problème t'a résisté, et comment l'as-tu résolu ? Un exemple précis vaut mieux qu'une liste de technologies.
+5. **D'où vient le projet :** qu'est-ce qui vient du cours, et qu'est-ce qui vient de toi ? Le dire franchement inspire confiance.
+
+En Markdown, `# Titre` écrit un titre, et `[Jouer](https://...)` un lien. Une capture d'écran est un plus, pas une obligation.
+
+Envoie-le avec les trois commandes de l'étape 6, et un message qui décrit ce changement.
+
+**Comment tester :** ouvre ton dépôt dans une fenêtre de navigation privée, comme un inconnu. Comprends-tu le jeu en trente secondes ? Le lien marche-t-il ?
+
+### Étape 8 : Et maintenant, le vrai travail
+
+Réponds par écrit :
+
+1. **Ta règle.** Quel état impossible pouvait-elle créer, et qu'est-ce qui l'empêche dans ton code ? Que se passe-t-il si son action arrive après une victoire ?
+2. **Ton univers.** Combien de fichiers as-tu changés pour les textes ? Combien pour ta règle ? Ton réducteur contient encore des phrases pour le journal : est-ce gênant, si tu veux un jour traduire ton jeu ?
+3. **En ligne.** Ton jeu publié n'a plus le double appel de `StrictMode`. Pourquoi ton réducteur doit-il quand même rester pur ? Et pourquoi n'envoies-tu ni `node_modules` ni `dist`, alors que le site a besoin des deux pour exister ?
+4. **La suite.** Tu voudrais que le combat survive au rechargement, comme ton Carnet du [Chapitre 6](../06-effets/README.md). Retrouve les lignes du Carnet qui lisent et écrivent le registre. Lesquelles recopierais-tu telles quelles ? Lesquelles changeraient ? Imagine une fonction qui les contient une fois pour toutes : que lui donnerais-tu, et que te rendrait-elle ?
+
+**La question 4 annonce le Chapitre 8.** Un composant réutilise de l'affichage. Pour réutiliser de la **logique**, avec son état et ses effets, on écrit ses propres hooks. Garde ta réponse, elle te servira.
+
+### Bonus (optionnel)
+
+- **Mille combats en une seconde.** Ton réducteur marche sans navigateur, et `dice.js` aussi. Écris un fichier lancé avec Node qui joue 1 000 combats, en choisissant toujours la même stratégie, et compte les victoires. Compare « toujours attaquer » avec « se défendre aux coups puissants, boire quand la vie est basse », puis avec ta règle. Règle ensuite ton jeu : la première doit perdre souvent, la deuxième gagner plus souvent. (Une boucle `while (state.phase === "fight")` rejoue tant que le combat dure.)
+- **Le clavier.** A pour attaquer, D pour se défendre, P pour la potion. Il te faut un écouteur `keydown` sur `window`, avec son nettoyage ([Chapitre 6](../06-effets/README.md)). Une touche n'a pas de `disabled` : regarde ta garde faire son travail.
+
+---
+
+## Validation finale
+
+Tu as fini la Quête 7 quand :
+
+- ✅ Phase 1 : le combat tourne avec `useReducer`, toutes ses règles sont dans `combatReducer.js`, et les dés sont lancés dans les gestionnaires
+- ✅ Phase 2 : les 8 extraits prédits, expliqués et corrigés, les 6 questions répondues par écrit
+- ✅ Phase 3 : les grilles remplies et justifiées
+- ✅ Phase 4 : le jeu a ton univers et ta règle, « Rejouer » remet tout au départ, la console est vide, le jeu s'ouvre à son adresse publique, le README de ton dépôt est écrit, et les 4 questions de relecture sont répondues
+
+**Bravo, aventurier : ton combat a un arbitre, et ton jeu a une adresse.** Envoie-la à quelqu'un. Puis garde ce projet bien au chaud : au Chapitre 8, il apprendra à se souvenir.

@@ -1,0 +1,59 @@
+# 🚀 Publie ton jeu sur GitHub Pages à chaque envoi (git push).
+# Ce fichier va dans TON projet, à cet endroit exact : .github/workflows/deploy.yml
+# Les espaces en début de ligne comptent : copie-le sans rien décaler.
+
+name: Mettre le jeu en ligne
+
+# Quand ? À chaque envoi sur la branche main, ou à la main depuis l'onglet Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Ce que le robot a le droit de faire : lire ton code et publier le site. Rien d'autre.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Deux envois coup sur coup ? Seul le plus récent est publié.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest # une machine Linux toute neuve, prêtée par GitHub
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Installer Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      # npm ci installe exactement les versions notées dans package-lock.json.
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Construire le jeu
+        run: npm run build
+
+      # Cette étape échoue si Pages n'est pas encore activé dans les réglages du dépôt.
+      - name: Préparer Pages
+        uses: actions/configure-pages@v6
+
+      # Seul le dossier dist, le jeu construit, est envoyé au site.
+      - name: Envoyer le dossier dist
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+      - name: Publier
+        id: deployment
+        uses: actions/deploy-pages@v5
